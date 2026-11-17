@@ -59,13 +59,13 @@ export default function PositionHeadToHead({ teamA, teamB, nameA, nameB }) {
               <NameList players={a} isColors={false} />
             </div>
             <div style={{ textAlign: 'center', minWidth: 74, flexShrink: 0 }}>
-              <div style={{ fontSize: 10, fontWeight: 800, color: colors.muted, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{pos}</div>
-              <div style={{ fontSize: 12, fontWeight: 800, marginTop: 2 }}>
+              <div style={{ fontSize: 11, fontWeight: 800, color: colors.muted, textTransform: 'uppercase', letterSpacing: '0.05em' }}>{pos}</div>
+              <div style={{ fontSize: 13, fontWeight: 800, marginTop: 2 }}>
                 <span style={{ color: mismatch ? colors.cardYellow : colors.white }}>{a.length}</span>
                 <span style={{ color: colors.muted }}> vs </span>
                 <span style={{ color: mismatch ? colors.cardYellow : colors.white }}>{b.length}</span>
               </div>
-              {mismatch && <div style={{ fontSize: 9, color: colors.cardYellow, marginTop: 1 }}>⚠ lopsided</div>}
+              {mismatch && <div style={{ fontSize: 11, color: colors.cardYellow, marginTop: 1 }}>⚠ lopsided</div>}
             </div>
             <div style={{ textAlign: 'left' }}>
               <NameList players={b} isColors={true} />

@@ -23,7 +23,7 @@ function Toast({ message, onDone }) {
     <div style={{
       position: 'fixed', bottom: 24, left: '50%', transform: 'translateX(-50%)',
       background: colors.pitchCard, border: `1px solid ${colors.grass}44`,
-      color: colors.white, borderRadius: 10, padding: '10px 20px', fontSize: 14,
+      color: colors.white, borderRadius: 10, padding: '10px 20px', fontSize: 15,
       fontWeight: 600, zIndex: 999, maxWidth: 340, textAlign: 'center',
       boxShadow: '0 4px 20px rgba(0,0,0,0.4)',
     }}>
@@ -115,7 +115,7 @@ export default function GroundPage({ poll: initialPoll }) {
   if (!poll) {
     return (
       <div style={{ minHeight: '100vh', background: colors.pitch, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
-        <div style={{ color: colors.muted, fontSize: 14 }}>Poll not found or not confirmed.</div>
+        <div style={{ color: colors.muted, fontSize: 15 }}>Poll not found or not confirmed.</div>
       </div>
     )
   }
@@ -125,7 +125,7 @@ export default function GroundPage({ poll: initialPoll }) {
       <div style={{ minHeight: '100vh', background: colors.pitch, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
         <div style={{ width: '100%', maxWidth: 360 }}>
           <div style={{ fontWeight: 800, fontSize: 22, color: colors.white, marginBottom: 8, textAlign: 'center' }}>📍 Ground Mode</div>
-          <div style={{ color: colors.muted, fontSize: 14, textAlign: 'center', marginBottom: 24 }}>Enter admin password to continue</div>
+          <div style={{ color: colors.muted, fontSize: 15, textAlign: 'center', marginBottom: 24 }}>Enter admin password to continue</div>
           <input
             type="password"
             value={passwordInput}
@@ -157,7 +157,7 @@ export default function GroundPage({ poll: initialPoll }) {
   const tentatives = getTentativePlayers(poll)
 
   const btnStyle = {
-    minHeight: 44, borderRadius: 8, fontWeight: 700, fontSize: 14, cursor: 'pointer',
+    minHeight: 44, borderRadius: 8, fontWeight: 700, fontSize: 15, cursor: 'pointer',
     border: 'none', padding: '10px 16px',
   }
 
@@ -174,7 +174,7 @@ export default function GroundPage({ poll: initialPoll }) {
           </h1>
           <div style={{ color: colors.muted, fontSize: 13 }}>{poll.location}</div>
           {poll.game_time && (
-            <div style={{ color: colors.accent, fontSize: 14, fontWeight: 700, marginTop: 4 }}>
+            <div style={{ color: colors.accent, fontSize: 15, fontWeight: 700, marginTop: 4 }}>
               ⏰ {formatSlot(poll.game_time)}
             </div>
           )}
@@ -192,7 +192,7 @@ export default function GroundPage({ poll: initialPoll }) {
                   <button
                     onClick={() => doAction({ action: 'shuffle' })}
                     disabled={loading}
-                    style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8, color: colors.white, fontSize: 12, fontWeight: 700, padding: '5px 10px', cursor: 'pointer' }}
+                    style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8, color: colors.white, fontSize: 13, fontWeight: 700, padding: '5px 10px', cursor: 'pointer' }}
                   >
                     🔀 Reshuffle
                   </button>
@@ -200,16 +200,16 @@ export default function GroundPage({ poll: initialPoll }) {
                 {!editingTeams ? (
                   <button
                     onClick={startEditTeams}
-                    style={{ background: `${colors.accent}22`, border: `1px solid ${colors.accent}44`, borderRadius: 8, color: colors.accent, fontSize: 12, fontWeight: 700, padding: '5px 10px', cursor: 'pointer' }}
+                    style={{ background: `${colors.accent}22`, border: `1px solid ${colors.accent}44`, borderRadius: 8, color: colors.accent, fontSize: 13, fontWeight: 700, padding: '5px 10px', cursor: 'pointer' }}
                   >
                     ✏️ Edit
                   </button>
                 ) : (
                   <div style={{ display: 'flex', gap: 6 }}>
-                    <button onClick={() => setEditingTeams(false)} style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8, color: colors.muted, fontSize: 12, fontWeight: 700, padding: '5px 10px', cursor: 'pointer' }}>
+                    <button onClick={() => setEditingTeams(false)} style={{ background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.12)', borderRadius: 8, color: colors.muted, fontSize: 13, fontWeight: 700, padding: '5px 10px', cursor: 'pointer' }}>
                       Cancel
                     </button>
-                    <button onClick={saveTeams} disabled={loading} style={{ background: colors.grassLight, border: 'none', borderRadius: 8, color: '#000', fontSize: 12, fontWeight: 700, padding: '5px 12px', cursor: 'pointer' }}>
+                    <button onClick={saveTeams} disabled={loading} style={{ background: colors.grassLight, border: 'none', borderRadius: 8, color: '#000', fontSize: 13, fontWeight: 700, padding: '5px 12px', cursor: 'pointer' }}>
                       Save
                     </button>
                   </div>
@@ -224,7 +224,7 @@ export default function GroundPage({ poll: initialPoll }) {
                   { key: 'B', list: editTeamB, label: poll.team_b_name || 'Team B', color: '#f687b3', from: 'B' },
                 ].map(({ key, list, label, color, from }) => (
                   <div key={key} style={{ flex: 1 }}>
-                    <div style={{ fontSize: 12, fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>
                       {label} ({list.filter(p => !p.isGuest).length})
                     </div>
                     {list.filter(p => !p.isGuest).map((p, i) => (
@@ -248,11 +248,11 @@ export default function GroundPage({ poll: initialPoll }) {
                   { key: 'B', list: poll.teams.teamB || [], label: poll.team_b_name || 'Team B', color: '#f687b3' },
                 ].map(({ key, list, label, color }) => (
                   <div key={key} style={{ flex: 1 }}>
-                    <div style={{ fontSize: 12, fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>
+                    <div style={{ fontSize: 13, fontWeight: 700, color, textTransform: 'uppercase', letterSpacing: '0.06em', marginBottom: 8 }}>
                       {label} ({list.filter(p => !p.isGuest).length})
                     </div>
                     {list.filter(p => !p.isGuest).map((p, i) => (
-                      <div key={i} style={{ fontSize: 14, fontWeight: 600, color: colors.white, padding: '3px 0', borderBottom: `1px solid ${colors.grass}11` }}>
+                      <div key={i} style={{ fontSize: 15, fontWeight: 600, color: colors.white, padding: '3px 0', borderBottom: `1px solid ${colors.grass}11` }}>
                         {p.name.split(' ')[0]}
                         {p.positions?.[0] ? <span style={{ color: colors.muted, fontSize: 11, marginLeft: 4 }}>({p.positions[0]})</span> : null}
                       </div>
@@ -270,7 +270,7 @@ export default function GroundPage({ poll: initialPoll }) {
             <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: '0.06em', textTransform: 'uppercase', color: colors.muted, marginBottom: 4 }}>
               💵 Pitch Fee
             </div>
-            <div style={{ color: colors.accent, fontWeight: 700, fontSize: 14, marginBottom: 12 }}>
+            <div style={{ color: colors.accent, fontWeight: 700, fontSize: 15, marginBottom: 12 }}>
               ${poll.pitch_fee} total · ${(poll.pitch_fee / Math.max(1, getTotalSpots(active))).toFixed(2)}/person
             </div>
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -290,7 +290,7 @@ export default function GroundPage({ poll: initialPoll }) {
                 </button>
               ))}
             </div>
-            <div style={{ fontSize: 12, color: colors.muted, marginTop: 10 }}>
+            <div style={{ fontSize: 13, color: colors.muted, marginTop: 10 }}>
               {active.filter(p => p.paid).length}/{active.length} paid
             </div>
           </div>
@@ -302,14 +302,14 @@ export default function GroundPage({ poll: initialPoll }) {
             ⚽ Mark no-shows ({active.length} active)
           </div>
           {active.length === 0 && (
-            <div style={{ color: colors.muted, fontSize: 14 }}>No active players</div>
+            <div style={{ color: colors.muted, fontSize: 15 }}>No active players</div>
           )}
           {active.map((p, i) => (
             <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '8px 0', borderBottom: i < active.length - 1 ? `1px solid ${colors.grass}22` : 'none' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                 <span style={{ color: colors.grassLight, fontSize: 16 }}>✓</span>
                 <span style={{ fontSize: 15, fontWeight: 600 }}>{p.name}</span>
-                {p.guests > 0 && <span style={{ color: colors.muted, fontSize: 12 }}>+{p.guests}</span>}
+                {p.guests > 0 && <span style={{ color: colors.muted, fontSize: 13 }}>+{p.guests}</span>}
               </div>
               <button
                 onClick={() => doAction({ action: 'groundUpdate', noShows: [p.name] })}

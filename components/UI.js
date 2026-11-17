@@ -26,7 +26,7 @@ export function ProgressBar({ value, max }) {
         <span
           className="progress-ball"
           aria-hidden="true"
-          style={{ position: 'absolute', right: -2, top: -9, fontSize: 14 }}
+          style={{ position: 'absolute', right: -2, top: -9, fontSize: 15 }}
         >
           ⚽
         </span>
@@ -130,7 +130,7 @@ export function Btn({ children, onClick, variant = 'primary', small, disabled, f
         borderRadius: radius.md,
         padding: small ? '7px 14px' : '12px 20px',
         fontWeight: 700,
-        fontSize: small ? 12 : 14,
+        fontSize: small ? 13 : 15,
         width: full ? '100%' : 'auto',
         letterSpacing: '0.01em',
         boxShadow: (!disabled && isPrimary)
@@ -208,7 +208,7 @@ export function Toast({ msg }) {
       borderRadius: radius.md,
       padding: '12px 24px',
       fontWeight: 700,
-      fontSize: 14,
+      fontSize: 15,
       zIndex: 999,
       boxShadow: `0 8px 32px rgba(0,0,0,0.5), 0 0 0 1px rgba(240,192,48,0.3)`,
       whiteSpace: 'nowrap',
@@ -286,7 +286,7 @@ export function PlayerChip({ name, onRemove, color, meta, avatar, isMe }) {
     }}>
       <Avatar name={name} src={avatar} size={22} />
       {name}
-      {isMe && <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: '0.06em', background: c + '33', color: c, borderRadius: 4, padding: '1px 5px', marginLeft: 1 }}>YOU</span>}
+      {isMe && <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.06em', background: c + '33', color: c, borderRadius: 4, padding: '1px 5px', marginLeft: 1 }}>YOU</span>}
       {meta && <span style={{ color: colors.muted, fontWeight: 500, fontSize: 11 }}>· {meta}</span>}
       {onRemove && (
         <button
@@ -398,13 +398,13 @@ export function WeatherBadge({ lat, lon, datetime }) {
               border: h.isKickoff ? '1px solid rgba(240,192,48,0.25)' : '1px solid rgba(255,255,255,0.06)',
               borderRadius: 6, padding: '4px 2px',
             }}>
-              <span style={{ display: 'block', fontSize: 9, color: h.isKickoff ? '#f0c030' : 'rgba(255,255,255,0.3)', fontWeight: h.isKickoff ? 800 : 600, marginBottom: 2 }}>
+              <span style={{ display: 'block', fontSize: 11, color: h.isKickoff ? '#f0c030' : 'rgba(255,255,255,0.3)', fontWeight: h.isKickoff ? 800 : 600, marginBottom: 2 }}>
                 {h.isKickoff ? '⚽' : h.timeLabel}
               </span>
-              <span style={{ display: 'block', fontSize: 14, lineHeight: 1, marginBottom: 3 }}>{h.emoji}</span>
-              <span style={{ display: 'block', fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.8)' }}>{h.temp}°</span>
+              <span style={{ display: 'block', fontSize: 15, lineHeight: 1, marginBottom: 3 }}>{h.emoji}</span>
+              <span style={{ display: 'block', fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.8)' }}>{h.temp}°</span>
               {h.precip > 0 && (
-                <span style={{ display: 'block', fontSize: 9, color: h.precip >= 50 ? '#60a5fa' : 'rgba(255,255,255,0.35)', marginTop: 2 }}>
+                <span style={{ display: 'block', fontSize: 11, color: h.precip >= 50 ? '#60a5fa' : 'rgba(255,255,255,0.35)', marginTop: 2 }}>
                   {h.precip}%
                 </span>
               )}

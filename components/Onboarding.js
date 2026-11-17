@@ -9,7 +9,7 @@ function WelcomeVisual() {
   return (
     <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, justifyContent: 'center' }}>
       {['📅 Schedule games', '✅ Vote on times', '⚽ Auto-balanced teams', '🔔 Push alerts', '⏳ Waitlist', '⭐ MVP voting'].map(f => (
-        <span key={f} style={{ background: colors.pitchCard, border: `1px solid ${colors.grass}44`, borderRadius: 20, padding: '7px 13px', fontSize: 12, color: colors.white, fontWeight: 600 }}>{f}</span>
+        <span key={f} style={{ background: colors.pitchCard, border: `1px solid ${colors.grass}44`, borderRadius: 20, padding: '7px 13px', fontSize: 13, color: colors.white, fontWeight: 600 }}>{f}</span>
       ))}
     </div>
   )
@@ -35,7 +35,7 @@ function JoinVisual() {
               cursor: 'pointer', transition: 'all 0.15s',
             }}
           >
-            <span style={{ fontSize: 12, color: on ? colors.grassLight : colors.muted, fontWeight: 600 }}>{slot}</span>
+            <span style={{ fontSize: 13, color: on ? colors.grassLight : colors.muted, fontWeight: 600 }}>{slot}</span>
             <span style={{
               width: 20, height: 20, borderRadius: '50%',
               border: `2px solid ${on ? colors.grassLight : colors.grass + '44'}`,
@@ -59,7 +59,7 @@ function ConfirmedVisual() {
       </div>
       <div style={{ display: 'flex', gap: 8 }}>
         <div style={{ flex: 1, background: colors.pitchMid, borderRadius: 10, padding: '10px 12px', border: `1px solid ${colors.accent}44` }}>
-          <div style={{ fontSize: 10, fontWeight: 800, color: colors.accent, marginBottom: 7, letterSpacing: 0.5 }}>TEAM A</div>
+          <div style={{ fontSize: 11, fontWeight: 800, color: colors.accent, marginBottom: 7, letterSpacing: 0.5 }}>TEAM A</div>
           {['Dushyanth', 'Stephan', 'Viplove', 'Kachan'].map(n => (
             <div key={n} style={{ fontSize: 11, color: colors.white, padding: '2px 0', display: 'flex', alignItems: 'center', gap: 5 }}>
               <span style={{ width: 4, height: 4, borderRadius: '50%', background: colors.accent, display: 'inline-block' }} />{n}
@@ -67,7 +67,7 @@ function ConfirmedVisual() {
           ))}
         </div>
         <div style={{ flex: 1, background: colors.pitchMid, borderRadius: 10, padding: '10px 12px', border: `1px solid ${colors.teamB}44` }}>
-          <div style={{ fontSize: 10, fontWeight: 800, color: colors.teamB, marginBottom: 7, letterSpacing: 0.5 }}>TEAM B</div>
+          <div style={{ fontSize: 11, fontWeight: 800, color: colors.teamB, marginBottom: 7, letterSpacing: 0.5 }}>TEAM B</div>
           {['Yahit', 'Bhaskar', 'Xavi', 'Omkar J'].map(n => (
             <div key={n} style={{ fontSize: 11, color: colors.white, padding: '2px 0', display: 'flex', alignItems: 'center', gap: 5 }}>
               <span style={{ width: 4, height: 4, borderRadius: '50%', background: colors.teamB, display: 'inline-block' }} />{n}
@@ -83,13 +83,13 @@ function WaitlistVisual() {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
       <div style={{ background: colors.pitchMid, borderRadius: 12, padding: '14px 16px', border: `1px solid #3b82f644`, textAlign: 'center' }}>
-        <div style={{ fontSize: 26, marginBottom: 6 }}>⏳</div>
+        <div style={{ fontSize: 22, marginBottom: 6 }}>⏳</div>
         <div style={{ fontSize: 13, fontWeight: 700, color: colors.white }}>You're on the waitlist</div>
         <div style={{ fontSize: 11, color: colors.muted, marginTop: 4 }}>Position #2 · You'll be promoted automatically if a spot opens up</div>
       </div>
       <div style={{ background: '#f59e0b15', border: '1px solid #f59e0b44', borderRadius: 10, padding: '10px 14px' }}>
         <div style={{ fontSize: 11, color: '#f59e0b', fontWeight: 700, marginBottom: 3 }}>📲 PUSH NOTIFICATION</div>
-        <div style={{ fontSize: 12, color: colors.white }}>You've moved from the waitlist to active — you're in! ⚽</div>
+        <div style={{ fontSize: 13, color: colors.white }}>You've moved from the waitlist to active — you're in! ⚽</div>
       </div>
     </div>
   )
@@ -106,7 +106,7 @@ function ProfileVisual() {
         </div>
       </div>
       <div style={{ marginBottom: 10 }}>
-        <div style={{ fontSize: 10, color: colors.muted, fontWeight: 700, marginBottom: 5, letterSpacing: 0.5 }}>POSITIONS</div>
+        <div style={{ fontSize: 11, color: colors.muted, fontWeight: 700, marginBottom: 5, letterSpacing: 0.5 }}>POSITIONS</div>
         <div style={{ display: 'flex', gap: 6 }}>
           {['Defender', 'Midfielder'].map(p => (
             <span key={p} style={{ fontSize: 11, background: colors.accent + '22', color: colors.accent, borderRadius: 6, padding: '4px 10px', fontWeight: 700 }}>{p}</span>
@@ -114,7 +114,7 @@ function ProfileVisual() {
         </div>
       </div>
       <div>
-        <div style={{ fontSize: 10, color: colors.muted, fontWeight: 700, marginBottom: 5, letterSpacing: 0.5 }}>SKILL LEVEL</div>
+        <div style={{ fontSize: 11, color: colors.muted, fontWeight: 700, marginBottom: 5, letterSpacing: 0.5 }}>SKILL LEVEL</div>
         <div style={{ display: 'flex', gap: 5 }}>
           {[1,2,3,4,5].map(i => (
             <div key={i} style={{ width: 28, height: 28, borderRadius: 6, background: i <= 4 ? colors.accent : colors.pitchCard, border: `1px solid ${i <= 4 ? colors.accent : colors.grass + '33'}`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: i <= 4 ? colors.pitch : colors.muted }}>{i}</div>
@@ -165,7 +165,7 @@ function MvpVisual() {
           display: 'flex', alignItems: 'center', gap: 10,
           border: i === 0 ? `1px solid ${colors.accent}44` : `1px solid transparent`,
         }}>
-          <span style={{ fontSize: 20 }}>{p.medal}</span>
+          <span style={{ fontSize: 22 }}>{p.medal}</span>
           <span style={{ flex: 1, fontSize: 13, color: colors.white, fontWeight: 700 }}>{p.name}</span>
           <div style={{ display: 'flex', gap: 2 }}>
             {Array.from({ length: p.votes }).map((_, j) => (
@@ -351,7 +351,7 @@ export default function OnboardingSlideshow({ open, onClose }) {
           </div>
           <button
             onClick={finish}
-            style={{ background: 'rgba(255,255,255,0.08)', border: 'none', color: colors.muted, borderRadius: 20, padding: '4px 12px', fontSize: 12, cursor: 'pointer', fontWeight: 600 }}
+            style={{ background: 'rgba(255,255,255,0.08)', border: 'none', color: colors.muted, borderRadius: 20, padding: '4px 12px', fontSize: 13, cursor: 'pointer', fontWeight: 600 }}
           >
             Skip
           </button>
@@ -369,7 +369,7 @@ export default function OnboardingSlideshow({ open, onClose }) {
           {/* Icon + heading */}
           <div style={{ marginBottom: 16 }}>
             <div style={{ fontSize: 40, lineHeight: 1, marginBottom: 10 }}>{slide.icon}</div>
-            <h2 style={{ fontSize: 20, fontWeight: 900, margin: '0 0 4px', color: slide.accent, letterSpacing: '-0.3px' }}>
+            <h2 style={{ fontSize: 22, fontWeight: 900, margin: '0 0 4px', color: slide.accent, letterSpacing: '-0.3px' }}>
               {slide.title}
             </h2>
             <p style={{ fontSize: 13, color: colors.muted, margin: 0, fontWeight: 600 }}>
@@ -404,7 +404,7 @@ export default function OnboardingSlideshow({ open, onClose }) {
           {/* Tip */}
           {slide.tip && (
             <div style={{ background: slide.accent + '14', border: `1px solid ${slide.accent}33`, borderRadius: 10, padding: '10px 13px', marginTop: 12 }}>
-              <p style={{ fontSize: 12, color: slide.accent, margin: 0, lineHeight: 1.55, fontWeight: 600 }}>{slide.tip}</p>
+              <p style={{ fontSize: 13, color: slide.accent, margin: 0, lineHeight: 1.55, fontWeight: 600 }}>{slide.tip}</p>
             </div>
           )}
         </div>
@@ -417,7 +417,7 @@ export default function OnboardingSlideshow({ open, onClose }) {
               style={{
                 flex: 1, padding: '13px 0', borderRadius: 12,
                 background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.1)',
-                color: colors.muted, fontSize: 14, fontWeight: 700, cursor: 'pointer',
+                color: colors.muted, fontSize: 15, fontWeight: 700, cursor: 'pointer',
               }}
             >
               ← Back
@@ -430,7 +430,7 @@ export default function OnboardingSlideshow({ open, onClose }) {
               background: `linear-gradient(135deg, ${slide.accent} 0%, ${slide.accent}bb 100%)`,
               border: 'none',
               color: slide.accent === colors.accent || slide.accent === '#f59e0b' ? colors.pitch : '#fff',
-              fontSize: 14, fontWeight: 800, cursor: 'pointer',
+              fontSize: 15, fontWeight: 800, cursor: 'pointer',
               boxShadow: `0 4px 20px ${slide.accent}40`,
             }}
           >

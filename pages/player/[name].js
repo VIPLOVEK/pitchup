@@ -56,7 +56,7 @@ export default function PlayerPage({ player, error }) {
 
       {player.games.length === 0 ? (
         <Card>
-          <p style={{ color: colors.muted, fontSize: 14, textAlign: 'center', margin: 0 }}>No scored games yet.</p>
+          <p style={{ color: colors.muted, fontSize: 15, textAlign: 'center', margin: 0 }}>No scored games yet.</p>
         </Card>
       ) : (
         <Card>
@@ -65,11 +65,11 @@ export default function PlayerPage({ player, error }) {
             <Link key={i} href={`/poll/${g.pollId}`} style={{ textDecoration: 'none' }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '10px 0', borderBottom: i < player.games.length - 1 ? `1px solid ${colors.grass}22` : 'none' }}>
                 <div>
-                  <div style={{ fontSize: 14, fontWeight: 600, color: colors.white, display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <div style={{ fontSize: 15, fontWeight: 600, color: colors.white, display: 'flex', alignItems: 'center', gap: 6 }}>
                     {g.title}
                     {g.mvp && <span style={{ fontSize: 11, color: '#f59e0b', fontWeight: 700 }}>⭐ MVP</span>}
                   </div>
-                  <div style={{ fontSize: 12, color: colors.muted, marginTop: 2 }}>
+                  <div style={{ fontSize: 13, color: colors.muted, marginTop: 2 }}>
                     {formatSlot(g.date)} · {g.team === 'A' ? '⚪' : '🎨'} {g.teamName}
                     {g.goals > 0 && <span style={{ color: colors.grassLight, marginLeft: 6 }}>⚽ {g.goals} goal{g.goals !== 1 ? 's' : ''}</span>}
                     {g.assists > 0 && <span style={{ color: colors.grassLight, marginLeft: 4 }}>↗ {g.assists}a</span>}
@@ -79,7 +79,7 @@ export default function PlayerPage({ player, error }) {
                   <Pill color={g.result === 'win' ? colors.cardGreen : g.result === 'loss' ? colors.danger : colors.cardYellow}>
                     {g.result === 'win' ? 'W' : g.result === 'loss' ? 'L' : 'D'}
                   </Pill>
-                  <div style={{ fontSize: 12, color: colors.muted, marginTop: 4 }}>{g.scoreA}–{g.scoreB}</div>
+                  <div style={{ fontSize: 13, color: colors.muted, marginTop: 4 }}>{g.scoreA}–{g.scoreB}</div>
                 </div>
               </div>
             </Link>

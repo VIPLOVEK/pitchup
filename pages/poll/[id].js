@@ -46,7 +46,7 @@ function VenueInfo({ location }) {
       href={venue.mapUrl}
       target="_blank"
       rel="noopener noreferrer"
-      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: colors.muted, fontSize: 12, textDecoration: 'none' }}
+      style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: colors.muted, fontSize: 13, textDecoration: 'none' }}
     >
       🗺️ Map · {venue.boot} boots
     </a>
@@ -64,7 +64,7 @@ function GameCancelled({ poll }) {
       <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 12px' }}>{poll.location}</p>
       <div style={{ textAlign: 'center', padding: '12px 0', color: colors.muted }}>
         <div style={{ fontSize: 32, marginBottom: 10 }}>😕</div>
-        <p style={{ fontSize: 14 }}>
+        <p style={{ fontSize: 15 }}>
           Not enough players joined ({(poll.players || []).length}/{poll.min_players} minimum) — game is off.
         </p>
       </div>
@@ -84,7 +84,7 @@ function PositionSummary({ players }) {
   const abbr = { Goalkeeper: 'GK', Defender: 'DEF', Midfielder: 'MID', Forward: 'FWD', Any: 'ANY' }
   const parts = order.filter(p => counts[p]).map(p => `${abbr[p]} ×${counts[p]}`)
   if (!parts.length) return null
-  return <div style={{ fontSize: 10, color: colors.muted, marginTop: 4, letterSpacing: '0.04em' }}>{parts.join(' · ')}</div>
+  return <div style={{ fontSize: 11, color: colors.muted, marginTop: 4, letterSpacing: '0.04em' }}>{parts.join(' · ')}</div>
 }
 
 // ── MVP Voting ────────────────────────────────────────────────────────────────
@@ -146,7 +146,7 @@ function MvpVoting({ poll }) {
                   <span style={{ fontSize: 13, fontWeight: 600, color: myPick === p.name ? colors.accent : colors.white }}>
                     {p.name}{myPick === p.name ? ' ✓' : ''}
                   </span>
-                  <span style={{ fontSize: 12, color: colors.muted }}>{p.votes} vote{p.votes !== 1 ? 's' : ''}</span>
+                  <span style={{ fontSize: 13, color: colors.muted }}>{p.votes} vote{p.votes !== 1 ? 's' : ''}</span>
                 </div>
                 <div style={{ height: 4, background: colors.pitchMid, borderRadius: 2, overflow: 'hidden' }}>
                   <div style={{
@@ -167,7 +167,7 @@ function MvpVoting({ poll }) {
       {!voterName && (
         <Input value={voterName} onChange={e => setVoterName(e.target.value)} placeholder="Your name to vote" />
       )}
-      <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 10px' }}>
+      <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 10px' }}>
         {myPick ? `Your pick: ${myPick} — tap another to change` : 'Who stood out today?'}
       </p>
       <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
@@ -212,7 +212,7 @@ function LeaveModal({ label, needsPin, onConfirm, onCancel, loading }) {
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(0,0,0,0.7)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <div style={{ background: '#0d1f38', borderRadius: '20px 20px 0 0', padding: '24px 20px 32px', width: '100%', maxWidth: 480 }}>
-        <div style={{ fontWeight: 800, fontSize: 17, marginBottom: 8 }}>{label}</div>
+        <div style={{ fontWeight: 800, fontSize: 18, marginBottom: 8 }}>{label}</div>
         {needsPin ? (
           <>
             <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 10px' }}>
@@ -227,7 +227,7 @@ function LeaveModal({ label, needsPin, onConfirm, onCancel, loading }) {
               autoFocus
             />
             {err && <p style={{ color: colors.danger, fontSize: 13, margin: '-6px 0 10px' }}>{err}</p>}
-            <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 16px' }}>
+            <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 16px' }}>
               Don't know your PIN? Ask the admin to reset it, or contact them directly to remove you.
             </p>
           </>
@@ -303,7 +303,7 @@ function PlayerStatusBanner({ poll, myEntry, onWaitlist, profile, name, loading,
               }
             }}
             disabled={loading}
-            style={{ background: '#22c55e', color: '#fff', border: 'none', borderRadius: 8, padding: '10px 20px', fontWeight: 700, fontSize: 14, cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1, width: '100%', marginTop: 10 }}
+            style={{ background: '#22c55e', color: '#fff', border: 'none', borderRadius: 8, padding: '10px 20px', fontWeight: 700, fontSize: 15, cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1, width: '100%', marginTop: 10 }}
           >
             ⚽ I can make it — confirm me
           </button>
@@ -319,11 +319,11 @@ function PlayerStatusBanner({ poll, myEntry, onWaitlist, profile, name, loading,
             border: `2px solid ${myTeam === 'A' ? 'rgba(255,255,255,0.35)' : 'rgba(239,68,68,0.5)'}`,
             textAlign: 'center',
           }}>
-            <div style={{ fontSize: 28, marginBottom: 4 }}>{myTeam === 'A' ? '⚪' : '🎨'}</div>
+            <div style={{ fontSize: 32, marginBottom: 4 }}>{myTeam === 'A' ? '⚪' : '🎨'}</div>
             <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: myTeam === 'A' ? 'rgba(255,255,255,0.6)' : 'rgba(239,68,68,0.8)', marginBottom: 2 }}>
               Your team
             </div>
-            <div style={{ fontSize: 20, fontWeight: 900, letterSpacing: '-0.5px', color: myTeam === 'A' ? '#fff' : '#ef4444' }}>
+            <div style={{ fontSize: 22, fontWeight: 900, letterSpacing: '-0.5px', color: myTeam === 'A' ? '#fff' : '#ef4444' }}>
               {myTeam === 'A' ? nameA : nameB}
             </div>
             <div style={{ fontSize: 13, fontWeight: 700, color: myTeam === 'A' ? 'rgba(255,255,255,0.55)' : 'rgba(239,68,68,0.7)', marginTop: 2 }}>
@@ -394,7 +394,7 @@ function WaitlistCard({ poll, waitlist, myEntry, onWaitlist, name, setName, prof
         return (
           <Card>
             <Label>{isConfirmedGame ? '🟡 Standby Queue' : 'Waiting list ⏳'}</Label>
-            <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 10px' }}>
+            <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 10px' }}>
               {isConfirmedGame
                 ? 'Admin will add you to the team if a spot opens. Priority goes in order below.'
                 : 'These players will be promoted automatically if someone drops out.'}
@@ -590,7 +590,7 @@ function Comments({ poll, profileName }) {
                       border: `1px solid ${reacted ? colors.accent + '44' : 'rgba(255,255,255,0.1)'}`,
                       borderRadius: 20,
                       padding: '2px 7px',
-                      fontSize: 14,
+                      fontSize: 15,
                       lineHeight: 1.4,
                       cursor: name.trim() ? 'pointer' : 'default',
                       color: reacted ? colors.accent : colors.muted,
@@ -709,7 +709,7 @@ function ConfirmedOptOut({ poll, loading, setLoading, setToast, setPoll }) {
         autoFocus
       />
       {notFound && (
-        <p style={{ color: colors.muted, fontSize: 12, margin: '-4px 0 8px' }}>
+        <p style={{ color: colors.muted, fontSize: 13, margin: '-4px 0 8px' }}>
           "{inputName}" isn't in the active squad.
         </p>
       )}
@@ -725,7 +725,7 @@ function ConfirmedOptOut({ poll, loading, setLoading, setToast, setPoll }) {
       )}
       <button
         onClick={() => { setOpen(false); setInputName('') }}
-        style={{ background: 'none', border: 'none', color: colors.muted, fontSize: 12, cursor: 'pointer', marginTop: 10, display: 'block' }}
+        style={{ background: 'none', border: 'none', color: colors.muted, fontSize: 13, cursor: 'pointer', marginTop: 10, display: 'block' }}
       >
         Cancel
       </button>
@@ -1105,22 +1105,22 @@ function GameConfirmed({ poll, profile, setToast }) {
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 16 }}>
               <div style={{ textAlign: 'center' }}>
                 <span style={{ fontSize: 32, fontWeight: 900, color: poll.score_a > poll.score_b ? colors.grassLight : colors.muted }}>{poll.score_a}</span>
-                {noSplit && <div style={{ fontSize: 10, color: colors.muted, marginTop: 2 }}>Us</div>}
+                {noSplit && <div style={{ fontSize: 11, color: colors.muted, marginTop: 2 }}>Us</div>}
               </div>
               <span style={{ fontSize: 16, fontWeight: 700, color: colors.muted }}>—</span>
               <div style={{ textAlign: 'center' }}>
                 <span style={{ fontSize: 32, fontWeight: 900, color: poll.score_b > poll.score_a ? colors.teamB : colors.muted }}>{poll.score_b}</span>
-                {noSplit && <div style={{ fontSize: 10, color: colors.muted, marginTop: 2 }}>{poll.opponent || 'Them'}</div>}
+                {noSplit && <div style={{ fontSize: 11, color: colors.muted, marginTop: 2 }}>{poll.opponent || 'Them'}</div>}
               </div>
             </div>
-            <div style={{ fontSize: 12, color: colors.muted, marginTop: 4 }}>
+            <div style={{ fontSize: 13, color: colors.muted, marginTop: 4 }}>
               {noSplit
                 ? poll.score_a === poll.score_b ? 'Draw' : poll.score_a > poll.score_b ? '🏆 Win!' : '💪 Good effort'
                 : poll.score_a === poll.score_b ? 'Draw' : poll.score_a > poll.score_b ? `⚪ ${nameA} wins` : `🎨 ${nameB} wins`}
             </div>
           </div>
         ) : noSplit ? (
-          <div style={{ textAlign: 'center', fontWeight: 900, fontSize: 28, color: colors.accent, letterSpacing: '0.1em', margin: '0 0 20px', textShadow: `0 0 20px ${colors.accent}66` }}>
+          <div style={{ textAlign: 'center', fontWeight: 900, fontSize: 32, color: colors.accent, letterSpacing: '0.1em', margin: '0 0 20px', textShadow: `0 0 20px ${colors.accent}66` }}>
             {poll.opponent ? `vs ${poll.opponent}` : 'VS'}
           </div>
         ) : null}
@@ -1166,7 +1166,7 @@ function GameConfirmed({ poll, profile, setToast }) {
         )}
         {noSplit ? (
           <div>
-            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.grassLight, marginBottom: 8 }}>
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.grassLight, marginBottom: 8 }}>
               👥 Squad
             </div>
             <PositionSummary players={squad} />
@@ -1181,7 +1181,7 @@ function GameConfirmed({ poll, profile, setToast }) {
         ) : (
         <div style={{ display: 'flex', gap: 16 }}>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.teamA, marginBottom: 2 }}>
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.teamA, marginBottom: 2 }}>
               {nameA}
             </div>
             <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.55)', marginBottom: 2 }}>⚪ White</div>
@@ -1207,14 +1207,14 @@ function GameConfirmed({ poll, profile, setToast }) {
                   }}>
                     <Avatar name={p.name} src={p.avatar_url} size={22} />
                     {p.name}
-                    {isMe && <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: '0.06em', background: 'rgba(255,255,255,0.2)', color: '#fff', borderRadius: 4, padding: '1px 5px' }}>YOU</span>}
+                    {isMe && <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.06em', background: 'rgba(255,255,255,0.2)', color: '#fff', borderRadius: 4, padding: '1px 5px' }}>YOU</span>}
                   </span>
                 </div>
               )
             })}
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.teamB, marginBottom: 2 }}>
+            <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.teamB, marginBottom: 2 }}>
               {nameB}
             </div>
             <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.45)', marginBottom: 2 }}>🎨 <RainbowColors /></div>
@@ -1241,7 +1241,7 @@ function GameConfirmed({ poll, profile, setToast }) {
                     <span style={{ letterSpacing: 0 }}>{[...p.name].map((ch, j) => (
                       <span key={j} style={{ color: RAINBOW[j % RAINBOW.length] }}>{ch}</span>
                     ))}</span>
-                    {isMe && <span style={{ fontSize: 9, fontWeight: 800, letterSpacing: '0.06em', background: 'rgba(255,255,255,0.1)', color: RAINBOW[0], borderRadius: 4, padding: '1px 5px' }}>YOU</span>}
+                    {isMe && <span style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.06em', background: 'rgba(255,255,255,0.1)', color: RAINBOW[0], borderRadius: 4, padding: '1px 5px' }}>YOU</span>}
                   </span>
                 </div>
               )
@@ -1253,7 +1253,7 @@ function GameConfirmed({ poll, profile, setToast }) {
         {/* Share block */}
         <div style={{ marginTop: 20, background: colors.pitchMid, borderRadius: 8, padding: '12px 14px' }}>
           <div style={{ fontSize: 11, color: colors.muted, fontWeight: 600, marginBottom: 8 }}>📤 SHARE TEAMS</div>
-          <pre style={{ fontSize: 12, color: colors.muted, whiteSpace: 'pre-wrap', lineHeight: 1.6, fontFamily: 'inherit', margin: '0 0 10px', borderRadius: 6, background: colors.pitch, padding: '8px 10px' }}>
+          <pre style={{ fontSize: 13, color: colors.muted, whiteSpace: 'pre-wrap', lineHeight: 1.6, fontFamily: 'inherit', margin: '0 0 10px', borderRadius: 6, background: colors.pitch, padding: '8px 10px' }}>
             {whatsappText}
           </pre>
           <button
@@ -1350,7 +1350,7 @@ function DraftTeams({ poll, active }) {
       <Card>
         <Label>Squad</Label>
         {!isConfirmed && (
-          <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 14px' }}>
+          <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 14px' }}>
             No team split — everyone plays together as one squad.
           </p>
         )}
@@ -1370,13 +1370,13 @@ function DraftTeams({ poll, active }) {
     <Card>
       <Label>{isConfirmed ? 'Teams' : 'Draft teams — updates as players join'}</Label>
       {!isConfirmed && (
-        <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 14px' }}>
+        <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 14px' }}>
           These are provisional teams based on who's joined so far. Final balanced teams are set when the game is confirmed.
         </p>
       )}
       <div style={{ display: 'flex', gap: 16 }}>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.teamA, marginBottom: 8 }}>
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.teamA, marginBottom: 8 }}>
             {nameA}
           </div>
           <PositionSummary players={teamA} />
@@ -1387,7 +1387,7 @@ function DraftTeams({ poll, active }) {
           ))}
         </div>
         <div style={{ flex: 1 }}>
-          <div style={{ fontSize: 12, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.teamB, marginBottom: 8 }}>
+          <div style={{ fontSize: 13, fontWeight: 800, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.teamB, marginBottom: 8 }}>
             {nameB}
           </div>
           <PositionSummary players={teamB} />
@@ -1480,7 +1480,7 @@ function AdminBar({ poll, onUpdate }) {
           flexDirection: 'column',
           gap: 6,
         }}>
-          <div style={{ fontSize: 10, fontWeight: 700, color: colors.accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4, paddingLeft: 2 }}>
+          <div style={{ fontSize: 11, fontWeight: 700, color: colors.accent, letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: 4, paddingLeft: 2 }}>
             Admin controls
           </div>
 
@@ -1517,7 +1517,7 @@ function AdminBar({ poll, onUpdate }) {
             return (
               <div style={{ marginTop: 4 }}>
                 <div style={{ height: 1, background: 'rgba(255,255,255,0.07)', margin: '4px 0 8px' }} />
-                <div style={{ fontSize: 10, fontWeight: 700, color: colors.accent, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 6 }}>
+                <div style={{ fontSize: 11, fontWeight: 700, color: colors.accent, letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: 6 }}>
                   💵 Pitch Fee · ${poll.pitch_fee} total · ${perPerson}/person
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginBottom: 6 }}>
@@ -1529,7 +1529,7 @@ function AdminBar({ poll, onUpdate }) {
                       style={{
                         background: p.paid ? 'rgba(34,197,94,0.15)' : 'rgba(255,255,255,0.05)',
                         border: `1px solid ${p.paid ? 'rgba(34,197,94,0.4)' : 'rgba(255,255,255,0.1)'}`,
-                        borderRadius: 20, padding: '3px 10px', fontSize: 12, fontWeight: 600,
+                        borderRadius: 20, padding: '3px 10px', fontSize: 13, fontWeight: 600,
                         color: p.paid ? '#22c55e' : colors.muted, cursor: 'pointer',
                       }}
                     >
@@ -1549,7 +1549,7 @@ function AdminBar({ poll, onUpdate }) {
           <Link
             href="/admin"
             onClick={() => setOpen(false)}
-            style={{ color: colors.muted, fontSize: 12, fontWeight: 600, padding: '6px 2px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+            style={{ color: colors.muted, fontSize: 13, fontWeight: 600, padding: '6px 2px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
           >
             All admin controls
             <span style={{ opacity: 0.5 }}>→</span>
@@ -1892,8 +1892,8 @@ export default function PollPage({ poll: initialPoll, error }) {
               const label = hours > 48 ? `in ${Math.ceil(diffMs / 86400000)} days` : hours > 0 ? `in ${hours}h ${mins}m` : `in ${mins}m`
               return (
                 <div style={{ background: 'rgba(245,158,11,0.08)', border: '1px solid rgba(245,158,11,0.25)', borderRadius: 10, padding: '10px 14px', marginBottom: 16, textAlign: 'left' }}>
-                  <div style={{ fontSize: 12, fontWeight: 800, color: '#f59e0b', marginBottom: 4 }}>⏰ Voting closes {label}</div>
-                  <div style={{ fontSize: 12, color: colors.muted, lineHeight: 1.5 }}>
+                  <div style={{ fontSize: 13, fontWeight: 800, color: '#f59e0b', marginBottom: 4 }}>⏰ Voting closes {label}</div>
+                  <div style={{ fontSize: 13, color: colors.muted, lineHeight: 1.5 }}>
                     Once voting closes, the organiser confirms the game time and locks the teams. You'll get a push notification.
                   </div>
                 </div>
@@ -2006,7 +2006,7 @@ export default function PollPage({ poll: initialPoll, error }) {
           </>
         )}
         {(poll.declines || []).length > 0 && (
-          <div style={{ fontSize: 12, color: colors.muted, margin: '8px 0 0' }}>
+          <div style={{ fontSize: 13, color: colors.muted, margin: '8px 0 0' }}>
             😕 {poll.declines.length} can't make it
           </div>
         )}
@@ -2090,12 +2090,12 @@ export default function PollPage({ poll: initialPoll, error }) {
                   placeholder={`Enter your PIN to confirm it's you`}
                   type="password"
                 />
-                <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 10px' }}>
+                <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 10px' }}>
                   We recognise "{matchedPlayer.name}" — enter your PIN to join as them.
                 </p>
               </>
             ) : (
-              <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 10px' }}>
+              <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 10px' }}>
                 <Link href="/profile" style={{ color: colors.accent, textDecoration: 'underline' }}>Set up a profile</Link> to save your name and get notified about future games.
               </p>
             )}
@@ -2105,7 +2105,7 @@ export default function PollPage({ poll: initialPoll, error }) {
           <button
             onClick={() => setIsTentative(false)}
             style={{
-              flex: 1, padding: '10px 0', borderRadius: 10, cursor: 'pointer', fontWeight: 700, fontSize: 14, transition: 'all 0.15s',
+              flex: 1, padding: '10px 0', borderRadius: 10, cursor: 'pointer', fontWeight: 700, fontSize: 15, transition: 'all 0.15s',
               border: `2px solid ${!isTentative ? colors.grassLight : colors.grass + '33'}`,
               background: !isTentative ? colors.grassLight + '18' : 'transparent',
               color: !isTentative ? colors.grassLight : colors.muted,
@@ -2116,7 +2116,7 @@ export default function PollPage({ poll: initialPoll, error }) {
           <button
             onClick={() => setIsTentative(true)}
             style={{
-              flex: 1, padding: '10px 0', borderRadius: 10, cursor: 'pointer', fontWeight: 700, fontSize: 14, transition: 'all 0.15s',
+              flex: 1, padding: '10px 0', borderRadius: 10, cursor: 'pointer', fontWeight: 700, fontSize: 15, transition: 'all 0.15s',
               border: `2px solid ${isTentative ? '#f59e0b' : colors.grass + '33'}`,
               background: isTentative ? 'rgba(245,158,11,0.12)' : 'transparent',
               color: isTentative ? '#f59e0b' : colors.muted,
@@ -2149,7 +2149,7 @@ export default function PollPage({ poll: initialPoll, error }) {
                 color: guests === n ? colors.accent : colors.muted,
                 borderRadius: 8,
                 padding: '6px 14px',
-                fontSize: 12,
+                fontSize: 13,
                 fontWeight: 600,
                 cursor: 'pointer',
                 transition: 'all 0.15s',
@@ -2163,7 +2163,7 @@ export default function PollPage({ poll: initialPoll, error }) {
           <div style={{ marginBottom: 14 }}>
             {Array.from({ length: guests }, (_, i) => (
               <div key={i} style={{ marginBottom: 10 }}>
-                <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 6px' }}>
+                <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 6px' }}>
                   Guest {guests > 1 ? i + 1 : ''} position <span style={{ fontWeight: 400 }}>(helps balance teams)</span>
                 </p>
                 <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
@@ -2179,7 +2179,7 @@ export default function PollPage({ poll: initialPoll, error }) {
                           border: `1.5px solid ${selected ? colors.accent : colors.grass + '33'}`,
                           color: selected ? colors.accent : colors.muted,
                           borderRadius: 8, padding: '5px 10px',
-                          fontSize: 12, fontWeight: 600, cursor: 'pointer',
+                          fontSize: 13, fontWeight: 600, cursor: 'pointer',
                         }}
                       >
                         {label}
@@ -2193,7 +2193,7 @@ export default function PollPage({ poll: initialPoll, error }) {
         )}
         {poll.split_by_club && !isTentative && (
           <div style={{ marginBottom: 16 }}>
-            <p style={{ fontWeight: 700, fontSize: 14, color: colors.white, margin: '0 0 8px' }}>
+            <p style={{ fontWeight: 700, fontSize: 15, color: colors.white, margin: '0 0 8px' }}>
               ⚽ Which team are you playing for?
             </p>
             <div style={{ display: 'flex', gap: 8 }}>
@@ -2212,7 +2212,7 @@ export default function PollPage({ poll: initialPoll, error }) {
                     background: clubTeam === key ? color + '22' : 'transparent',
                     color: clubTeam === key ? color : colors.muted,
                     fontWeight: 700,
-                    fontSize: 14,
+                    fontSize: 15,
                     cursor: 'pointer',
                   }}
                 >
@@ -2223,7 +2223,7 @@ export default function PollPage({ poll: initialPoll, error }) {
           </div>
         )}
         {!isTentative && <p style={{ color: colors.white, fontSize: 13, fontWeight: 600, margin: '16px 0 2px' }}>📅 Pick your time</p>}
-        {!isTentative && <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 10px' }}>👆 Tap a slot to join — select all times that work for you.</p>}
+        {!isTentative && <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 10px' }}>👆 Tap a slot to join — select all times that work for you.</p>}
         {!isTentative && <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {(() => {
             return poll.slots.map((slot, i) => {
@@ -2325,7 +2325,7 @@ export default function PollPage({ poll: initialPoll, error }) {
               }}
               style={{ marginTop: 2, flexShrink: 0 }}
             />
-            <span style={{ fontSize: 12, color: colors.muted, lineHeight: 1.5 }}>
+            <span style={{ fontSize: 13, color: colors.muted, lineHeight: 1.5 }}>
               I confirm I am 18+, fit to play contact sport, and understand that participation is at my own risk. PitchUp accepts no liability for injury or loss.{' '}
               <a href="/terms" style={{ color: colors.muted, textDecoration: 'underline' }}>Full terms</a>
             </span>
@@ -2344,7 +2344,7 @@ export default function PollPage({ poll: initialPoll, error }) {
               border: `2px solid ${(isTentative || selectedSlots.length > 0) && name.trim() ? (isTentative ? '#f59e0b' : colors.grassLight) : colors.grass + '22'}`,
               borderRadius: 14,
               padding: '17px 20px',
-              fontSize: 17,
+              fontSize: 18,
               fontWeight: 800,
               cursor: (isTentative || selectedSlots.length > 0) ? 'pointer' : 'default',
               transition: 'all 0.2s',

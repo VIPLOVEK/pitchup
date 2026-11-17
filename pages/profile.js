@@ -108,7 +108,7 @@ function ProfilePinModal({ title, description, onConfirm, onCancel, loading }) {
   return (
     <div style={{ position: 'fixed', inset: 0, zIndex: 300, background: 'rgba(0,0,0,0.72)', display: 'flex', alignItems: 'flex-end', justifyContent: 'center' }}>
       <div style={{ background: '#0d1f38', borderRadius: '20px 20px 0 0', padding: '24px 20px 36px', width: '100%', maxWidth: 480 }}>
-        <div style={{ fontWeight: 800, fontSize: 17, marginBottom: 6 }}>{title}</div>
+        <div style={{ fontWeight: 800, fontSize: 18, marginBottom: 6 }}>{title}</div>
         {description && <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 14px' }}>{description}</p>}
         <Input
           type="password"
@@ -176,7 +176,7 @@ function SkillPicker({ rating, onChange, compact }) {
               color: selected ? colors.accent : colors.muted,
               borderRadius: 8,
               padding: compact ? '4px 8px' : '6px 12px',
-              fontSize: compact ? 12 : 13,
+              fontSize: 13,
               fontWeight: 600,
               cursor: 'pointer',
             }}
@@ -278,7 +278,7 @@ function AutoJoinSection({ player, showToast }) {
             transition: 'left 0.15s',
           }} />
         </button>
-        <span style={{ fontSize: 14, fontWeight: 600 }}>
+        <span style={{ fontSize: 15, fontWeight: 600 }}>
           {autoJoin ? 'Auto-join enabled' : 'Auto-join disabled'}
         </span>
       </div>
@@ -390,10 +390,10 @@ function GroupsSection({ player, showToast }) {
             ) : (
               <span style={{ width: 10, height: 10, borderRadius: radius.full, background: g.color || colors.grassLight, flexShrink: 0 }} />
             )}
-            <div style={{ fontWeight: 600, fontSize: 14 }}>{g.name}</div>
+            <div style={{ fontWeight: 600, fontSize: 15 }}>{g.name}</div>
           </div>
-          {g.status === 'approved' && <span style={{ color: colors.grassLight, fontSize: 12, fontWeight: 700 }}>✓ Member</span>}
-          {g.status === 'pending' && <span style={{ color: colors.muted, fontSize: 12, fontWeight: 700 }}>⏳ Pending</span>}
+          {g.status === 'approved' && <span style={{ color: colors.grassLight, fontSize: 13, fontWeight: 700 }}>✓ Member</span>}
+          {g.status === 'pending' && <span style={{ color: colors.muted, fontSize: 13, fontWeight: 700 }}>⏳ Pending</span>}
           {!g.status && (
             <Btn small variant="ghost" onClick={() => requestJoin(g.id)}>Request to join</Btn>
           )}
@@ -737,7 +737,7 @@ export default function ProfilePage() {
                     type="button"
                     onClick={() => { setEditName(player.name); setEditPhone(player.phone || ''); setEditBirthYear(player.year_of_birth ? String(player.year_of_birth) : ''); setEditingInfo(true) }}
                     title="Edit name & phone"
-                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: colors.muted, fontSize: 14, padding: '2px 4px', lineHeight: 1 }}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', color: colors.muted, fontSize: 15, padding: '2px 4px', lineHeight: 1 }}
                   >
                     ✏️
                   </button>
@@ -769,7 +769,7 @@ export default function ProfilePage() {
             Skill level <span style={{ color: colors.muted, fontWeight: 400 }}>(used to build balanced teams — skill, position and age are all factored in)</span>
           </p>
           {skillRatingStale && (
-            <p style={{ color: colors.accent, fontSize: 12, margin: '0 0 8px' }}>
+            <p style={{ color: colors.accent, fontSize: 13, margin: '0 0 8px' }}>
               🔄 It's been a while since you updated this — still feels right?
             </p>
           )}
@@ -789,7 +789,7 @@ export default function ProfilePage() {
           {/* Change PIN */}
           {changingPin ? (
             <div style={{ marginTop: 16, padding: '14px', background: colors.pitchMid, borderRadius: 10 }}>
-              <div style={{ fontWeight: 700, fontSize: 14, marginBottom: 10 }}>Change PIN</div>
+              <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 10 }}>Change PIN</div>
               <Input
                 type="password"
                 inputMode="numeric"
@@ -914,7 +914,7 @@ export default function ProfilePage() {
 
         {error && <p style={{ color: colors.danger, fontSize: 13, marginBottom: 10 }}>{error}</p>}
 
-        <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 14px' }}>
+        <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 14px' }}>
           {mode === 'create'
             ? 'Your profile lets you join without retyping your name, and tracks your preferred position for team balancing.'
             : "Log in with the name and PIN you used when creating your profile. If an admin reset your PIN, just enter your name and a new 4-6 digit PIN to set it."}

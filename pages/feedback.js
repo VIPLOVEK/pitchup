@@ -120,7 +120,7 @@ export default function FeedbackPage() {
         <Label>{requests ? `${requests.length} suggestion${requests.length === 1 ? '' : 's'}` : 'Suggestions'}</Label>
         {requests === null && <Spinner label="Loading suggestions..." />}
         {requests?.length === 0 && (
-          <p style={{ color: colors.muted, fontSize: 14, textAlign: 'center', padding: '12px 0' }}>
+          <p style={{ color: colors.muted, fontSize: 15, textAlign: 'center', padding: '12px 0' }}>
             No suggestions yet — be the first!
           </p>
         )}
@@ -154,14 +154,14 @@ export default function FeedbackPage() {
               </button>
               <div style={{ flex: 1 }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                  <span style={{ fontWeight: 700, fontSize: 14 }}>{r.title}</span>
+                  <span style={{ fontWeight: 700, fontSize: 15 }}>{r.title}</span>
                   <Pill color={STATUS_COLORS[r.status] || colors.muted}>{STATUS_LABELS[r.status] || r.status}</Pill>
                 </div>
                 {r.description && (
                   <p style={{ color: colors.muted, fontSize: 13, margin: '4px 0 0' }}>{r.description}</p>
                 )}
                 {r.author_name && (
-                  <p style={{ color: colors.muted, fontSize: 12, margin: '4px 0 0' }}>— {r.author_name}</p>
+                  <p style={{ color: colors.muted, fontSize: 13, margin: '4px 0 0' }}>— {r.author_name}</p>
                 )}
               </div>
             </div>

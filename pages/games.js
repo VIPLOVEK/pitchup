@@ -18,7 +18,7 @@ export default function GamesPage({ polls }) {
       <Card>
         <Label>{confirmed.length} confirmed game{confirmed.length !== 1 ? 's' : ''}</Label>
         {confirmed.length === 0 && (
-          <p style={{ color: colors.muted, fontSize: 14, textAlign: 'center', margin: 0 }}>No confirmed games yet.</p>
+          <p style={{ color: colors.muted, fontSize: 15, textAlign: 'center', margin: 0 }}>No confirmed games yet.</p>
         )}
         {confirmed.map((poll, i) => (
           <Link key={poll.id} href={`/poll/${poll.id}`} style={{ textDecoration: 'none' }}>
@@ -28,12 +28,12 @@ export default function GamesPage({ polls }) {
               cursor: 'pointer',
             }}>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 14, color: colors.white }}>{poll.title}</div>
-                <div style={{ fontSize: 12, color: colors.muted, marginTop: 2 }}>
+                <div style={{ fontWeight: 700, fontSize: 15, color: colors.white }}>{poll.title}</div>
+                <div style={{ fontSize: 13, color: colors.muted, marginTop: 2 }}>
                   {poll.game_time ? formatSlot(poll.game_time) : poll.location}
                   {poll.game_time && <span style={{ marginLeft: 6 }}>· {poll.location}</span>}
                 </div>
-                <div style={{ fontSize: 12, color: colors.muted, marginTop: 1 }}>
+                <div style={{ fontSize: 13, color: colors.muted, marginTop: 1 }}>
                   👥 {(poll.players || []).length} players
                 </div>
               </div>
@@ -58,8 +58,8 @@ export default function GamesPage({ polls }) {
                 cursor: 'pointer',
               }}>
                 <div>
-                  <div style={{ fontWeight: 700, fontSize: 14, color: colors.muted }}>{poll.title}</div>
-                  <div style={{ fontSize: 12, color: colors.muted, marginTop: 2 }}>
+                  <div style={{ fontWeight: 700, fontSize: 15, color: colors.muted }}>{poll.title}</div>
+                  <div style={{ fontSize: 13, color: colors.muted, marginTop: 2 }}>
                     {poll.location} · {(poll.players || []).length}/{poll.min_players} players
                   </div>
                 </div>

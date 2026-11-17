@@ -85,8 +85,8 @@ function buildFormation(team) {
 // Fixed Y position (px from the team's own goal line) for each line type,
 // so the formation always reads like a real lineup — a line's vertical
 // slot never shifts just because another line (e.g. no GK) is absent.
-const LINE_Y = { Goalkeeper: 28, Defender: 95, Midfielder: 160, Forward: 222 }
-const HALF_HEIGHT = 278
+const LINE_Y = { Goalkeeper: 66, Defender: 130, Midfielder: 194, Forward: 256 }
+const HALF_HEIGHT = 312
 
 function lineY(label, fromBottom) {
   const t = LINE_Y[label]
@@ -97,8 +97,8 @@ function lineY(label, fromBottom) {
 // counts are small for most team sizes, so this rarely kicks in).
 function sizeForWidth(maxLineSize) {
   if (maxLineSize <= 3) return { avatar: 36, font: 11, labelW: 82 }
-  if (maxLineSize <= 5) return { avatar: 28, font: 9, labelW: 60 }
-  return { avatar: 22, font: 8, labelW: 46 }
+  if (maxLineSize <= 5) return { avatar: 28, font: 11, labelW: 64 }
+  return { avatar: 22, font: 11, labelW: 52 }
 }
 
 // Every player's avatar ring (and initials-fallback background) is tinted

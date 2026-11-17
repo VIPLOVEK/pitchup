@@ -7,7 +7,7 @@ function AvatarShare({ name, src }) {
   const hue = [...(name || '')].reduce((h, c) => h + c.charCodeAt(0), 0) % 360
   if (src) return <img src={src} alt={name} style={{ width: 24, height: 24, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
   return (
-    <span style={{ width: 24, height: 24, borderRadius: '50%', flexShrink: 0, background: `hsl(${hue},40%,35%)`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 10, fontWeight: 700, color: '#fff' }}>
+    <span style={{ width: 24, height: 24, borderRadius: '50%', flexShrink: 0, background: `hsl(${hue},40%,35%)`, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 700, color: '#fff' }}>
       {initials}
     </span>
   )
@@ -48,7 +48,7 @@ export default function SharePage({ poll, error }) {
     : []
 
   const playerRow = (p, i, list, borderColor) => (
-    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 14, color: colors.white, padding: '5px 0', borderBottom: i < list.length - 1 ? `1px solid ${borderColor}` : 'none' }}>
+    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 15, color: colors.white, padding: '5px 0', borderBottom: i < list.length - 1 ? `1px solid ${borderColor}` : 'none' }}>
       <AvatarShare name={p.name} src={p.avatar_url} />
       {p.name}
     </div>
@@ -58,7 +58,7 @@ export default function SharePage({ poll, error }) {
     const grouped = groupByPosition(players)
     return grouped.map(({ label, players: grp }) => (
       <div key={label} style={{ marginBottom: 10 }}>
-        <div style={{ fontSize: 10, fontWeight: 800, letterSpacing: '0.12em', color: borderColor, opacity: 0.7, textTransform: 'uppercase', marginBottom: 4 }}>{label}</div>
+        <div style={{ fontSize: 11, fontWeight: 800, letterSpacing: '0.12em', color: borderColor, opacity: 0.7, textTransform: 'uppercase', marginBottom: 4 }}>{label}</div>
         {grp.map((p, i) => playerRow(p, i, grp, borderColor))}
       </div>
     ))
@@ -76,7 +76,7 @@ export default function SharePage({ poll, error }) {
     }}>
       {/* Header */}
       <div style={{ textAlign: 'center', marginBottom: 28, paddingTop: 16 }}>
-        <div style={{ fontSize: 36, marginBottom: 8 }}>⚽</div>
+        <div style={{ fontSize: 32, marginBottom: 8 }}>⚽</div>
         <h1 style={{ fontSize: 22, fontWeight: 900, color: colors.white, margin: '0 0 4px', letterSpacing: '-0.5px' }}>{poll.title}</h1>
         {poll.opponent && (
           <p style={{ fontSize: 15, fontWeight: 700, color: colors.accent, margin: '2px 0 4px' }}>vs {poll.opponent}</p>
@@ -84,9 +84,9 @@ export default function SharePage({ poll, error }) {
         <p style={{ color: colors.muted, fontSize: 13, margin: 0 }}>📅 {formatSlot(poll.game_time)} · 📍 {poll.location}</p>
         {poll.score_a != null && (
           <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 12 }}>
-            <span style={{ fontSize: 36, fontWeight: 900, color: poll.score_a > poll.score_b ? colors.teamA : colors.white }}>{poll.score_a}</span>
+            <span style={{ fontSize: 32, fontWeight: 900, color: poll.score_a > poll.score_b ? colors.teamA : colors.white }}>{poll.score_a}</span>
             <span style={{ color: colors.muted, fontWeight: 700, fontSize: 18 }}>—</span>
-            <span style={{ fontSize: 36, fontWeight: 900, color: poll.score_b > poll.score_a ? colors.teamB : colors.white }}>{poll.score_b}</span>
+            <span style={{ fontSize: 32, fontWeight: 900, color: poll.score_b > poll.score_a ? colors.teamB : colors.white }}>{poll.score_b}</span>
           </div>
         )}
       </div>
@@ -117,7 +117,7 @@ export default function SharePage({ poll, error }) {
         </div>
       )}
 
-      <div style={{ marginTop: 28, fontSize: 12, color: colors.muted, textAlign: 'center' }}>
+      <div style={{ marginTop: 28, fontSize: 13, color: colors.muted, textAlign: 'center' }}>
         pitchup.app · screenshot &amp; share ⚽
       </div>
     </div>

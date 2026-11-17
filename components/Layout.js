@@ -114,7 +114,7 @@ function DisclaimerModal() {
         maxHeight: '90vh',
         overflowY: 'auto',
       }}>
-        <div style={{ fontSize: 36, textAlign: 'center', marginBottom: 12 }}>⚽</div>
+        <div style={{ fontSize: 32, textAlign: 'center', marginBottom: 12 }}>⚽</div>
         <h2 style={{ fontSize: 18, fontWeight: 800, margin: '0 0 8px', textAlign: 'center', color: colors.white }}>
           Before you play
         </h2>
@@ -157,7 +157,7 @@ function DisclaimerModal() {
         </button>
 
         <p style={{ textAlign: 'center', margin: '12px 0 0' }}>
-          <a href="/terms" style={{ color: '#4a5568', fontSize: 12 }}>View full terms & conditions</a>
+          <a href="/terms" style={{ color: '#4a5568', fontSize: 13 }}>View full terms & conditions</a>
         </p>
       </div>
     </div>
@@ -276,10 +276,10 @@ export default function Layout({ children, title = 'PitchUp', description = 'Pit
       <main style={{ maxWidth: 480, margin: '0 auto', padding: '24px 16px 118px' }}>
         {children}
         <div style={{ textAlign: 'center', marginTop: 12, display: 'flex', justifyContent: 'center', gap: 16 }}>
-          <Link href="/feedback" style={{ color: colors.muted, fontSize: 12, fontWeight: 600, letterSpacing: '0.02em' }}>
+          <Link href="/feedback" style={{ color: colors.muted, fontSize: 13, fontWeight: 600, letterSpacing: '0.02em' }}>
             💡 Suggest a feature
           </Link>
-          <Link href="/terms" style={{ color: colors.muted, fontSize: 12, fontWeight: 600, letterSpacing: '0.02em' }}>
+          <Link href="/terms" style={{ color: colors.muted, fontSize: 13, fontWeight: 600, letterSpacing: '0.02em' }}>
             Terms
           </Link>
         </div>
@@ -335,7 +335,7 @@ export default function Layout({ children, title = 'PitchUp', description = 'Pit
               <span style={{
                 position: 'relative',
                 zIndex: 1,
-                fontSize: 10,
+                fontSize: 11,
                 fontWeight: active ? 700 : 500,
                 color: active ? colors.accent : colors.muted,
                 letterSpacing: '0.03em',

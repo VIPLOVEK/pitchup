@@ -10,15 +10,15 @@ const Section = ({ title, children }) => (
 )
 
 const P = ({ children }) => (
-  <p style={{ color: colors.muted, fontSize: 14, lineHeight: 1.7, margin: '0 0 10px' }}>{children}</p>
+  <p style={{ color: colors.muted, fontSize: 15, lineHeight: 1.7, margin: '0 0 10px' }}>{children}</p>
 )
 
 export default function TermsPage() {
   return (
     <Layout title="Terms & Conditions — PitchUp">
       <Card>
-        <h1 style={{ fontSize: 20, fontWeight: 800, margin: '0 0 4px' }}>Terms & Conditions</h1>
-        <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 24px' }}>Last updated: July 2025</p>
+        <h1 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 4px' }}>Terms & Conditions</h1>
+        <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 24px' }}>Last updated: July 2025</p>
 
         <Section title="What PitchUp is">
           <P>PitchUp is an informal social tool for organising recreational football games. It is not a registered sports club, coaching organisation, or commercial service. The app is provided as-is for the convenience of its members.</P>
@@ -40,7 +40,7 @@ export default function TermsPage() {
 
         <Section title="No liability">
           <P>PitchUp and its organisers, to the fullest extent permitted by law, accept no responsibility or liability for:</P>
-          <ul style={{ color: colors.muted, fontSize: 14, lineHeight: 1.8, paddingLeft: 20, margin: '0 0 10px' }}>
+          <ul style={{ color: colors.muted, fontSize: 15, lineHeight: 1.8, paddingLeft: 20, margin: '0 0 10px' }}>
             <li>Any injury sustained before, during, or after a game</li>
             <li>Any loss or damage to personal property</li>
             <li>Any cancellation of a game for any reason</li>

@@ -223,7 +223,7 @@ export default function MatchPage() {
           </div>
         </div>
 
-        {match.venue && <p style={{ textAlign: 'center', color: colors.muted, fontSize: 12, margin: 0 }}>📍 {match.venue}</p>}
+        {match.venue && <p style={{ textAlign: 'center', color: colors.muted, fontSize: 13, margin: 0 }}>📍 {match.venue}</p>}
       </Card>
 
       {/* Prediction */}
@@ -268,7 +268,7 @@ export default function MatchPage() {
                     borderRadius: 12, padding: '10px 6px', cursor: 'pointer',
                     transition: 'all 0.15s',
                   }}>
-                  <span style={{ fontSize: 20 }}>{opt.flag}</span>
+                  <span style={{ fontSize: 22 }}>{opt.flag}</span>
                   <span style={{ fontSize: 11, fontWeight: 700, color: picked ? colors.accent : colors.muted, textAlign: 'center', lineHeight: 1.2 }}>{opt.label}</span>
                 </button>
               )
@@ -292,7 +292,7 @@ export default function MatchPage() {
               { key: 'away', label: match.team_away, pct: awayPct, color: colors.grassLight },
             ].map(row => (
               <div key={row.key} style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 6 }}>
-                <span style={{ fontSize: 12, color: row.color, fontWeight: 600, width: 80, flexShrink: 0 }}>{row.label}</span>
+                <span style={{ fontSize: 13, color: row.color, fontWeight: 600, width: 80, flexShrink: 0 }}>{row.label}</span>
                 <div style={{ flex: 1, height: 6, background: 'rgba(255,255,255,0.06)', borderRadius: 3, overflow: 'hidden' }}>
                   <div style={{ width: `${row.pct}%`, height: '100%', background: row.color, borderRadius: 3, transition: 'width 0.6s ease' }} />
                 </div>
@@ -316,7 +316,7 @@ export default function MatchPage() {
               <div key={msg.id} style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
                 <Avatar name={msg.author} size={26} />
                 <div style={{ flex: 1 }}>
-                  <span style={{ fontSize: 12, fontWeight: 700, color: colors.accent }}>{msg.author}</span>
+                  <span style={{ fontSize: 13, fontWeight: 700, color: colors.accent }}>{msg.author}</span>
                   <span style={{ fontSize: 11, color: colors.muted, marginLeft: 6 }}>
                     {new Date(msg.created_at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })}
                   </span>
@@ -364,7 +364,7 @@ export default function MatchPage() {
             placeholder="Say something..."
             style={{
               flex: 1, background: 'rgba(6,13,24,0.6)', border: '1px solid rgba(255,255,255,0.1)',
-              borderRadius: radius.md, color: colors.white, padding: '10px 12px', fontSize: 14, outline: 'none',
+              borderRadius: radius.md, color: colors.white, padding: '10px 12px', fontSize: 15, outline: 'none',
             }}
           />
           <Btn onClick={sendChat} disabled={sendingChat || !chatMsg.trim() || !playerName.trim()}>Send</Btn>
@@ -413,7 +413,7 @@ export default function MatchPage() {
               onChange={e => setAdminStatus(e.target.value)}
               style={{
                 width: '100%', background: 'rgba(6,13,24,0.8)', border: '1px solid rgba(255,255,255,0.1)',
-                borderRadius: radius.md, color: colors.white, padding: '10px 12px', fontSize: 14, outline: 'none',
+                borderRadius: radius.md, color: colors.white, padding: '10px 12px', fontSize: 15, outline: 'none',
               }}
             >
               <option value="upcoming">Upcoming</option>

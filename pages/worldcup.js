@@ -63,14 +63,14 @@ function WCHero() {
         FIFA
       </div>
       <h1 style={{
-        fontSize: 26, fontWeight: 900, letterSpacing: '-0.5px',
+        fontSize: 22, fontWeight: 900, letterSpacing: '-0.5px',
         margin: '0 0 4px', lineHeight: 1.1,
         background: `linear-gradient(135deg, #fff 30%, ${FIFA_GOLD} 100%)`,
         WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent',
       }}>
         World Cup 2026™
       </h1>
-      <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 12, marginBottom: 12 }}>
+      <div style={{ color: 'rgba(255,255,255,0.5)', fontSize: 13, marginBottom: 12 }}>
         🇺🇸 USA &nbsp;·&nbsp; 🇨🇦 Canada &nbsp;·&nbsp; 🇲🇽 Mexico
       </div>
       <div style={{
@@ -78,7 +78,7 @@ function WCHero() {
         background: `rgba(240,192,48,0.1)`,
         border: `1px solid rgba(240,192,48,0.25)`,
         borderRadius: 20, padding: '4px 14px',
-        fontSize: 12, fontWeight: 700, color: FIFA_GOLD,
+        fontSize: 13, fontWeight: 700, color: FIFA_GOLD,
       }}>
         Predict every match · Chat with your crew
       </div>
@@ -128,7 +128,7 @@ function MatchCard({ match, myPrediction, preds }) {
 
         {/* Stage + time row */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
-          <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)' }}>
+          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.35)' }}>
             {match.group_name ? `Group ${match.group_name}` : STAGE_LABELS[match.stage] || match.stage}
           </span>
           {isLive ? (
@@ -136,7 +136,7 @@ function MatchCard({ match, myPrediction, preds }) {
               <span className="spinner-ball" style={{ fontSize: 8, animation: 'pulse 1s ease-in-out infinite' }}>●</span> LIVE
             </span>
           ) : isDone ? (
-            <span style={{ fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.06em' }}>FULL TIME</span>
+            <span style={{ fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.3)', letterSpacing: '0.06em' }}>FULL TIME</span>
           ) : (
             <span style={{ fontSize: 11, fontWeight: 600, color: 'rgba(255,255,255,0.45)' }}>{formatTime(match.match_date)}</span>
           )}
@@ -149,7 +149,7 @@ function MatchCard({ match, myPrediction, preds }) {
           <div style={{ textAlign: 'center', minWidth: 60, flexShrink: 0 }}>
             {hasResult ? (
               <div style={{
-                fontSize: 26, fontWeight: 900, letterSpacing: '-1px',
+                fontSize: 22, fontWeight: 900, letterSpacing: '-1px',
                 color: isLive ? FIFA_RED : colors.white,
               }}>
                 {match.score_home} – {match.score_away}
@@ -187,7 +187,7 @@ function MatchCard({ match, myPrediction, preds }) {
               {drawPreds > 0 && <div style={{ flex: drawPreds, background: 'rgba(255,255,255,0.3)' }} />}
               {awayPreds > 0 && <div style={{ flex: awayPreds, background: '#60a5fa', opacity: 0.8 }} />}
             </div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 3, fontSize: 10, color: 'rgba(255,255,255,0.3)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 3, fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>
               <span style={{ color: `${FIFA_GOLD}cc` }}>{Math.round(homePreds / total * 100)}%</span>
               <span>{total} pick{total !== 1 ? 's' : ''}</span>
               <span style={{ color: '#60a5facc' }}>{Math.round(awayPreds / total * 100)}%</span>
@@ -210,13 +210,13 @@ function TeamBlock({ flag: f, name, winner, align }) {
     <div style={{ flex: 1, textAlign: align === 'right' ? 'right' : 'left' }}>
       <div style={{ fontSize: 34, lineHeight: 1, marginBottom: 5 }}>{f}</div>
       <div style={{
-        fontSize: 12, fontWeight: winner ? 800 : 600,
+        fontSize: 13, fontWeight: winner ? 800 : 600,
         color: winner ? colors.white : 'rgba(255,255,255,0.65)',
         lineHeight: 1.2,
       }}>
         {name}
       </div>
-      {winner && <div style={{ fontSize: 9, color: FIFA_GOLD, fontWeight: 800, letterSpacing: '0.1em', marginTop: 2 }}>WINNER</div>}
+      {winner && <div style={{ fontSize: 11, color: FIFA_GOLD, fontWeight: 800, letterSpacing: '0.1em', marginTop: 2 }}>WINNER</div>}
     </div>
   )
 }
@@ -263,9 +263,9 @@ function Leaderboard({ board }) {
           background: 'rgba(240,192,48,0.08)', border: '1px solid rgba(240,192,48,0.2)',
           borderRadius: 12, padding: '14px 16px', marginBottom: 16, textAlign: 'center',
         }}>
-          <div style={{ fontSize: 20, marginBottom: 6 }}>⏳</div>
+          <div style={{ fontSize: 22, marginBottom: 6 }}>⏳</div>
           <p style={{ color: FIFA_GOLD, fontWeight: 700, fontSize: 13, marginBottom: 2 }}>Predictions locked in — waiting for results</p>
-          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 12 }}>Leaderboard updates after matches finish</p>
+          <p style={{ color: 'rgba(255,255,255,0.4)', fontSize: 13 }}>Leaderboard updates after matches finish</p>
         </div>
         <PredictorList board={board} hasResults={false} />
       </>
@@ -293,12 +293,12 @@ function PredictorList({ board, hasResults }) {
               : '1px solid rgba(255,255,255,0.06)',
             borderRadius: 12, padding: '12px 14px',
           }}>
-            <span style={{ fontSize: isTop ? 22 : 14, minWidth: 28, textAlign: 'center', flexShrink: 0 }}>
+            <span style={{ fontSize: isTop ? 22 : 15, minWidth: 28, textAlign: 'center', flexShrink: 0 }}>
               {medals[i] || <span style={{ color: 'rgba(255,255,255,0.3)', fontWeight: 700 }}>{i + 1}</span>}
             </span>
             <Avatar name={p.name} size={32} />
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: 14, color: colors.white, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <div style={{ fontWeight: 700, fontSize: 15, color: colors.white, display: 'flex', alignItems: 'center', gap: 6 }}>
                 {p.name}
                 {p.streak >= 2 && (
                   <span style={{
@@ -323,7 +323,7 @@ function PredictorList({ board, hasResults }) {
             {hasResults && (
               <div style={{ textAlign: 'right', flexShrink: 0 }}>
                 <div style={{ fontSize: 16, fontWeight: 900, color: isTop ? FIFA_GOLD : colors.white }}>{p.correct}</div>
-                <div style={{ fontSize: 10, color: 'rgba(255,255,255,0.3)' }}>/{p.total} · {pct}%</div>
+                <div style={{ fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>/{p.total} · {pct}%</div>
               </div>
             )}
           </div>
@@ -339,7 +339,7 @@ function GroupStandings({ matches }) {
     return (
       <div style={{ textAlign: 'center', padding: '48px 0', color: 'rgba(255,255,255,0.3)' }}>
         <div style={{ fontSize: 40, marginBottom: 12 }}>📊</div>
-        <p style={{ fontSize: 14 }}>No group stage data yet.</p>
+        <p style={{ fontSize: 15 }}>No group stage data yet.</p>
       </div>
     )
   }
@@ -352,7 +352,7 @@ function GroupStandings({ matches }) {
     return (
       <div style={{ textAlign: 'center', padding: '48px 0', color: 'rgba(255,255,255,0.3)' }}>
         <div style={{ fontSize: 40, marginBottom: 12 }}>📊</div>
-        <p style={{ fontSize: 14 }}>No group stage matches found.</p>
+        <p style={{ fontSize: 15 }}>No group stage matches found.</p>
       </div>
     )
   }
@@ -416,7 +416,7 @@ function GroupStandings({ matches }) {
               display: 'grid',
               gridTemplateColumns: '1fr 28px 28px 28px 28px 28px 28px 32px',
               gap: 2, padding: '6px 14px',
-              fontSize: 10, fontWeight: 700, color: 'rgba(255,255,255,0.3)',
+              fontSize: 11, fontWeight: 700, color: 'rgba(255,255,255,0.3)',
               letterSpacing: '0.06em', textTransform: 'uppercase',
               borderBottom: '1px solid rgba(255,255,255,0.05)',
             }}>
@@ -438,18 +438,18 @@ function GroupStandings({ matches }) {
                 background: idx < 2 ? 'rgba(240,192,48,0.04)' : 'transparent',
               }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 6, overflow: 'hidden' }}>
-                  <span style={{ fontSize: 10, color: idx < 2 ? FIFA_GOLD : 'rgba(255,255,255,0.25)', fontWeight: 700, width: 14, flexShrink: 0 }}>{idx + 1}</span>
+                  <span style={{ fontSize: 11, color: idx < 2 ? FIFA_GOLD : 'rgba(255,255,255,0.25)', fontWeight: 700, width: 14, flexShrink: 0 }}>{idx + 1}</span>
                   <span style={{ fontSize: 16 }}>{row.flag}</span>
-                  <span style={{ fontSize: 12, fontWeight: idx < 2 ? 700 : 500, color: idx < 2 ? colors.white : 'rgba(255,255,255,0.7)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.team}</span>
+                  <span style={{ fontSize: 13, fontWeight: idx < 2 ? 700 : 500, color: idx < 2 ? colors.white : 'rgba(255,255,255,0.7)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{row.team}</span>
                 </div>
-                <span style={{ textAlign: 'center', fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>{row.P}</span>
-                <span style={{ textAlign: 'center', fontSize: 12, color: row.W > 0 ? '#22c55e' : 'rgba(255,255,255,0.4)' }}>{row.W}</span>
-                <span style={{ textAlign: 'center', fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{row.D}</span>
-                <span style={{ textAlign: 'center', fontSize: 12, color: row.L > 0 ? '#f87171' : 'rgba(255,255,255,0.4)' }}>{row.L}</span>
-                <span style={{ textAlign: 'center', fontSize: 12, color: row.GD > 0 ? '#22c55e' : row.GD < 0 ? '#f87171' : 'rgba(255,255,255,0.4)' }}>
+                <span style={{ textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.5)' }}>{row.P}</span>
+                <span style={{ textAlign: 'center', fontSize: 13, color: row.W > 0 ? '#22c55e' : 'rgba(255,255,255,0.4)' }}>{row.W}</span>
+                <span style={{ textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.4)' }}>{row.D}</span>
+                <span style={{ textAlign: 'center', fontSize: 13, color: row.L > 0 ? '#f87171' : 'rgba(255,255,255,0.4)' }}>{row.L}</span>
+                <span style={{ textAlign: 'center', fontSize: 13, color: row.GD > 0 ? '#22c55e' : row.GD < 0 ? '#f87171' : 'rgba(255,255,255,0.4)' }}>
                   {row.GD > 0 ? `+${row.GD}` : row.GD}
                 </span>
-                <span style={{ textAlign: 'center', fontSize: 12, color: 'rgba(255,255,255,0.5)' }}>{row.GF}</span>
+                <span style={{ textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.5)' }}>{row.GF}</span>
                 <span style={{ textAlign: 'right', fontSize: 13, fontWeight: 800, color: idx < 2 ? FIFA_GOLD : colors.white }}>{row.Pts}</span>
               </div>
             ))}
@@ -530,7 +530,7 @@ function QuickPickMode({ unpicked, playerName, playerId, onClose, onPredicted })
     <div style={{ position: 'fixed', inset: 0, zIndex: 200, background: 'rgba(0,8,20,0.97)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
       <div style={{ fontSize: 64, marginBottom: 16 }}>🎉</div>
       <h2 style={{ fontSize: 22, fontWeight: 900, margin: '0 0 8px' }}>All caught up!</h2>
-      <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 14, marginBottom: 28, textAlign: 'center' }}>
+      <p style={{ color: 'rgba(255,255,255,0.5)', fontSize: 15, marginBottom: 28, textAlign: 'center' }}>
         You've predicted all {unpicked.length} match{unpicked.length !== 1 ? 'es' : ''}. Good luck!
       </p>
       <button onClick={onClose} style={{ background: FIFA_GOLD, color: FIFA_NAVY, border: 'none', borderRadius: 12, padding: '13px 32px', fontWeight: 800, fontSize: 15, cursor: 'pointer' }}>
@@ -546,8 +546,8 @@ function QuickPickMode({ unpicked, playerName, playerId, onClose, onPredicted })
         <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', fontWeight: 600 }}>
           {index + 1} / {unpicked.length}
         </div>
-        <div style={{ fontSize: 14, fontWeight: 800, color: FIFA_GOLD, letterSpacing: '0.08em' }}>⚡ QUICK PICK</div>
-        <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: 20, cursor: 'pointer', lineHeight: 1 }}>✕</button>
+        <div style={{ fontSize: 15, fontWeight: 800, color: FIFA_GOLD, letterSpacing: '0.08em' }}>⚡ QUICK PICK</div>
+        <button onClick={onClose} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.4)', fontSize: 22, cursor: 'pointer', lineHeight: 1 }}>✕</button>
       </div>
 
       {/* Progress */}
@@ -576,12 +576,12 @@ function QuickPickMode({ unpicked, playerName, playerId, onClose, onPredicted })
         {/* Swipe hint overlays */}
         {swipeHint === 'home' && (
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(34,197,94,0.1)', borderRadius: 22, display: 'flex', alignItems: 'center', paddingLeft: 24, pointerEvents: 'none' }}>
-            <span style={{ fontSize: 20, fontWeight: 900, color: '#22c55e', opacity: Math.min(1, (swipeX - 45) / 60) }}>✓ {match.team_home}</span>
+            <span style={{ fontSize: 22, fontWeight: 900, color: '#22c55e', opacity: Math.min(1, (swipeX - 45) / 60) }}>✓ {match.team_home}</span>
           </div>
         )}
         {swipeHint === 'away' && (
           <div style={{ position: 'absolute', inset: 0, background: 'rgba(96,165,250,0.1)', borderRadius: 22, display: 'flex', alignItems: 'center', justifyContent: 'flex-end', paddingRight: 24, pointerEvents: 'none' }}>
-            <span style={{ fontSize: 20, fontWeight: 900, color: '#60a5fa', opacity: Math.min(1, (-swipeX - 45) / 60) }}>{match.team_away} ✓</span>
+            <span style={{ fontSize: 22, fontWeight: 900, color: '#60a5fa', opacity: Math.min(1, (-swipeX - 45) / 60) }}>{match.team_away} ✓</span>
           </div>
         )}
 
@@ -594,7 +594,7 @@ function QuickPickMode({ unpicked, playerName, playerId, onClose, onPredicted })
             <div style={{ fontSize: 60, lineHeight: 1, marginBottom: 12 }}>{match.flag_home || flag(match.team_home)}</div>
             <div style={{ fontWeight: 800, fontSize: 15, lineHeight: 1.2 }}>{match.team_home}</div>
           </div>
-          <div style={{ color: 'rgba(255,255,255,0.2)', fontWeight: 900, fontSize: 20, flexShrink: 0 }}>VS</div>
+          <div style={{ color: 'rgba(255,255,255,0.2)', fontWeight: 900, fontSize: 22, flexShrink: 0 }}>VS</div>
           <div style={{ flex: 1, textAlign: 'center' }}>
             <div style={{ fontSize: 60, lineHeight: 1, marginBottom: 12 }}>{match.flag_away || flag(match.team_away)}</div>
             <div style={{ fontWeight: 800, fontSize: 15, lineHeight: 1.2 }}>{match.team_away}</div>
@@ -618,7 +618,7 @@ function QuickPickMode({ unpicked, playerName, playerId, onClose, onPredicted })
         <button onClick={() => pick('draw')} disabled={!!submitting} style={{
           width: 68, background: 'rgba(255,255,255,0.04)', border: '1px solid rgba(255,255,255,0.12)',
           borderRadius: 14, padding: '14px 0', color: 'rgba(255,255,255,0.45)', fontWeight: 700,
-          fontSize: 12, cursor: 'pointer', opacity: submitting ? 0.6 : 1, flexShrink: 0,
+          fontSize: 13, cursor: 'pointer', opacity: submitting ? 0.6 : 1, flexShrink: 0,
         }}>
           Draw<br />=
         </button>
@@ -631,7 +631,7 @@ function QuickPickMode({ unpicked, playerName, playerId, onClose, onPredicted })
         </button>
       </div>
 
-      {error && <p style={{ color: '#f87171', fontSize: 12, textAlign: 'center', marginTop: 8, margin: '8px 0 0' }}>{error}</p>}
+      {error && <p style={{ color: '#f87171', fontSize: 13, textAlign: 'center', marginTop: 8, margin: '8px 0 0' }}>{error}</p>}
     </div>
   )
 }
@@ -748,7 +748,7 @@ export default function WorldCupPage({ initialMatches, initialPredictions, initi
             >
               <div style={{ textAlign: 'left' }}>
                 <div style={{ fontSize: 13, fontWeight: 800, color: FIFA_GOLD }}>⚡ Quick Pick</div>
-                <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.45)', marginTop: 2 }}>
+                <div style={{ fontSize: 13, color: 'rgba(255,255,255,0.45)', marginTop: 2 }}>
                   {unpicked.length} match{unpicked.length !== 1 ? 'es' : ''} left to predict
                 </div>
               </div>
@@ -759,7 +759,7 @@ export default function WorldCupPage({ initialMatches, initialPredictions, initi
           {matches?.length === 0 && (
             <div style={{ textAlign: 'center', padding: '48px 0', color: 'rgba(255,255,255,0.3)' }}>
               <div style={{ fontSize: 40, marginBottom: 12 }}>🏟️</div>
-              <p style={{ fontSize: 14 }}>No matches yet.</p>
+              <p style={{ fontSize: 15 }}>No matches yet.</p>
             </div>
           )}
 
@@ -798,7 +798,7 @@ export default function WorldCupPage({ initialMatches, initialPredictions, initi
                 style={{
                   width: '100%', background: 'rgba(255,255,255,0.03)',
                   border: '1px solid rgba(255,255,255,0.07)', borderRadius: 10,
-                  color: 'rgba(255,255,255,0.35)', padding: '10px 0', fontSize: 12, fontWeight: 700,
+                  color: 'rgba(255,255,255,0.35)', padding: '10px 0', fontSize: 13, fontWeight: 700,
                   cursor: 'pointer', marginBottom: showPast ? 12 : 0, letterSpacing: '0.04em',
                 }}
               >

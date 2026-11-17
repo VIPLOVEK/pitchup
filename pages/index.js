@@ -24,12 +24,12 @@ function RequestGameModal({ onClose }) {
 
   const selectStyle = {
     width: '100%', background: colors.pitchMid, border: `1px solid ${colors.grass}44`,
-    borderRadius: 8, color: colors.white, padding: '10px 12px', fontSize: 14,
+    borderRadius: 8, color: colors.white, padding: '10px 12px', fontSize: 15,
     outline: 'none', marginBottom: 10,
   }
   const inputStyle = {
     width: '100%', background: colors.pitchMid, border: `1px solid ${colors.grass}44`,
-    borderRadius: 8, color: colors.white, padding: '10px 12px', fontSize: 14,
+    borderRadius: 8, color: colors.white, padding: '10px 12px', fontSize: 15,
     outline: 'none', marginBottom: 10, boxSizing: 'border-box',
   }
 
@@ -75,7 +75,7 @@ function RequestGameModal({ onClose }) {
         maxHeight: '90vh', overflowY: 'auto', padding: '24px 20px 32px',
       }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-          <h2 style={{ margin: 0, fontSize: 20, fontWeight: 800 }}>Request a game</h2>
+          <h2 style={{ margin: 0, fontSize: 22, fontWeight: 800 }}>Request a game</h2>
           <button onClick={onClose} style={{ background: 'none', border: 'none', color: colors.muted, fontSize: 22, cursor: 'pointer', lineHeight: 1 }}>×</button>
         </div>
 
@@ -84,7 +84,7 @@ function RequestGameModal({ onClose }) {
             <div style={{ fontSize: 40, marginBottom: 12 }}>✅</div>
             <p style={{ fontWeight: 700, fontSize: 16, margin: '0 0 8px' }}>Request sent!</p>
             <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 20px' }}>The organizer will review and approve it. You'll see it appear on the home screen.</p>
-            <button onClick={onClose} style={{ background: colors.accent, color: colors.pitch, border: 'none', borderRadius: 8, padding: '10px 24px', fontWeight: 700, fontSize: 14, cursor: 'pointer' }}>Done</button>
+            <button onClick={onClose} style={{ background: colors.accent, color: colors.pitch, border: 'none', borderRadius: 8, padding: '10px 24px', fontWeight: 700, fontSize: 15, cursor: 'pointer' }}>Done</button>
           </div>
         ) : (
           <>
@@ -107,7 +107,7 @@ function RequestGameModal({ onClose }) {
             {location === 'Other' && (
               <input style={inputStyle} placeholder="Field / location name" value={customLocation} onChange={e => setCustomLocation(e.target.value)} />
             )}
-            <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 6px' }}>Preferred date &amp; time</p>
+            <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 6px' }}>Preferred date &amp; time</p>
             <input type="datetime-local" style={inputStyle} value={slot} onChange={e => setSlot(e.target.value)} />
             <input style={inputStyle} placeholder="Any notes for the organizer? (optional)" value={notes} onChange={e => setNotes(e.target.value)} />
             {error && <p style={{ color: colors.danger, fontSize: 13, marginBottom: 10 }}>{error}</p>}
@@ -151,7 +151,7 @@ function AnnouncementBanner({ announcement }) {
         {hasMessage && (
           <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '12px 14px' }}>
             <span style={{ fontSize: 18, lineHeight: 1.3 }}>📣</span>
-            <div style={{ flex: 1, fontSize: 14, color: colors.white, lineHeight: 1.5 }}>{announcement.message}</div>
+            <div style={{ flex: 1, fontSize: 15, color: colors.white, lineHeight: 1.5 }}>{announcement.message}</div>
           </div>
         )}
         <button
@@ -170,7 +170,7 @@ function AnnouncementBanner({ announcement }) {
         >
           <img src={announcement.image_url} alt="Announcement" style={{ maxWidth: '100%', maxHeight: '90vh', borderRadius: 8, objectFit: 'contain' }} />
           <button
-            style={{ position: 'absolute', top: 16, right: 16, background: 'rgba(255,255,255,0.15)', border: 'none', color: '#fff', fontSize: 20, width: 36, height: 36, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+            style={{ position: 'absolute', top: 16, right: 16, background: 'rgba(255,255,255,0.15)', border: 'none', color: '#fff', fontSize: 22, width: 36, height: 36, borderRadius: '50%', cursor: 'pointer', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
           >×</button>
         </div>
       )}
@@ -208,7 +208,7 @@ function TodayWCMatches({ matches }) {
         <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: colors.muted }}>
           🏆 World Cup Today
         </div>
-        <Link href="/worldcup" style={{ fontSize: 12, fontWeight: 700, color: colors.accent, textDecoration: 'none' }}>
+        <Link href="/worldcup" style={{ fontSize: 13, fontWeight: 700, color: colors.accent, textDecoration: 'none' }}>
           All matches →
         </Link>
       </div>
@@ -226,19 +226,19 @@ function TodayWCMatches({ matches }) {
                 minWidth: 140,
                 textAlign: 'center',
               }}>
-                <div style={{ fontSize: 10, color: colors.muted, marginBottom: 6 }}>{time}</div>
+                <div style={{ fontSize: 11, color: colors.muted, marginBottom: 6 }}>{time}</div>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-                  <span style={{ fontSize: 20 }}>{m.flag_home || '🏳️'}</span>
-                  <span style={{ fontSize: 12, fontWeight: 800, color: hasScore ? colors.accent : colors.muted }}>
+                  <span style={{ fontSize: 22 }}>{m.flag_home || '🏳️'}</span>
+                  <span style={{ fontSize: 13, fontWeight: 800, color: hasScore ? colors.accent : colors.muted }}>
                     {hasScore ? `${m.score_home}–${m.score_away}` : 'vs'}
                   </span>
-                  <span style={{ fontSize: 20 }}>{m.flag_away || '🏳️'}</span>
+                  <span style={{ fontSize: 22 }}>{m.flag_away || '🏳️'}</span>
                 </div>
-                <div style={{ fontSize: 10, color: colors.muted, marginTop: 5, lineHeight: 1.3 }}>
+                <div style={{ fontSize: 11, color: colors.muted, marginTop: 5, lineHeight: 1.3 }}>
                   {m.team_home} · {m.team_away}
                 </div>
                 {m.status === 'live' && (
-                  <div style={{ fontSize: 10, color: '#ef4444', fontWeight: 700, marginTop: 4 }}>🔴 Live</div>
+                  <div style={{ fontSize: 11, color: '#ef4444', fontWeight: 700, marginTop: 4 }}>🔴 Live</div>
                 )}
               </div>
             </Link>
@@ -313,14 +313,14 @@ function QuickRSVPSheet({ poll, onClose, onDone }) {
 
         {isMultiSlot && (
           <>
-            <p style={{ color: '#6b7280', fontSize: 12, margin: '0 0 8px' }}>Which times work for you?</p>
+            <p style={{ color: '#6b7280', fontSize: 13, margin: '0 0 8px' }}>Which times work for you?</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8, marginBottom: 14 }}>
               {(poll.slots || []).map((slot, i) => {
                 const slotDate = new Date(slot)
                 const label = slotDate.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) + ' · ' + slotDate.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
                 const active = selectedSlots.includes(i)
                 return (
-                  <button key={i} onClick={() => toggleSlot(i)} style={{ background: active ? 'rgba(34,197,94,0.15)' : 'rgba(255,255,255,0.04)', border: `1.5px solid ${active ? 'rgba(34,197,94,0.5)' : 'rgba(255,255,255,0.1)'}`, borderRadius: 10, padding: '11px 14px', color: active ? '#22c55e' : '#fff', fontWeight: active ? 700 : 400, fontSize: 14, cursor: 'pointer', textAlign: 'left' }}>
+                  <button key={i} onClick={() => toggleSlot(i)} style={{ background: active ? 'rgba(34,197,94,0.15)' : 'rgba(255,255,255,0.04)', border: `1.5px solid ${active ? 'rgba(34,197,94,0.5)' : 'rgba(255,255,255,0.1)'}`, borderRadius: 10, padding: '11px 14px', color: active ? '#22c55e' : '#fff', fontWeight: active ? 700 : 400, fontSize: 15, cursor: 'pointer', textAlign: 'left' }}>
                     {active ? '✓ ' : ''}{label}
                   </button>
                 )
@@ -454,7 +454,7 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
         />
       )}
       {rsvpToast && (
-        <div style={{ position: 'fixed', bottom: 80, left: '50%', transform: 'translateX(-50%)', background: '#22c55e', color: '#052e16', borderRadius: 20, padding: '10px 20px', fontWeight: 700, fontSize: 14, zIndex: 900, whiteSpace: 'nowrap', boxShadow: '0 4px 20px rgba(0,0,0,0.4)' }}>
+        <div style={{ position: 'fixed', bottom: 80, left: '50%', transform: 'translateX(-50%)', background: '#22c55e', color: '#052e16', borderRadius: 20, padding: '10px 20px', fontWeight: 700, fontSize: 15, zIndex: 900, whiteSpace: 'nowrap', boxShadow: '0 4px 20px rgba(0,0,0,0.4)' }}>
           {rsvpToast}
         </div>
       )}
@@ -468,14 +468,14 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '10px 0 18px' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
             <img className="brand-logo" src="/logo.png" alt="PitchUp" style={{ width: 38, height: 38, borderRadius: '50%' }} />
-            <span style={{ fontSize: 20, fontWeight: 900, letterSpacing: '-0.5px' }}>
+            <span style={{ fontSize: 22, fontWeight: 900, letterSpacing: '-0.5px' }}>
               Pitch<span style={{ color: colors.accent }}>Up</span>{' '}
               <span className="floating-ball" aria-hidden="true" style={{ fontSize: 16 }}>⚽</span>
             </span>
           </div>
           <button
             onClick={() => setShowRequest(true)}
-            style={{ background: 'transparent', border: `1.5px solid ${colors.grass}55`, color: colors.muted, borderRadius: 20, padding: '6px 14px', fontSize: 12, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
+            style={{ background: 'transparent', border: `1.5px solid ${colors.grass}55`, color: colors.muted, borderRadius: 20, padding: '6px 14px', fontSize: 13, fontWeight: 600, cursor: 'pointer', whiteSpace: 'nowrap' }}
           >
             + Request
           </button>
@@ -483,11 +483,11 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
       ) : (
         <div style={{ textAlign: 'center', padding: '32px 0 24px' }}>
           <img className="brand-logo" src="/logo.png" alt="PitchUp" style={{ width: 72, height: 72, borderRadius: '50%', marginBottom: 12 }} />
-          <h1 style={{ fontSize: 28, fontWeight: 900, letterSpacing: '-1px', margin: '0 0 8px' }}>
+          <h1 style={{ fontSize: 32, fontWeight: 900, letterSpacing: '-1px', margin: '0 0 8px' }}>
             Pitch<span style={{ color: colors.accent }}>Up</span>{' '}
             <span className="floating-ball" aria-hidden="true">⚽</span>
           </h1>
-          <p style={{ color: colors.muted, fontSize: 14, margin: '0 0 8px' }}>Pickup soccer, organized.</p>
+          <p style={{ color: colors.muted, fontSize: 15, margin: '0 0 8px' }}>Pickup soccer, organized.</p>
           <p style={{ color: colors.muted, fontSize: 13, maxWidth: 380, margin: '0 auto 16px', lineHeight: 1.5 }}>
             Choose game times, see who's in, and join us on the pitch — all skill levels welcome.
           </p>
@@ -551,7 +551,7 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
                 </div>
                 <GroupBadges poll={poll} groups={groups} />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 8, margin: '0 0 4px' }}>
-                  <h2 style={{ fontSize: 20, fontWeight: 800, margin: 0, letterSpacing: '-0.3px' }}>{poll.title}</h2>
+                  <h2 style={{ fontSize: 22, fontWeight: 800, margin: 0, letterSpacing: '-0.3px' }}>{poll.title}</h2>
                   <span style={{
                     flexShrink: 0,
                     fontSize: 13, fontWeight: 700,
@@ -568,25 +568,25 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
                 )}
                 <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 4px' }}>{poll.location}{gameDateLabel ? ` · ${gameDateLabel}` : ''}</p>
                 {sunsetStr && (
-                  <p style={{ fontSize: 12, margin: '0 0 8px', color: nearDark ? '#f97316' : colors.muted }}>
+                  <p style={{ fontSize: 13, margin: '0 0 8px', color: nearDark ? '#f97316' : colors.muted }}>
                     {nearDark ? '🌑' : '🌇'} Sunset {sunsetStr}{nearDark ? ' · Low light' : ''}
                   </p>
                 )}
 
                 {/* Countdown for today's games */}
                 {countdownText && (
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#f97316', marginBottom: 8 }}>⏱ {countdownText}</div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: '#f97316', marginBottom: 8 }}>⏱ {countdownText}</div>
                 )}
 
                 {/* Voting cutoff countdown for open polls */}
                 {votingCountdown && (
-                  <div style={{ fontSize: 12, fontWeight: 700, color: '#f59e0b', marginBottom: 8 }}>⏰ {votingCountdown}</div>
+                  <div style={{ fontSize: 13, fontWeight: 700, color: '#f59e0b', marginBottom: 8 }}>⏰ {votingCountdown}</div>
                 )}
 
                 {confirmed ? (
                   <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
                     <span style={{ fontSize: 13, fontWeight: 700, color: '#22c55e' }}>⚽ {activePlayers.length} players confirmed</span>
-                    <span style={{ fontSize: 12, color: colors.muted }}>Tap for teams →</span>
+                    <span style={{ fontSize: 13, color: colors.muted }}>Tap for teams →</span>
                   </div>
                 ) : (
                   <>
@@ -600,13 +600,13 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
                     ) : spotsLeft <= 3 && spotsLeft > 0 ? (
                       <>
                         <ProgressBar value={activePlayers.length} max={poll.min_players} />
-                        <div style={{ fontSize: 12, fontWeight: 700, color: '#ef4444', marginTop: 4, marginBottom: 2 }}>🔴 Only {spotsLeft} spot{spotsLeft > 1 ? 's' : ''} left!</div>
+                        <div style={{ fontSize: 13, fontWeight: 700, color: '#ef4444', marginTop: 4, marginBottom: 2 }}>🔴 Only {spotsLeft} spot{spotsLeft > 1 ? 's' : ''} left!</div>
                       </>
                     ) : (
                       <ProgressBar value={activePlayers.length} max={poll.min_players} />
                     )}
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginTop: 4 }}>
-                      <span style={{ color: colors.muted, fontSize: 12 }}>
+                      <span style={{ color: colors.muted, fontSize: 13 }}>
                         {previewNames.length > 0
                           ? <>{previewNames.join(', ')}{extraCount > 0 ? ` +${extraCount} more` : ''}</>
                           : `${activePlayers.length} / ${poll.min_players}+ players`
@@ -633,7 +633,7 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
         <Card>
           <div style={{ textAlign: 'center', padding: '20px 0', color: colors.muted }}>
             <div style={{ fontSize: 32, marginBottom: 10 }}>⚽</div>
-            <p style={{ fontSize: 14 }}>No upcoming game right now.</p>
+            <p style={{ fontSize: 15 }}>No upcoming game right now.</p>
             <p style={{ fontSize: 13, marginTop: 4 }}>Ask your organizer to set one up!</p>
           </div>
         </Card>
@@ -646,7 +646,7 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
             <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: colors.muted }}>
               Recent games
             </div>
-            <Link href="/leaderboard" style={{ fontSize: 12, fontWeight: 700, color: colors.accent, textDecoration: 'none' }}>
+            <Link href="/leaderboard" style={{ fontSize: 13, fontWeight: 700, color: colors.accent, textDecoration: 'none' }}>
               🏆 Rankings
             </Link>
           </div>
@@ -657,7 +657,7 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
                     <div style={{ fontWeight: 700, fontSize: 15 }}>{poll.title}</div>
-                    <div style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>
+                    <div style={{ color: colors.muted, fontSize: 13, marginTop: 2 }}>
                       {poll.location}
                       {poll.game_time && ` · ${new Date(poll.game_time).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' })}`}
                     </div>
@@ -692,7 +692,7 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
             borderRadius: 8,
             padding: '11px 24px',
             fontWeight: 700,
-            fontSize: 14,
+            fontSize: 15,
           }}>
             Create your first game →
           </Link>

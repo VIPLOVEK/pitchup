@@ -15,7 +15,7 @@ const selectStyle = {
   borderRadius: radius.md,
   color: colors.white,
   padding: '10px 12px',
-  fontSize: 14,
+  fontSize: 15,
   outline: 'none',
   marginBottom: 10,
 }
@@ -299,7 +299,7 @@ function CreatePollForm({ onCreated, groups, prefill }) {
       {visibility === 'groups' && (
         <div style={{ marginBottom: 14 }}>
           {groups.length === 0 && (
-            <p style={{ color: colors.muted, fontSize: 12 }}>No groups yet — create one in the Groups tab first.</p>
+            <p style={{ color: colors.muted, fontSize: 13 }}>No groups yet — create one in the Groups tab first.</p>
           )}
           {groups.map(g => (
             <label key={g.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: colors.white, padding: '4px 0', cursor: 'pointer' }}>
@@ -313,7 +313,7 @@ function CreatePollForm({ onCreated, groups, prefill }) {
 
       <Input value={password} onChange={e => setPassword(e.target.value)} placeholder="Admin password" type="password" />
       {error && <p style={{ color: colors.danger, fontSize: 13, marginBottom: 10 }}>{error}</p>}
-      <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 14px' }}>
+      <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 14px' }}>
         {cutoffHours === null
           ? `No automatic cutoff — you'll confirm or cancel the poll manually from the admin panel. Spots beyond ${maxPlayers} go on the waiting list.`
           : `Voting stays open until all ${maxPlayers} spots are filled (instant confirm) or until ${cutoffHours} hour${cutoffHours !== 1 ? 's' : ''} before kickoff — whichever comes first. If fewer than ${minPlayers} players have joined by then, the game is cancelled. Anyone beyond ${maxPlayers} goes on the waiting list.`
@@ -365,9 +365,9 @@ function PendingPollCard({ poll, password, onAction }) {
       <div style={{ fontWeight: 800, fontSize: 16, marginBottom: 2 }}>{poll.title}</div>
       {poll.opponent && <div style={{ fontSize: 13, color: '#fb923c', fontWeight: 700, marginBottom: 2 }}>vs {poll.opponent}</div>}
       <div style={{ color: colors.muted, fontSize: 13, marginBottom: 2 }}>{poll.location}{slotLabel ? ` · ${slotLabel}` : ''}</div>
-      {requesterLine && <div style={{ color: colors.muted, fontSize: 12, marginBottom: 8 }}>👤 {requesterLine}</div>}
+      {requesterLine && <div style={{ color: colors.muted, fontSize: 13, marginBottom: 8 }}>👤 {requesterLine}</div>}
       {poll.notes && poll.notes.replace(requesterLine || '', '').trim() && (
-        <div style={{ fontSize: 12, color: colors.muted, background: 'rgba(255,255,255,0.04)', borderRadius: 6, padding: '6px 10px', marginBottom: 10 }}>
+        <div style={{ fontSize: 13, color: colors.muted, background: 'rgba(255,255,255,0.04)', borderRadius: 6, padding: '6px 10px', marginBottom: 10 }}>
           {poll.notes.replace(requesterLine || '', '').trim()}
         </div>
       )}
@@ -375,14 +375,14 @@ function PendingPollCard({ poll, password, onAction }) {
         <button
           onClick={() => doAction('approve')}
           disabled={!!loading}
-          style={{ flex: 1, background: '#22c55e', color: '#fff', border: 'none', borderRadius: 8, padding: '10px', fontWeight: 700, fontSize: 14, cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1 }}
+          style={{ flex: 1, background: '#22c55e', color: '#fff', border: 'none', borderRadius: 8, padding: '10px', fontWeight: 700, fontSize: 15, cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1 }}
         >
           {loading === 'approve' ? 'Approving...' : '✅ Approve'}
         </button>
         <button
           onClick={() => doAction('reject')}
           disabled={!!loading}
-          style={{ flex: 1, background: 'rgba(239,68,68,0.12)', color: colors.danger, border: `1px solid ${colors.danger}44`, borderRadius: 8, padding: '10px', fontWeight: 700, fontSize: 14, cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1 }}
+          style={{ flex: 1, background: 'rgba(239,68,68,0.12)', color: colors.danger, border: `1px solid ${colors.danger}44`, borderRadius: 8, padding: '10px', fontWeight: 700, fontSize: 15, cursor: loading ? 'default' : 'pointer', opacity: loading ? 0.7 : 1 }}
         >
           {loading === 'reject' ? 'Rejecting...' : '✕ Reject'}
         </button>
@@ -413,7 +413,7 @@ function UnvotedPlayers({ poll, password }) {
       <button
         onClick={toggle}
         disabled={loading}
-        style={{ fontSize: 12, color: colors.muted, background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}
+        style={{ fontSize: 13, color: colors.muted, background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}
       >
         {loading ? 'Loading…' : open ? '▲ Hide' : `👥 Who hasn't voted?`}
         {players && !open && notVoted.length > 0 && <span style={{ color: colors.danger, marginLeft: 4 }}>{notVoted.length} missing</span>}
@@ -421,11 +421,11 @@ function UnvotedPlayers({ poll, password }) {
       {open && players && (
         <div style={{ marginTop: 6 }}>
           {notVoted.length === 0 ? (
-            <span style={{ fontSize: 12, color: colors.grassLight }}>✓ All regulars have voted!</span>
+            <span style={{ fontSize: 13, color: colors.grassLight }}>✓ All regulars have voted!</span>
           ) : (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
               {notVoted.map(p => (
-                <span key={p.id} style={{ fontSize: 12, background: `${colors.danger}18`, border: `1px solid ${colors.danger}33`, borderRadius: 20, padding: '2px 10px', color: colors.muted }}>
+                <span key={p.id} style={{ fontSize: 13, background: `${colors.danger}18`, border: `1px solid ${colors.danger}33`, borderRadius: 20, padding: '2px 10px', color: colors.muted }}>
                   {p.name}
                 </span>
               ))}
@@ -485,24 +485,24 @@ function ManagePlayerEntries({ poll, password, onAction }) {
             const declined = (poll.declines || []).some(x => x.toLowerCase() === p.name.toLowerCase())
             return (
               <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '6px 0', borderBottom: i < players.length - 1 ? `1px solid ${colors.grass}18` : 'none', flexWrap: 'wrap' }}>
-                <span style={{ fontSize: 12, fontWeight: 600, color: declined ? colors.muted : colors.white, flex: '1 0 100px', textDecoration: declined ? 'line-through' : 'none' }}>{p.name}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: declined ? colors.muted : colors.white, flex: '1 0 100px', textDecoration: declined ? 'line-through' : 'none' }}>{p.name}</span>
                 <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-                  <span style={{ fontSize: 10, color: colors.muted }}>Guests</span>
+                  <span style={{ fontSize: 11, color: colors.muted }}>Guests</span>
                   <input
                     type="number" min={0} max={5}
                     value={d.guests}
                     onChange={e => setDrafts(prev => ({ ...prev, [p.name]: { ...d, guests: e.target.value } }))}
-                    style={{ width: 40, background: colors.pitchCard, border: `1px solid ${colors.grass}33`, borderRadius: 6, color: colors.white, padding: '3px 4px', fontSize: 12 }}
+                    style={{ width: 40, background: colors.pitchCard, border: `1px solid ${colors.grass}33`, borderRadius: 6, color: colors.white, padding: '3px 4px', fontSize: 13 }}
                   />
                 </div>
                 <input
                   value={d.note}
                   onChange={e => setDrafts(prev => ({ ...prev, [p.name]: { ...d, note: e.target.value } }))}
                   placeholder="Note"
-                  style={{ flex: '1 1 100px', background: colors.pitchCard, border: `1px solid ${colors.grass}33`, borderRadius: 6, color: colors.white, padding: '3px 6px', fontSize: 12 }}
+                  style={{ flex: '1 1 100px', background: colors.pitchCard, border: `1px solid ${colors.grass}33`, borderRadius: 6, color: colors.white, padding: '3px 6px', fontSize: 13 }}
                 />
                 {p.playerId ? (
-                  <span style={{ fontSize: 10, color: colors.muted, fontStyle: 'italic' }} title="Has a profile — edit skill/position in Roster">
+                  <span style={{ fontSize: 11, color: colors.muted, fontStyle: 'italic' }} title="Has a profile — edit skill/position in Roster">
                     👤 profile
                   </span>
                 ) : (
@@ -555,7 +555,7 @@ function ModeratePanel({ poll, doAction, loading }) {
     <div style={{ marginTop: 10 }}>
       <button
         onClick={() => setOpen(o => !o)}
-        style={{ fontSize: 12, color: colors.muted, background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}
+        style={{ fontSize: 13, color: colors.muted, background: 'transparent', border: 'none', cursor: 'pointer', padding: 0 }}
       >
         {open ? '▲ Hide' : '🛡️ Moderate'} <span style={{ opacity: 0.7 }}>(MVP votes, comments)</span>
       </button>
@@ -569,7 +569,7 @@ function ModeratePanel({ poll, doAction, loading }) {
               </div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                 {Object.entries(counts).sort((a, b) => b[1] - a[1]).map(([name, n]) => (
-                  <span key={name} style={{ fontSize: 12, background: 'rgba(245,158,11,0.12)', color: '#f59e0b', borderRadius: 20, padding: '2px 10px' }}>{name} · {n}</span>
+                  <span key={name} style={{ fontSize: 13, background: 'rgba(245,158,11,0.12)', color: '#f59e0b', borderRadius: 20, padding: '2px 10px' }}>{name} · {n}</span>
                 ))}
               </div>
             </div>
@@ -581,13 +581,13 @@ function ModeratePanel({ poll, doAction, loading }) {
                 {comments.map((c, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 6, padding: '5px 0', borderBottom: i < comments.length - 1 ? `1px solid ${colors.grass}18` : 'none' }}>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <span style={{ fontSize: 12, fontWeight: 700, color: colors.white }}>{c.name}</span>
-                      <span style={{ fontSize: 12, color: colors.muted, marginLeft: 6 }}>{c.text}</span>
+                      <span style={{ fontSize: 13, fontWeight: 700, color: colors.white }}>{c.name}</span>
+                      <span style={{ fontSize: 13, color: colors.muted, marginLeft: 6 }}>{c.text}</span>
                     </div>
                     <button
                       onClick={() => { if (window.confirm('Delete this comment?')) doAction('deleteComment', 'PATCH', { commentIndex: i }) }}
                       disabled={loading}
-                      style={{ background: 'none', border: 'none', color: colors.danger, cursor: 'pointer', fontSize: 14, padding: '0 2px', flexShrink: 0 }}
+                      style={{ background: 'none', border: 'none', color: colors.danger, cursor: 'pointer', fontSize: 15, padding: '0 2px', flexShrink: 0 }}
                     >×</button>
                   </div>
                 ))}
@@ -763,13 +763,13 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
         <div>
           <Label>{statusLabel}</Label>
           <Link href={`/poll/${poll.id}`} target="_blank" style={{ textDecoration: 'none' }}>
-            <div style={{ fontWeight: 700, fontSize: 17, marginBottom: 2, color: colors.white, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+            <div style={{ fontWeight: 700, fontSize: 18, marginBottom: 2, color: colors.white, display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               {poll.title}
               {gameTypeLabel && <span style={{ fontSize: 11, fontWeight: 700, background: poll.game_type === 'practice' ? 'rgba(251,146,60,0.15)' : poll.game_type === 'watch_party' ? 'rgba(96,165,250,0.15)' : 'rgba(250,204,21,0.15)', color: poll.game_type === 'practice' ? '#fb923c' : poll.game_type === 'watch_party' ? '#60a5fa' : '#facc15', border: `1px solid ${poll.game_type === 'practice' ? 'rgba(251,146,60,0.3)' : poll.game_type === 'watch_party' ? 'rgba(96,165,250,0.3)' : 'rgba(250,204,21,0.3)'}`, borderRadius: 20, padding: '2px 8px' }}>{gameTypeLabel}</span>}
-              {(isConfirmed || isCancelled) && <span style={{ color: colors.accent, fontSize: 12, fontWeight: 600 }}>↗ View</span>}
+              {(isConfirmed || isCancelled) && <span style={{ color: colors.accent, fontSize: 13, fontWeight: 600 }}>↗ View</span>}
             </div>
           </Link>
-          <div style={{ color: colors.muted, fontSize: 12 }}>{poll.location}</div>
+          <div style={{ color: colors.muted, fontSize: 13 }}>{poll.location}</div>
         </div>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: 4 }}>
           <Pill color={statusColor}>
@@ -784,7 +784,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
       </div>
 
       <ProgressBar value={getTotalSpots(active)} max={poll.min_players} />
-      <div style={{ color: colors.muted, fontSize: 12, margin: '4px 0 8px' }}>
+      <div style={{ color: colors.muted, fontSize: 13, margin: '4px 0 8px' }}>
         {getTotalSpots(active)} confirmed (need {poll.min_players}+) · {poll.max_players} max
         {(() => { const inTeams = new Set([...(poll.teams?.teamA || []), ...(poll.teams?.teamB || [])].map(p => p.name.toLowerCase())); const wl = waitlist.filter(p => !inTeams.has(p.name.toLowerCase())); return wl.length > 0 ? ` · ${wl.length} waiting` : '' })()}
       </div>
@@ -806,7 +806,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
               <div style={{ fontSize: 11, fontWeight: 700, color, letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: 2 }}>
                 {emoji} {label} ({list.filter(p => !p.isGuest).length})
               </div>
-              {teamAvgYear(list) && <div style={{ fontSize: 10, color: '#ffffff55', marginBottom: 6 }}>Avg age ~{new Date().getFullYear() - teamAvgYear(list)}</div>}
+              {teamAvgYear(list) && <div style={{ fontSize: 11, color: '#ffffff55', marginBottom: 6 }}>Avg age ~{new Date().getFullYear() - teamAvgYear(list)}</div>}
               {list.filter(p => !p.isGuest).map((p, i) => {
                 const hist = teamHistory?.[p.name]
                 const total = hist ? hist.w + hist.c : 0
@@ -816,7 +816,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                       {p.name}{p.guests ? <span style={{ color: colors.muted, fontSize: 11 }}> +{p.guests}</span> : null}
                     </span>
                     {total > 1 && (
-                      <span style={{ fontSize: 10, color: colors.muted, whiteSpace: 'nowrap', flexShrink: 0 }}>
+                      <span style={{ fontSize: 11, color: colors.muted, whiteSpace: 'nowrap', flexShrink: 0 }}>
                         {hist.w}w {hist.c}c
                       </span>
                     )}
@@ -888,7 +888,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                     style={{
                       background: paid ? 'rgba(34,197,94,0.15)' : colors.pitchCard,
                       border: `1px solid ${paid ? 'rgba(34,197,94,0.4)' : colors.grass + '33'}`,
-                      borderRadius: 20, padding: '4px 10px', fontSize: 12, fontWeight: 600,
+                      borderRadius: 20, padding: '4px 10px', fontSize: 13, fontWeight: 600,
                       color: paid ? '#22c55e' : colors.muted, cursor: 'pointer',
                     }}
                   >
@@ -897,7 +897,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                 )
               })}
             </div>
-            <div style={{ fontSize: 12, color: colors.muted, marginTop: 8 }}>
+            <div style={{ fontSize: 13, color: colors.muted, marginTop: 8 }}>
               {paidCount}/{totalHeads} paid · ${(paidCount * parseFloat(perPerson)).toFixed(2)} collected
             </div>
           </div>
@@ -955,7 +955,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
           </div>
           <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
             {poll.declines.map((name, i) => (
-              <span key={i} style={{ background: colors.danger + '18', border: `1px solid ${colors.danger}33`, color: colors.muted, borderRadius: 20, padding: '3px 10px', fontSize: 12 }}>
+              <span key={i} style={{ background: colors.danger + '18', border: `1px solid ${colors.danger}33`, color: colors.muted, borderRadius: 20, padding: '3px 10px', fontSize: 13 }}>
                 😕 {name}
               </span>
             ))}
@@ -972,13 +972,13 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: colors.muted }}>
               👀 Preview — not confirmed yet
             </div>
-            <Btn small variant="ghost" onClick={fetchPreview} disabled={previewLoading}>
+            <Btn small variant="ghost" onClick={fetchPreview} disabled={previewLoading} style={{ whiteSpace: 'nowrap', flexShrink: 0 }}>
               🔄 Refresh
             </Btn>
           </div>
 
-          {previewLoading && <p style={{ color: colors.muted, fontSize: 12 }}>Computing preview…</p>}
-          {previewError && <p style={{ color: colors.danger, fontSize: 12 }}>{previewError}</p>}
+          {previewLoading && <p style={{ color: colors.muted, fontSize: 13 }}>Computing preview…</p>}
+          {previewError && <p style={{ color: colors.danger, fontSize: 13 }}>{previewError}</p>}
 
           {previewResult && !previewLoading && (
             <>
@@ -996,25 +996,25 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                 const pinned = poll.team_pins?.[p.name]
                 return (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 0', marginLeft: p.isGuest ? 14 : 0 }}>
-                    <span style={{ fontSize: 12, color: p.isGuest ? colors.muted : colors.white, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                    <span style={{ fontSize: 13, color: p.isGuest ? colors.muted : colors.white, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {p.isGuest ? `↳ ${p.name}` : p.name}
                     </span>
                     {pinned && (
-                      <span style={{ fontSize: 10, fontWeight: 700, color: pinned === 'A' ? colors.teamA : colors.teamB, background: 'rgba(255,255,255,0.06)', borderRadius: 10, padding: '1px 7px' }}>
+                      <span style={{ fontSize: 11, fontWeight: 700, color: pinned === 'A' ? colors.teamA : colors.teamB, background: 'rgba(255,255,255,0.06)', borderRadius: 10, padding: '1px 7px' }}>
                         📌 {pinned === 'A' ? (poll.team_a_name || 'A') : (poll.team_b_name || 'B')}
                       </span>
                     )}
                     <button
                       onClick={() => setPlayerPin(p.name, 'A')}
                       disabled={loading || pinned === 'A'}
-                      style={{ background: 'none', border: `1px solid ${colors.teamA}44`, color: colors.teamA, cursor: pinned === 'A' ? 'default' : 'pointer', fontSize: 10, borderRadius: 4, padding: '1px 6px', opacity: pinned === 'A' ? 0.4 : 1 }}
+                      style={{ background: 'none', border: `1px solid ${colors.teamA}44`, color: colors.teamA, cursor: pinned === 'A' ? 'default' : 'pointer', fontSize: 11, borderRadius: 4, padding: '1px 6px', opacity: pinned === 'A' ? 0.4 : 1 }}
                     >
                       ⚪ A
                     </button>
                     <button
                       onClick={() => setPlayerPin(p.name, 'B')}
                       disabled={loading || pinned === 'B'}
-                      style={{ background: 'none', border: `1px solid ${colors.teamB}44`, color: colors.teamB, cursor: pinned === 'B' ? 'default' : 'pointer', fontSize: 10, borderRadius: 4, padding: '1px 6px', opacity: pinned === 'B' ? 0.4 : 1 }}
+                      style={{ background: 'none', border: `1px solid ${colors.teamB}44`, color: colors.teamB, cursor: pinned === 'B' ? 'default' : 'pointer', fontSize: 11, borderRadius: 4, padding: '1px 6px', opacity: pinned === 'B' ? 0.4 : 1 }}
                     >
                       🎨 B
                     </button>
@@ -1023,7 +1023,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                         onClick={() => setPlayerPin(p.name, null)}
                         disabled={loading}
                         title="Unpin"
-                        style={{ background: 'none', border: 'none', color: colors.danger, cursor: 'pointer', fontSize: 14, padding: '0 2px', lineHeight: 1 }}
+                        style={{ background: 'none', border: 'none', color: colors.danger, cursor: 'pointer', fontSize: 15, padding: '0 2px', lineHeight: 1 }}
                       >
                         ×
                       </button>
@@ -1058,11 +1058,11 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
               <div style={{ display: 'flex', gap: 2, marginBottom: 12, background: 'rgba(255,255,255,0.04)', borderRadius: 8, overflow: 'hidden' }}>
                 {[{ s: a, color: colors.teamA, emoji: '⚪', label: poll.team_a_name || 'Whites' }, { s: b, color: colors.teamB, emoji: '🎨', label: poll.team_b_name || 'Colors' }].map(({ s, color, emoji, label }, idx) => (
                   <div key={idx} style={{ flex: 1, padding: '8px 10px', textAlign: 'center', borderRight: idx === 0 ? '1px solid rgba(255,255,255,0.06)' : 'none' }}>
-                    <div style={{ fontSize: 10, fontWeight: 700, color, marginBottom: 4 }}>{emoji} {label}</div>
+                    <div style={{ fontSize: 11, fontWeight: 700, color, marginBottom: 4 }}>{emoji} {label}</div>
                     <div style={{ fontSize: 22, fontWeight: 900, color: balanced ? colors.grassLight : colors.cardYellow }}>{s.count}</div>
-                    <div style={{ fontSize: 10, color: colors.muted }}>players</div>
-                    {s.avgAge && <div style={{ fontSize: 10, color: colors.muted, marginTop: 3 }}>~{s.avgAge}y avg age</div>}
-                    {s.avgSkill && <div style={{ fontSize: 10, color: colors.grassLight, marginTop: 2 }}>⭐ {s.avgSkill} skill</div>}
+                    <div style={{ fontSize: 11, color: colors.muted }}>players</div>
+                    {s.avgAge && <div style={{ fontSize: 11, color: colors.muted, marginTop: 3 }}>~{s.avgAge}y avg age</div>}
+                    {s.avgSkill && <div style={{ fontSize: 11, color: colors.grassLight, marginTop: 2 }}>⭐ {s.avgSkill} skill</div>}
                   </div>
                 ))}
               </div>
@@ -1080,11 +1080,11 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
 
           {noTeamSplit ? (
             <div style={{ marginBottom: 10 }}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: colors.grassLight, marginBottom: 6 }}>👥 Squad</div>
-              {editTeamA.length === 0 && <p style={{ color: colors.muted, fontSize: 12, margin: 0 }}>Empty</p>}
+              <div style={{ fontSize: 13, fontWeight: 700, color: colors.grassLight, marginBottom: 6 }}>👥 Squad</div>
+              {editTeamA.length === 0 && <p style={{ color: colors.muted, fontSize: 13, margin: 0 }}>Empty</p>}
               {editTeamA.map((p, i) => (
                 <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '2px 0', marginLeft: p.isGuest ? 14 : 0 }}>
-                  <span style={{ fontSize: 12, color: p.isGuest ? colors.muted : colors.white, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <span style={{ fontSize: 13, color: p.isGuest ? colors.muted : colors.white, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {p.isGuest ? `↳ ${p.name}` : p.name}
                   </span>
                   <button onClick={() => p.isGuest ? removeGuest(p, 'A') : markNoShow(p, 'A')} title="Remove" style={{ background: 'none', border: 'none', color: colors.danger, cursor: 'pointer', fontSize: 16, padding: '0 2px', lineHeight: 1, flexShrink: 0 }}>×</button>
@@ -1098,11 +1098,11 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
               { team: 'B', list: editTeamB, color: colors.teamB, label: poll.team_b_name || 'Team B', emoji: '🎨' },
             ].map(({ team, list, color, label, emoji }) => (
               <div key={team} style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 12, fontWeight: 700, color, marginBottom: 6 }}>{emoji} {label}</div>
-                {list.length === 0 && <p style={{ color: colors.muted, fontSize: 12, margin: 0 }}>Empty</p>}
+                <div style={{ fontSize: 13, fontWeight: 700, color, marginBottom: 6 }}>{emoji} {label}</div>
+                {list.length === 0 && <p style={{ color: colors.muted, fontSize: 13, margin: 0 }}>Empty</p>}
                 {list.map((p, i) => (
-                  <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '2px 0', marginLeft: p.isGuest ? 12 : 0 }}>
-                    <span style={{ fontSize: 12, color: p.isGuest ? colors.muted : colors.white, flex: 1, minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div key={i} style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 4, padding: '4px 0', marginLeft: p.isGuest ? 12 : 0 }}>
+                    <span style={{ fontSize: 13, color: p.isGuest ? colors.muted : colors.white, flex: '1 0 100%', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                       {p.isGuest ? `↳ ${p.name}` : p.name}
                     </span>
                     {!p.isGuest && (
@@ -1110,13 +1110,13 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                         value={p.positions?.[0] || ''}
                         onChange={e => setPlayerPosition(p, team, e.target.value)}
                         title="Position for this game (doesn't change their profile)"
-                        style={{ background: colors.pitchCard, border: `1px solid ${colors.grass}33`, color: p.positions?.[0] ? colors.white : colors.muted, borderRadius: 4, padding: '1px 3px', fontSize: 10, flexShrink: 0, maxWidth: 58 }}
+                        style={{ background: colors.pitchCard, border: `1px solid ${colors.grass}33`, color: p.positions?.[0] ? colors.white : colors.muted, borderRadius: 4, padding: '1px 3px', fontSize: 11, flexShrink: 0, maxWidth: 58 }}
                       >
                         <option value="">Any</option>
                         {POSITIONS.map(pos => <option key={pos} value={pos}>{pos}</option>)}
                       </select>
                     )}
-                    <button onClick={() => movePlayer(p, team)} title={`Move to Team ${team === 'A' ? 'B' : 'A'}`} style={{ background: 'none', border: `1px solid ${colors.grass}33`, color: colors.muted, cursor: 'pointer', fontSize: 10, borderRadius: 4, padding: '1px 5px', flexShrink: 0 }}>
+                    <button onClick={() => movePlayer(p, team)} title={`Move to Team ${team === 'A' ? 'B' : 'A'}`} style={{ background: 'none', border: `1px solid ${colors.grass}33`, color: colors.muted, cursor: 'pointer', fontSize: 11, borderRadius: 4, padding: '1px 5px', flexShrink: 0 }}>
                       {team === 'A' ? '→B' : 'A←'}
                     </button>
                     <button onClick={() => p.isGuest ? removeGuest(p, team) : markNoShow(p, team)} title="Remove" style={{ background: 'none', border: 'none', color: colors.danger, cursor: 'pointer', fontSize: 16, padding: '0 2px', lineHeight: 1, flexShrink: 0 }}>×</button>
@@ -1132,7 +1132,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
               <div style={{ fontSize: 11, color: colors.muted, fontWeight: 700, marginBottom: 4 }}>No-shows — tap to restore</div>
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4 }}>
                 {editNoShows.map((name, i) => (
-                  <button key={i} onClick={() => restorePlayer(name)} style={{ background: colors.danger + '18', border: `1px solid ${colors.danger}33`, color: colors.muted, borderRadius: 16, padding: '3px 10px', fontSize: 12, cursor: 'pointer' }}>
+                  <button key={i} onClick={() => restorePlayer(name)} style={{ background: colors.danger + '18', border: `1px solid ${colors.danger}33`, color: colors.muted, borderRadius: 16, padding: '3px 10px', fontSize: 13, cursor: 'pointer' }}>
                     🚫 {name} ↩
                   </button>
                 ))}
@@ -1165,7 +1165,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                     {standby.map((p, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '3px 0' }}>
                         <span style={{ fontSize: 11, fontWeight: 800, color: colors.muted, background: 'rgba(255,255,255,0.06)', borderRadius: 5, padding: '1px 6px', minWidth: 22, textAlign: 'center' }}>#{i + 1}</span>
-                        <span style={{ fontSize: 12, color: colors.white, flex: 1 }}>{p.name}{p.guests ? ` +${p.guests}` : ''}</span>
+                        <span style={{ fontSize: 13, color: colors.white, flex: 1 }}>{p.name}{p.guests ? ` +${p.guests}` : ''}</span>
                         <AddButtons p={p} />
                       </div>
                     ))}
@@ -1176,7 +1176,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                     <div style={{ fontSize: 11, color: colors.muted, fontWeight: 700, marginBottom: 6, marginTop: standby.length > 0 ? 10 : 0 }}>Add a walk-in</div>
                     {walkins.map((p, i) => (
                       <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '2px 0' }}>
-                        <span style={{ fontSize: 12, color: colors.muted, flex: 1 }}>{p.name}</span>
+                        <span style={{ fontSize: 13, color: colors.muted, flex: 1 }}>{p.name}</span>
                         <AddButtons p={p} />
                       </div>
                     ))}
@@ -1200,7 +1200,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             Edit game details
           </div>
 
-          <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 6px' }}>Venue</p>
+          <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 6px' }}>Venue</p>
           <select value={editConfirmedLocation} onChange={e => setEditConfirmedLocation(e.target.value)} style={{ ...selectStyle, marginBottom: editConfirmedLocation === 'Other' ? 6 : 10 }}>
             {LOCATIONS.map(l => <option key={l.name} value={l.name}>{l.name}</option>)}
             <option value="Other">Other (custom)</option>
@@ -1209,10 +1209,10 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             <input value={editConfirmedCustomLocation} onChange={e => setEditConfirmedCustomLocation(e.target.value)} placeholder="Enter venue name" style={{ ...inputStyle, marginBottom: 10 }} />
           )}
 
-          <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 6px' }}>Kick-off time</p>
+          <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 6px' }}>Kick-off time</p>
           <input type="datetime-local" value={editGameTime} onChange={e => setEditGameTime(e.target.value)} style={{ ...inputStyle, marginBottom: 10 }} />
 
-          <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 6px' }}>Player limits</p>
+          <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 6px' }}>Player limits</p>
           <div style={{ display: 'flex', gap: 8, marginBottom: 12 }}>
             <div style={{ flex: 1 }}>
               <div style={{ fontSize: 11, color: colors.muted, marginBottom: 4 }}>Min</div>
@@ -1285,10 +1285,10 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
           {(poll.goals || []).length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 8 }}>
               {(poll.goals || []).map((g, i) => (
-                <span key={i} style={{ background: g.team === 'A' ? colors.teamA + '22' : colors.teamB + '22', color: g.team === 'A' ? colors.teamA : colors.teamB, borderRadius: 6, padding: '2px 8px', fontSize: 12, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <span key={i} style={{ background: g.team === 'A' ? colors.teamA + '22' : colors.teamB + '22', color: g.team === 'A' ? colors.teamA : colors.teamB, borderRadius: 6, padding: '2px 8px', fontSize: 13, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                   {g.team === 'A' ? '⚪' : '🎨'} {g.name}
                   {g.assist && <span style={{ fontWeight: 400, opacity: 0.8 }}>↗ {g.assist}</span>}
-                  <button onClick={() => doAction('setGoals', 'PATCH', { goals: (poll.goals || []).filter((_, j) => j !== i) })} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', padding: 0, fontSize: 12, opacity: 0.7 }}>×</button>
+                  <button onClick={() => doAction('setGoals', 'PATCH', { goals: (poll.goals || []).filter((_, j) => j !== i) })} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', padding: 0, fontSize: 13, opacity: 0.7 }}>×</button>
                 </span>
               ))}
             </div>
@@ -1298,7 +1298,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             <select
               value={goalPlayer}
               onChange={e => setGoalPlayer(e.target.value)}
-              style={{ flex: 1, minWidth: 90, background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: goalPlayer ? colors.white : colors.muted, borderRadius: 6, padding: '6px 8px', fontSize: 12 }}
+              style={{ flex: 1, minWidth: 90, background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: goalPlayer ? colors.white : colors.muted, borderRadius: 6, padding: '6px 8px', fontSize: 13 }}
             >
               <option value="">Scorer...</option>
               {[...(poll.teams?.teamA || []), ...(poll.teams?.teamB || [])].filter(p => !p.isGuest).map((p, i) => (
@@ -1308,7 +1308,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             <select
               value={assistPlayer}
               onChange={e => setAssistPlayer(e.target.value)}
-              style={{ flex: 1, minWidth: 90, background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: assistPlayer ? colors.white : colors.muted, borderRadius: 6, padding: '6px 8px', fontSize: 12 }}
+              style={{ flex: 1, minWidth: 90, background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: assistPlayer ? colors.white : colors.muted, borderRadius: 6, padding: '6px 8px', fontSize: 13 }}
             >
               <option value="">Assist (opt.)</option>
               {[...(poll.teams?.teamA || []), ...(poll.teams?.teamB || [])].filter(p => !p.isGuest && p.name !== goalPlayer).map((p, i) => (
@@ -1319,7 +1319,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
               <select
                 value={goalTeam}
                 onChange={e => setGoalTeam(e.target.value)}
-                style={{ background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: colors.white, borderRadius: 6, padding: '6px 8px', fontSize: 12 }}
+                style={{ background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: colors.white, borderRadius: 6, padding: '6px 8px', fontSize: 13 }}
               >
                 <option value="A">⚪ {poll.team_a_name || 'Team A'}</option>
                 <option value="B">🎨 {poll.team_b_name || 'Team B'}</option>
@@ -1335,7 +1335,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                 setAssistPlayer('')
               }}
               disabled={!goalPlayer || loading}
-              style={{ background: colors.accent, color: colors.pitch, border: 'none', borderRadius: 6, padding: '6px 12px', fontSize: 12, fontWeight: 700, cursor: goalPlayer ? 'pointer' : 'default', opacity: goalPlayer ? 1 : 0.5 }}
+              style={{ background: colors.accent, color: colors.pitch, border: 'none', borderRadius: 6, padding: '6px 12px', fontSize: 13, fontWeight: 700, cursor: goalPlayer ? 'pointer' : 'default', opacity: goalPlayer ? 1 : 0.5 }}
             >
               + Add
             </button>
@@ -1352,9 +1352,9 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
           {(poll.defensive || []).length > 0 && (
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: 4, marginBottom: 8 }}>
               {(poll.defensive || []).map((d, i) => (
-                <span key={i} style={{ background: 'rgba(99,179,237,0.15)', color: '#63b3ed', borderRadius: 6, padding: '2px 8px', fontSize: 12, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
+                <span key={i} style={{ background: 'rgba(99,179,237,0.15)', color: '#63b3ed', borderRadius: 6, padding: '2px 8px', fontSize: 13, fontWeight: 600, display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                   {d.type === 'save' ? '🧤' : '🦵'} {d.name}
-                  <button onClick={() => doAction('setDefensive', 'PATCH', { defensive: (poll.defensive || []).filter((_, j) => j !== i) })} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', padding: 0, fontSize: 12, opacity: 0.7 }}>×</button>
+                  <button onClick={() => doAction('setDefensive', 'PATCH', { defensive: (poll.defensive || []).filter((_, j) => j !== i) })} style={{ background: 'none', border: 'none', color: 'inherit', cursor: 'pointer', padding: 0, fontSize: 13, opacity: 0.7 }}>×</button>
                 </span>
               ))}
             </div>
@@ -1363,7 +1363,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             <select
               value={defPlayer}
               onChange={e => setDefPlayer(e.target.value)}
-              style={{ flex: 1, minWidth: 100, background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: defPlayer ? colors.white : colors.muted, borderRadius: 6, padding: '6px 8px', fontSize: 12 }}
+              style={{ flex: 1, minWidth: 100, background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: defPlayer ? colors.white : colors.muted, borderRadius: 6, padding: '6px 8px', fontSize: 13 }}
             >
               <option value="">Player...</option>
               {[...(poll.teams?.teamA || []), ...(poll.teams?.teamB || [])].filter(p => !p.isGuest).map((p, i) => (
@@ -1373,7 +1373,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             <select
               value={defType}
               onChange={e => setDefType(e.target.value)}
-              style={{ background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: colors.white, borderRadius: 6, padding: '6px 8px', fontSize: 12 }}
+              style={{ background: colors.pitchMid, border: `1px solid ${colors.grass}33`, color: colors.white, borderRadius: 6, padding: '6px 8px', fontSize: 13 }}
             >
               <option value="tackle">🦵 Critical Tackle</option>
               <option value="save">🧤 Critical Save</option>
@@ -1385,7 +1385,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                 setDefPlayer('')
               }}
               disabled={!defPlayer || loading}
-              style={{ background: '#63b3ed', color: '#0a1628', border: 'none', borderRadius: 6, padding: '6px 12px', fontSize: 12, fontWeight: 700, cursor: defPlayer ? 'pointer' : 'default', opacity: defPlayer ? 1 : 0.5 }}
+              style={{ background: '#63b3ed', color: '#0a1628', border: 'none', borderRadius: 6, padding: '6px 12px', fontSize: 13, fontWeight: 700, cursor: defPlayer ? 'pointer' : 'default', opacity: defPlayer ? 1 : 0.5 }}
             >
               + Add
             </button>
@@ -1401,7 +1401,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
       {/* Audience editor */}
       {isOpen && editingAudience && (
         <div style={{ marginTop: 12, background: colors.pitchMid, borderRadius: 8, padding: 12 }}>
-          <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 8px' }}>Who can join?</p>
+          <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 8px' }}>Who can join?</p>
           <select
             value={audienceVisibility}
             onChange={e => setAudienceVisibility(e.target.value)}
@@ -1413,7 +1413,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
           {audienceVisibility === 'groups' && (
             <div style={{ marginBottom: 10 }}>
               {groups.length === 0 && (
-                <p style={{ color: colors.muted, fontSize: 12 }}>No groups yet — create one in the Groups tab first.</p>
+                <p style={{ color: colors.muted, fontSize: 13 }}>No groups yet — create one in the Groups tab first.</p>
               )}
               {groups.map(g => (
                 <label key={g.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: colors.white, padding: '4px 0', cursor: 'pointer' }}>
@@ -1480,7 +1480,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             <Input value={editLocation} onChange={e => setEditLocation(e.target.value)} placeholder="Location / field name" />
           )}
 
-          <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 8px' }}>Time slots:</p>
+          <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 8px' }}>Time slots:</p>
           {editSlots.map((slot, i) => (
             <div key={i} style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
               <Input
@@ -1503,7 +1503,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             <Btn small variant="ghost" onClick={() => setEditSlots(s => [...s, ''])}>+ Add another time</Btn>
           </div>
           {poll.players.length > 0 && (
-            <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 10px' }}>
+            <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 10px' }}>
               Existing votes are kept. If you remove a time slot, any votes for it are dropped — players keep their other votes.
             </p>
           )}
@@ -1684,8 +1684,8 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
         )}
         {poll.split_by_club && (
           <div style={{ display: 'flex', gap: 6, marginTop: 4, width: '100%' }}>
-            <input value={clubNameAEdit} onChange={e => setClubNameAEdit(e.target.value)} placeholder="Club A name" style={{ flex: 1, background: colors.pitchMid, border: `1px solid ${colors.grass}44`, borderRadius: 6, color: colors.white, padding: '5px 8px', fontSize: 12 }} />
-            <input value={clubNameBEdit} onChange={e => setClubNameBEdit(e.target.value)} placeholder="Club B name" style={{ flex: 1, background: colors.pitchMid, border: `1px solid ${colors.grass}44`, borderRadius: 6, color: colors.white, padding: '5px 8px', fontSize: 12 }} />
+            <input value={clubNameAEdit} onChange={e => setClubNameAEdit(e.target.value)} placeholder="Club A name" style={{ flex: 1, background: colors.pitchMid, border: `1px solid ${colors.grass}44`, borderRadius: 6, color: colors.white, padding: '5px 8px', fontSize: 13 }} />
+            <input value={clubNameBEdit} onChange={e => setClubNameBEdit(e.target.value)} placeholder="Club B name" style={{ flex: 1, background: colors.pitchMid, border: `1px solid ${colors.grass}44`, borderRadius: 6, color: colors.white, padding: '5px 8px', fontSize: 13 }} />
             <Btn small onClick={() => doAction('setTeamNames', 'PATCH', { teamAName: clubNameAEdit, teamBName: clubNameBEdit })} disabled={loading || !clubNameAEdit.trim() || !clubNameBEdit.trim()}>Save</Btn>
           </div>
         )}
@@ -1718,7 +1718,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
                 doAction('setAutoLock', 'PATCH', { autoLockHours: val })
               }}
               disabled={loading}
-              style={{ background: colors.pitchMid, border: `1px solid ${colors.grass}33`, borderRadius: 6, color: colors.white, padding: '4px 8px', fontSize: 12, outline: 'none' }}
+              style={{ background: colors.pitchMid, border: `1px solid ${colors.grass}33`, borderRadius: 6, color: colors.white, padding: '4px 8px', fontSize: 13, outline: 'none' }}
             >
               <option value="never">Never</option>
               <option value={1}>1h before</option>
@@ -1754,7 +1754,7 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
         justifyContent: 'space-between',
         gap: 8,
       }}>
-        <span style={{ fontSize: 12, color: colors.muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+        <span style={{ fontSize: 13, color: colors.muted, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           🔗 {shareUrl}
         </span>
         <CopyBtn text={shareUrl} label="Copy link" />
@@ -1889,7 +1889,7 @@ function RosterTab({ password, showToast }) {
   if (players.length === 0) {
     return (
       <Card>
-        <div style={{ textAlign: 'center', color: colors.muted, padding: '20px 0', fontSize: 14 }}>
+        <div style={{ textAlign: 'center', color: colors.muted, padding: '20px 0', fontSize: 15 }}>
           No players have signed up yet. Share the <Link href="/profile" style={{ color: colors.accent }}>profile link</Link> with the group.
         </div>
       </Card>
@@ -1931,7 +1931,7 @@ function RosterTab({ password, showToast }) {
           }}
         />
       </div>
-      <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 10px' }}>
+      <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 10px' }}>
         ⚡ {players.filter(p => p.auto_join).length} player{players.filter(p => p.auto_join).length === 1 ? '' : 's'} have auto-join on — they're added automatically when a game confirms.
       </p>
       <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 12 }}>
@@ -1953,7 +1953,7 @@ function RosterTab({ password, showToast }) {
         {(positionFilter !== 'all' || skillFilter !== 'all') && (
           <button
             onClick={() => { setPositionFilter('all'); setSkillFilter('all') }}
-            style={{ fontSize: 12, color: colors.muted, background: 'transparent', border: 'none', cursor: 'pointer' }}
+            style={{ fontSize: 13, color: colors.muted, background: 'transparent', border: 'none', cursor: 'pointer' }}
           >
             ✕ Clear filters
           </button>
@@ -1976,16 +1976,16 @@ function RosterTab({ password, showToast }) {
           <div style={{ display: 'flex', gap: 8, alignItems: 'flex-start' }}>
             <Avatar name={p.name} src={p.avatar_url} size={32} />
             <div>
-            <div style={{ fontWeight: 700, fontSize: 14, display: 'flex', alignItems: 'center', gap: 6 }}>
+            <div style={{ fontWeight: 700, fontSize: 15, display: 'flex', alignItems: 'center', gap: 6 }}>
               {p.name}
               {p.auto_join && (
-                <span title={p.auto_join_until ? `Auto-join until ${p.auto_join_until}` : 'Auto-join on'} style={{ fontSize: 10, fontWeight: 800, color: colors.accent, background: colors.accent + '22', borderRadius: 4, padding: '1px 5px' }}>
+                <span title={p.auto_join_until ? `Auto-join until ${p.auto_join_until}` : 'Auto-join on'} style={{ fontSize: 11, fontWeight: 800, color: colors.accent, background: colors.accent + '22', borderRadius: 4, padding: '1px 5px' }}>
                   ⚡ AUTO-JOIN
                 </span>
               )}
             </div>
-            {p.phone && <div style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>📱 {p.phone}</div>}
-            <div style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>
+            {p.phone && <div style={{ color: colors.muted, fontSize: 13, marginTop: 2 }}>📱 {p.phone}</div>}
+            <div style={{ color: colors.muted, fontSize: 13, marginTop: 2 }}>
               ⚽ {p.gamesPlayed} game{p.gamesPlayed === 1 ? '' : 's'} played
               {p.noShows > 0 && (
                 <span style={{ fontSize: 11, color: colors.danger, marginLeft: 6 }}>
@@ -2195,13 +2195,13 @@ function PlayerEditPanel({ player, password, showToast, groups, onSaved }) {
       <div style={{ fontSize: 11, color: colors.muted, marginBottom: 6 }}>Blackout ranges</div>
       {blackoutRanges.map((r, i) => (
         <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 6 }}>
-          <span style={{ fontSize: 12, color: colors.grassLight, fontWeight: 600, flex: 1 }}>{r.from} → {r.to}</span>
+          <span style={{ fontSize: 13, color: colors.grassLight, fontWeight: 600, flex: 1 }}>{r.from} → {r.to}</span>
           <button onClick={() => removeRange(i)} style={{ background: 'none', border: 'none', color: colors.danger, cursor: 'pointer', fontSize: 16, padding: '0 4px' }}>×</button>
         </div>
       ))}
       <div style={{ display: 'flex', gap: 6, alignItems: 'center', marginBottom: 14 }}>
         <input type="date" value={newFrom} onChange={e => setNewFrom(e.target.value)} style={{ ...inputStyle, flex: 1 }} />
-        <span style={{ color: colors.muted, fontSize: 12 }}>→</span>
+        <span style={{ color: colors.muted, fontSize: 13 }}>→</span>
         <input type="date" value={newTo} onChange={e => setNewTo(e.target.value)} style={{ ...inputStyle, flex: 1 }} />
         <Btn small variant="ghost" onClick={addRange} disabled={!newFrom || !newTo || newFrom > newTo}>+ Add</Btn>
       </div>
@@ -2372,7 +2372,7 @@ function GroupsTab({ password, showToast, onGroupsChanged }) {
 
       {groups.length === 0 && (
         <Card>
-          <div style={{ textAlign: 'center', color: colors.muted, padding: '20px 0', fontSize: 14 }}>
+          <div style={{ textAlign: 'center', color: colors.muted, padding: '20px 0', fontSize: 15 }}>
             No groups yet. Create one above.
           </div>
         </Card>
@@ -2442,7 +2442,7 @@ function GroupsTab({ password, showToast, onGroupsChanged }) {
                 </div>
                 {pending.map(m => (
                   <div key={m.id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', padding: '4px 0' }}>
-                    <span style={{ fontSize: 14 }}>{m.name}</span>
+                    <span style={{ fontSize: 15 }}>{m.name}</span>
                     <div style={{ display: 'flex', gap: 6 }}>
                       <Btn small variant="ghost" onClick={() => memberAction(g.id, 'approve', m.id)}>Approve</Btn>
                       <Btn small variant="danger" onClick={() => memberAction(g.id, 'reject', m.id)}>Reject</Btn>
@@ -2604,7 +2604,7 @@ function BroadcastTab({ password, showToast }) {
             <button
               type="button"
               onClick={removeImage}
-              style={{ position: 'absolute', top: 6, right: 6, background: 'rgba(0,0,0,0.6)', border: 'none', color: '#fff', borderRadius: '50%', width: 24, height: 24, cursor: 'pointer', fontSize: 14, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
+              style={{ position: 'absolute', top: 6, right: 6, background: 'rgba(0,0,0,0.6)', border: 'none', color: '#fff', borderRadius: '50%', width: 24, height: 24, cursor: 'pointer', fontSize: 15, display: 'flex', alignItems: 'center', justifyContent: 'center' }}
             >×</button>
           </div>
         ) : (
@@ -2715,9 +2715,9 @@ function PenaltiesTab({ password, showToast }) {
             padding: '10px 0', borderBottom: `1px solid ${colors.grass}22`,
           }}>
             <div style={{ flex: 1, minWidth: 0 }}>
-              <div style={{ fontWeight: 700, fontSize: 14, color: colors.white }}>{p.player_name}</div>
+              <div style={{ fontWeight: 700, fontSize: 15, color: colors.white }}>{p.player_name}</div>
               {p.poll_title && (
-                <div style={{ color: colors.muted, fontSize: 12 }}>No-show: {p.poll_title}</div>
+                <div style={{ color: colors.muted, fontSize: 13 }}>No-show: {p.poll_title}</div>
               )}
               {editingId === p.id ? (
                 <div style={{ display: 'flex', gap: 6, marginTop: 6 }}>
@@ -2750,7 +2750,7 @@ function PenaltiesTab({ password, showToast }) {
           <div style={{ marginTop: 16 }}>
             <button
               onClick={() => setShowCompleted(v => !v)}
-              style={{ background: 'none', border: 'none', color: colors.muted, fontSize: 12, cursor: 'pointer', padding: 0 }}
+              style={{ background: 'none', border: 'none', color: colors.muted, fontSize: 13, cursor: 'pointer', padding: 0 }}
             >
               {showCompleted ? '▲ Hide completed' : `▼ Show ${completed.length} completed`}
             </button>
@@ -2761,7 +2761,7 @@ function PenaltiesTab({ password, showToast }) {
               }}>
                 <div style={{ flex: 1 }}>
                   <span style={{ fontSize: 13, color: colors.white }}>{p.player_name}</span>
-                  <span style={{ fontSize: 12, color: colors.muted, marginLeft: 8 }}>✓ {p.reason}</span>
+                  <span style={{ fontSize: 13, color: colors.muted, marginLeft: 8 }}>✓ {p.reason}</span>
                 </div>
                 <Btn small variant="danger" onClick={() => remove(p.id)}>✕</Btn>
               </div>
@@ -2818,7 +2818,7 @@ function FeedbackTab({ password, showToast }) {
   if (requests.length === 0) {
     return (
       <Card>
-        <div style={{ textAlign: 'center', color: colors.muted, padding: '20px 0', fontSize: 14 }}>
+        <div style={{ textAlign: 'center', color: colors.muted, padding: '20px 0', fontSize: 15 }}>
           No suggestions yet. Share the <Link href="/feedback" style={{ color: colors.accent }}>suggestion box link</Link> with the group.
         </div>
       </Card>
@@ -2837,9 +2837,9 @@ function FeedbackTab({ password, showToast }) {
           }}
         >
           <div>
-            <div style={{ fontWeight: 700, fontSize: 14 }}>{r.title}</div>
-            {r.description && <div style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>{r.description}</div>}
-            <div style={{ color: colors.muted, fontSize: 12, marginTop: 2 }}>
+            <div style={{ fontWeight: 700, fontSize: 15 }}>{r.title}</div>
+            {r.description && <div style={{ color: colors.muted, fontSize: 13, marginTop: 2 }}>{r.description}</div>}
+            <div style={{ color: colors.muted, fontSize: 13, marginTop: 2 }}>
               ▲ {r.upvotes?.length || 0} upvote{r.upvotes?.length === 1 ? '' : 's'}
               {r.author_name && <> · {r.author_name}</>}
             </div>
@@ -3018,7 +3018,7 @@ function RecurringTab({ password, groups, showToast }) {
     <div>
       <Card>
         <Label>{editingId ? 'Edit recurring poll' : 'Recurring poll'}</Label>
-        <p style={{ color: colors.muted, fontSize: 12, margin: '0 0 12px' }}>
+        <p style={{ color: colors.muted, fontSize: 13, margin: '0 0 12px' }}>
           Automatically creates a new poll every week, {leadDays} day{leadDays === 1 ? '' : 's'} before game day.
         </p>
         <Input value={title} onChange={e => setTitle(e.target.value)} placeholder="Game title" />
@@ -3093,7 +3093,7 @@ function RecurringTab({ password, groups, showToast }) {
         {visibility === 'groups' && (
           <div style={{ marginBottom: 14 }}>
             {groups.length === 0 && (
-              <p style={{ color: colors.muted, fontSize: 12 }}>No groups yet — create one in the Groups tab first.</p>
+              <p style={{ color: colors.muted, fontSize: 13 }}>No groups yet — create one in the Groups tab first.</p>
             )}
             {groups.map(g => (
               <label key={g.id} style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: 13, color: colors.white, padding: '4px 0', cursor: 'pointer' }}>
@@ -3123,7 +3123,7 @@ function RecurringTab({ password, groups, showToast }) {
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <div>
               <div style={{ fontWeight: 700, fontSize: 13, marginBottom: 2 }}>Run now</div>
-              <div style={{ color: colors.muted, fontSize: 12 }}>Force-create any polls that are due now (runs the daily cron immediately)</div>
+              <div style={{ color: colors.muted, fontSize: 13 }}>Force-create any polls that are due now (runs the daily cron immediately)</div>
             </div>
             <Btn small onClick={async () => {
               try {
@@ -3147,7 +3147,7 @@ function RecurringTab({ password, groups, showToast }) {
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 10 }}>
               <div>
                 <div style={{ fontWeight: 700, fontSize: 15, marginBottom: 2 }}>{t.title}</div>
-                <div style={{ color: colors.muted, fontSize: 12, marginBottom: 4 }}>{t.location}</div>
+                <div style={{ color: colors.muted, fontSize: 13, marginBottom: 4 }}>{t.location}</div>
                 <div style={{ color: colors.muted, fontSize: 13 }}>
                   Every {WEEKDAYS[t.weekday]} ·{' '}
                   {t.slot_offsets.map((s, i) => (
@@ -3157,7 +3157,7 @@ function RecurringTab({ password, groups, showToast }) {
                     </span>
                   ))}
                 </div>
-                <div style={{ color: colors.muted, fontSize: 12, marginTop: 4 }}>
+                <div style={{ color: colors.muted, fontSize: 13, marginTop: 4 }}>
                   {t.min_players}-{t.max_players} players · opens {t.lead_days} day{t.lead_days === 1 ? '' : 's'} before
                   {templateGroups.length > 0 && <> · {templateGroups.map(g => g.name).join(', ')}</>}
                 </div>
@@ -3275,7 +3275,7 @@ export default function AdminPage() {
       <Layout title="Admin — PitchUp">
         <Card>
           <Label>Admin access</Label>
-          <h2 style={{ fontSize: 20, fontWeight: 800, margin: '0 0 16px' }}>Enter your password</h2>
+          <h2 style={{ fontSize: 22, fontWeight: 800, margin: '0 0 16px' }}>Enter your password</h2>
           <Input
             value={password}
             onChange={e => setPassword(e.target.value)}
@@ -3371,7 +3371,7 @@ export default function AdminPage() {
                   onClick={() => setManageFilter(key)}
                   style={{
                     flex: 1, background: manageFilter === key ? colors.pitchCard : 'transparent',
-                    border: 'none', borderRadius: 8, padding: '7px 4px', fontSize: 12, fontWeight: 700,
+                    border: 'none', borderRadius: 8, padding: '7px 4px', fontSize: 13, fontWeight: 700,
                     color: manageFilter === key ? colors.white : colors.muted, cursor: 'pointer',
                   }}
                 >
@@ -3383,7 +3383,7 @@ export default function AdminPage() {
 
           {polls.filter(p => p.status !== 'pending').length === 0 && polls.filter(p => p.status === 'pending').length === 0 && (
             <Card>
-              <div style={{ textAlign: 'center', color: colors.muted, padding: '20px 0', fontSize: 14 }}>
+              <div style={{ textAlign: 'center', color: colors.muted, padding: '20px 0', fontSize: 15 }}>
                 No polls yet. Create one first!
               </div>
             </Card>
