@@ -1672,6 +1672,11 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
             🔀 Reshuffle teams
           </Btn>
         )}
+        {isConfirmed && !noTeamSplit && (
+          <Btn small variant="ghost" onClick={() => doAction('swapSides')} disabled={loading}>
+            🔄 Swap jerseys
+          </Btn>
+        )}
         {!noTeamSplit && (
           <Btn small variant="ghost" onClick={() => doAction('randomizeNames')} disabled={loading}>
             🎲 New team names

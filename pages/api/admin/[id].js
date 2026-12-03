@@ -1,7 +1,7 @@
 // PATCH /api/admin/[id] — close poll, shuffle teams
 // DELETE /api/admin/[id] — delete poll
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { generateTeams, generateTeamsByAffiliation, pickBestSlot, formatSlot, getActivePlayers, expandWithGuests, getWaitlist, getTotalSpots, removePlayerFromTeams, syncPlayerInTeams, applyGroupOpposition, applyTeamPins, remapSlotVotes } from '../../../lib/teams'
+import { generateTeams, generateTeamsByAffiliation, pickBestSlot, formatSlot, getActivePlayers, expandWithGuests, getWaitlist, getTotalSpots, removePlayerFromTeams, syncPlayerInTeams, applyGroupOpposition, applyTeamPins, swapSides, remapSlotVotes } from '../../../lib/teams'
 import { buildOppositionRules } from '../../../lib/oppositionRules'
 import { buildColorBias } from '../../../lib/colorBias'
 import { sendWhatsAppAnnouncement } from '../../../lib/whatsapp'
@@ -210,6 +210,16 @@ export default async function handler(req, res) {
               poll.team_pins
             )
         return res.status(200).json({ preview: teams })
+      }
+
+      if (action === 'swapSides') {
+        // Same players and team names, just the other jersey — no re-draw.
+        if (poll.status !== 'confirmed') return res.status(400).json({ error: 'Game must be confirmed first' })
+        if (poll.no_team_split) return res.status(400).json({ error: 'No sides to swap in a no-split game' })
+        const { data, error } = await db.from('polls')
+          .update({ ...swapSides(poll), version: poll.version + 1 }).eq('id', id).select().single()
+        if (error) throw error
+        return res.status(200).json(data)
       }
 
       if (action === 'randomizeNames') {
