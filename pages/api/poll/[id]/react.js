@@ -1,4 +1,5 @@
 // POST /api/poll/[id]/react — toggle an emoji reaction on a comment
+import { resolveNameIdentity } from '../../../../lib/identity'
 import { requirePollAccess } from '../../../../lib/pollAccess'
 import { supabaseAdmin, isSupabaseConfigured } from '../../../../lib/supabase'
 
@@ -17,6 +18,8 @@ export default async function handler(req, res) {
 
   try {
     const db = supabaseAdmin()
+    const identity = await resolveNameIdentity(db, req, name)
+    if (!identity.ok) return res.status(identity.status).json(identity.body)
     const { data: poll, error } = await db
       .from('polls').select('comments, version, visibility, group_ids').eq('id', id).single()
     if (error || !poll) return res.status(404).json({ error: 'Poll not found' })

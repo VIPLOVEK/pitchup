@@ -1,3 +1,4 @@
+import SessionPrompt from './SessionPrompt'
 import { useState, useEffect } from 'react'
 import Head from 'next/head'
 import Link from 'next/link'
@@ -185,6 +186,7 @@ export default function Layout({ children, title = 'PitchUp', description = 'Pit
   return (
     <>
       <DisclaimerModal />
+      <SessionPrompt />
       <OnboardingSlideshow open={showOnboarding} onClose={() => setShowOnboarding(false)} />
       <Head>
         <title>{title}</title>

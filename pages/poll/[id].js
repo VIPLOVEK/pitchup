@@ -5,6 +5,7 @@ import Layout from '../../components/Layout'
 import { Card, Label, ProgressBar, Btn, Input, Pill, PlayerChip, Avatar, Toast, GoalCelebration, WeatherBadge } from '../../components/UI'
 import TeamFormationPitch from '../../components/TeamFormationPitch'
 import { supabase } from '../../lib/supabase'
+import { apiFetch } from '../../lib/clientAuth'
 import { colors, radius } from '../../lib/tokens'
 import { formatSlot, getActivePlayers, getWaitlist, getTotalSpots, expandWithGuests, getTentativePlayers, teamAvgYear } from '../../lib/teams'
 import { getCutoffTime } from '../../lib/pollStatus'
@@ -115,7 +116,7 @@ function MvpVoting({ poll }) {
   const castVote = async (name) => {
     if (!voterName.trim()) return
     try {
-      const res = await fetch(`/api/poll/${poll.id}/mvp`, {
+      const res = await apiFetch(`/api/poll/${poll.id}/mvp`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ voterName: voterName.trim(), votedFor: name }),
@@ -289,7 +290,7 @@ function PlayerStatusBanner({ poll, myEntry, onWaitlist, profile, name, loading,
             onClick={async () => {
               setLoading(true)
               try {
-                const res = await fetch(`/api/poll/${poll.id}`, {
+                const res = await apiFetch(`/api/poll/${poll.id}`, {
                   method: 'POST',
                   headers: { 'Content-Type': 'application/json' },
                   body: JSON.stringify({ name: myEntry.name, slots: [], tentative: false, playerId: profile?.id || myEntry.playerId || null, positions: profile?.positions || [], guests: 0 }),
@@ -345,7 +346,7 @@ function WaitlistCard({ poll, waitlist, myEntry, onWaitlist, name, setName, prof
     if (!name.trim()) return
     setLoading(true)
     try {
-      const res = await fetch(`/api/poll/${poll.id}`, {
+      const res = await apiFetch(`/api/poll/${poll.id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim(), slots: [], playerId: profile?.id || null, positions: profile?.positions || [], guests: 0 }),
@@ -524,7 +525,7 @@ function Comments({ poll, profileName }) {
     if (!text.trim() || !name.trim()) return
     setLoading(true)
     try {
-      const res = await fetch(`/api/poll/${poll.id}/comment`, {
+      const res = await apiFetch(`/api/poll/${poll.id}/comment`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name, text }),
@@ -558,7 +559,7 @@ function Comments({ poll, profileName }) {
       return next
     })
     try {
-      const res = await fetch(`/api/poll/${poll.id}/react`, {
+      const res = await apiFetch(`/api/poll/${poll.id}/react`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim(), commentIndex, emoji }),
@@ -1837,7 +1838,7 @@ function PollPage({ poll: initialPoll, error }) {
         localStorage.setItem('pitchup_player', JSON.stringify(loginData))
       }
 
-      const res = await fetch(`/api/poll/${poll.id}`, {
+      const res = await apiFetch(`/api/poll/${poll.id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -1855,7 +1856,7 @@ function PollPage({ poll: initialPoll, error }) {
       })
       const data = await res.json()
       if (data.code === 'login_required') {
-        throw new Error('Please sign out and sign in again from the Me tab (one time) to vote in private games.')
+        throw new Error('Enter your PIN to confirm it\'s you, then try again.')
       }
       if (!res.ok) throw new Error(data.error)
       setPoll(data)
@@ -2377,7 +2378,7 @@ function PollPage({ poll: initialPoll, error }) {
           const handleDecline = async () => {
             setLoading(true)
             try {
-              const res = await fetch(`/api/poll/${poll.id}`, {
+              const res = await apiFetch(`/api/poll/${poll.id}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ name: name.trim(), remove: hasDeclined }),

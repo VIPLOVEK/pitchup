@@ -1,3 +1,4 @@
+import { apiFetch } from '../lib/clientAuth'
 import { supabaseAdmin, isSupabaseConfigured } from '../lib/supabase'
 import { filterVisiblePolls } from '../lib/pollAccess'
 import { useState, useEffect } from 'react'
@@ -285,7 +286,7 @@ function QuickRSVPSheet({ poll, onClose, onDone }) {
       let profile = null
       try { profile = JSON.parse(localStorage.getItem('pitchup_player') || 'null') } catch {}
       const slots = isMultiSlot ? selectedSlots : (poll.slots?.length === 1 ? [0] : [])
-      const res = await fetch(`/api/poll/${poll.id}`, {
+      const res = await apiFetch(`/api/poll/${poll.id}`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ name: name.trim(), slots, playerId: profile?.id || null, positions: profile?.positions || [] }),

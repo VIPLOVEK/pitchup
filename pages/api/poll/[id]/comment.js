@@ -1,4 +1,5 @@
 // POST /api/poll/[id]/comment — add a comment to a poll
+import { resolveNameIdentity } from '../../../../lib/identity'
 import { supabaseAdmin, isSupabaseConfigured } from '../../../../lib/supabase'
 import { sendPushToPlayer, isPushConfigured } from '../../../../lib/push'
 import { requirePollAccess } from '../../../../lib/pollAccess'
@@ -31,6 +32,8 @@ export default async function handler(req, res) {
 
   try {
     const db = supabaseAdmin()
+    const identity = await resolveNameIdentity(db, req, name)
+    if (!identity.ok) return res.status(identity.status).json(identity.body)
     const { data: poll, error: fetchErr } = await db
       .from('polls')
       .select('comments, version, players, title, visibility, group_ids')

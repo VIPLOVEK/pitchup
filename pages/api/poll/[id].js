@@ -6,6 +6,7 @@ import { applyPollUpdate } from '../../../lib/applyPollUpdate'
 import { sendPushToPollAudience, sendPushToPlayer } from '../../../lib/push'
 import { checkPlayerPin } from '../../../lib/pinGuard'
 import { requirePollAccess } from '../../../lib/pollAccess'
+import { resolveNameIdentity } from '../../../lib/identity'
 import { getSessionPlayerId } from '../../../lib/session'
 
 
@@ -40,6 +41,12 @@ export default async function handler(req, res) {
 
     const MAX_RETRIES = 5
     try {
+      // The profile id sent in the body is only a claim; who the name really
+      // belongs to is decided here, from the signed login cookie.
+      const identity = await resolveNameIdentity(db, req, name)
+      if (!identity.ok) return res.status(identity.status).json(identity.body)
+      playerId = identity.profileId
+
       for (let attempt = 0; attempt < MAX_RETRIES; attempt++) {
         const { data: poll, error: fetchErr } = await db.from('polls').select('*').eq('id', id).single()
         if (fetchErr || !poll) return res.status(404).json({ error: 'Poll not found' })
@@ -251,6 +258,8 @@ export default async function handler(req, res) {
     if (!name?.trim()) return res.status(400).json({ error: 'name is required' })
 
     try {
+      const identity = await resolveNameIdentity(db, req, name)
+      if (!identity.ok) return res.status(identity.status).json(identity.body)
       const { data: poll, error: fetchErr } = await db.from('polls').select('*').eq('id', id).single()
       if (fetchErr || !poll) return res.status(404).json({ error: 'Poll not found' })
       if (!(await requirePollAccess(db, poll, req, res))) return
