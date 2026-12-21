@@ -1,6 +1,7 @@
 // GET /api/leaderboard — public win/loss/draw record per player, derived
 // from confirmed polls that have a final score recorded.
 import { supabaseAdmin, isSupabaseConfigured } from '../../lib/supabase'
+import { makePlayerKey } from '../../lib/leaderboard'
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end()
@@ -41,7 +42,8 @@ export default async function handler(req, res) {
     const allConfirmed = (confirmedRows || []).filter(p => !p.game_time || new Date(p.game_time).getTime() <= nowMs)
 
     const records = {} // key -> { name, wins, losses, draws }
-    const keyFor = (p) => p.playerId ? `id:${p.playerId}` : `name:${p.name.toLowerCase()}`
+    // One row per person even if some of their games recorded a profile id and others only a name
+    const keyFor = makePlayerKey(players)
     const record = (p, outcome) => {
       const key = keyFor(p)
       if (!records[key]) records[key] = { name: p.name, wins: 0, losses: 0, draws: 0 }
