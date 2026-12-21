@@ -1,6 +1,7 @@
 // POST /api/poll/[id]/comment — add a comment to a poll
 import { supabaseAdmin, isSupabaseConfigured } from '../../../../lib/supabase'
 import { sendPushToPlayer, isPushConfigured } from '../../../../lib/push'
+import { requirePollAccess } from '../../../../lib/pollAccess'
 
 // Extract @word tokens and match against poll players (first-name or full-name, case-insensitive)
 function findMentionedPlayers(text, players) {
@@ -32,10 +33,11 @@ export default async function handler(req, res) {
     const db = supabaseAdmin()
     const { data: poll, error: fetchErr } = await db
       .from('polls')
-      .select('comments, version, players, title')
+      .select('comments, version, players, title, visibility, group_ids')
       .eq('id', id)
       .single()
     if (fetchErr || !poll) return res.status(404).json({ error: 'Poll not found' })
+    if (!(await requirePollAccess(db, poll, req, res))) return
 
     const newComment = { name: name.trim(), text: text.trim(), ts: new Date().toISOString() }
     const { data, error } = await db

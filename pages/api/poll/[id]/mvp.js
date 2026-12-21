@@ -1,5 +1,6 @@
 // POST /api/poll/[id]/mvp — cast or update a Man of the Match vote
 import { supabaseAdmin, isSupabaseConfigured } from '../../../../lib/supabase'
+import { requirePollAccess } from '../../../../lib/pollAccess'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end()
@@ -15,10 +16,11 @@ export default async function handler(req, res) {
     const db = supabaseAdmin()
     const { data: poll, error: fetchErr } = await db
       .from('polls')
-      .select('mvp_votes, status, score_a, score_b, teams')
+      .select('mvp_votes, status, score_a, score_b, teams, visibility, group_ids')
       .eq('id', id)
       .single()
     if (fetchErr || !poll) return res.status(404).json({ error: 'Poll not found' })
+    if (!(await requirePollAccess(db, poll, req, res))) return
     if (poll.status !== 'confirmed') return res.status(400).json({ error: 'Game must be confirmed' })
     if (poll.score_a == null || poll.score_b == null) {
       return res.status(400).json({ error: 'Score not yet entered' })

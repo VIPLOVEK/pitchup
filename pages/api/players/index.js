@@ -2,6 +2,7 @@
 // POST /api/players — create a player profile
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 import { hashPin, escapeLike } from '../../../lib/players'
+import { setSessionCookie } from '../../../lib/session'
 import { POSITIONS, DEFAULT_SKILL_RATING, isValidPositionSkills, deriveSkillRating } from '../../../lib/positions'
 
 export default async function handler(req, res) {
@@ -60,6 +61,7 @@ export default async function handler(req, res) {
       .single()
     if (error) throw error
 
+    setSessionCookie(res, data.id)
     return res.status(201).json(data)
   } catch (e) {
     return res.status(500).json({ error: e.message })

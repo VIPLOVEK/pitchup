@@ -3,12 +3,16 @@ import Link from 'next/link'
 import { getActivePlayers, getWaitlist, getTentativePlayers, getTotalSpots, formatSlot } from '../../lib/teams'
 import { supabaseAdmin, isSupabaseConfigured } from '../../lib/supabase'
 import { colors } from '../../lib/tokens'
+import { canViewPoll } from '../../lib/pollAccess'
 
-export async function getServerSideProps({ params }) {
+export async function getServerSideProps({ params, req }) {
   if (!isSupabaseConfigured()) return { props: { poll: null } }
   const db = supabaseAdmin()
   const { data, error } = await db.from('polls').select('*').eq('id', params.id).single()
   if (error || !data || data.status !== 'confirmed') return { notFound: true }
+  // A private game's details only go to its members up front; the admin's
+  // browser fetches it with the saved password instead (see below).
+  if (!(await canViewPoll(db, data, req))) return { props: { poll: null, privateGame: true, pollId: params.id } }
   return { props: { poll: data } }
 }
 
@@ -32,7 +36,7 @@ function Toast({ message, onDone }) {
   )
 }
 
-export default function GroundPage({ poll: initialPoll }) {
+export default function GroundPage({ poll: initialPoll, privateGame, pollId }) {
   const [poll, setPoll] = useState(initialPoll)
   const [password, setPassword] = useState('')
   const [passwordInput, setPasswordInput] = useState('')
@@ -69,6 +73,16 @@ export default function GroundPage({ poll: initialPoll }) {
       if (stored.password) setPassword(stored.password)
     } catch {}
   }, [])
+
+  // Private game: the page arrives without it, so the admin's saved password
+  // fetches it directly.
+  useEffect(() => {
+    if (poll || !privateGame || !password) return
+    fetch(`/api/poll/${pollId}`, { headers: { authorization: `Bearer ${password}` } })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => { if (data) setPoll(data); else setToast('Not allowed to open this private game') })
+      .catch(() => {})
+  }, [poll, privateGame, password, pollId])
 
   const showToast = (msg) => setToast(msg)
 
@@ -114,7 +128,7 @@ export default function GroundPage({ poll: initialPoll }) {
     }
   }
 
-  if (!poll) {
+  if (!poll && !privateGame) {
     return (
       <div style={{ minHeight: '100vh', background: colors.pitch, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
         <div style={{ color: colors.muted, fontSize: 15 }}>Poll not found or not confirmed.</div>
@@ -151,6 +165,14 @@ export default function GroundPage({ poll: initialPoll }) {
             Continue
           </button>
         </div>
+      </div>
+    )
+  }
+
+  if (!poll) {
+    return (
+      <div style={{ minHeight: '100vh', background: colors.pitch, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 24 }}>
+        <div style={{ color: colors.muted, fontSize: 15 }}>Opening private game…</div>
       </div>
     )
   }

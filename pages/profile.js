@@ -598,6 +598,9 @@ export default function ProfilePage() {
       setPlayer(data)
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
       showToast(mode === 'create' ? 'Profile created!' : 'Welcome back!')
+      // Sent here from a private game's "sign in" button — go back to it
+      const next = new URLSearchParams(window.location.search).get('next')
+      if (next && next.startsWith('/') && !next.startsWith('//')) window.location.href = next
     } catch (e) {
       setError(e.message)
     } finally {
@@ -675,6 +678,7 @@ export default function ProfilePage() {
   }
 
   const handleLogout = () => {
+    fetch('/api/players/logout', { method: 'POST' }).catch(() => {})
     localStorage.removeItem(STORAGE_KEY)
     setPlayer(null)
     setName('')

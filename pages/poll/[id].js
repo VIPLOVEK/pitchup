@@ -500,8 +500,19 @@ function Comments({ poll, profileName }) {
         if (payload.new?.comments) setComments(payload.new.comments)
       })
       .subscribe()
-    return () => { supabase.removeChannel(channel) }
-  }, [poll.id])
+    // Private games aren't readable through Realtime (the database keeps them
+    // off limits to the public key), so their chat refreshes by polling.
+    let timer = null
+    if (poll.visibility === 'groups') {
+      timer = setInterval(() => {
+        fetch(`/api/poll/${poll.id}`)
+          .then(res => res.ok ? res.json() : null)
+          .then(data => { if (data?.comments) setComments(data.comments) })
+          .catch(() => {})
+      }, 12000)
+    }
+    return () => { supabase.removeChannel(channel); if (timer) clearInterval(timer) }
+  }, [poll.id, poll.visibility])
 
   // Scroll to bottom when new messages arrive
   useEffect(() => {
@@ -1597,7 +1608,7 @@ function AdminBar({ poll, onUpdate }) {
 }
 
 // ── Main vote page ────────────────────────────────────────────────────────────
-export default function PollPage({ poll: initialPoll, error }) {
+function PollPage({ poll: initialPoll, error }) {
   const router = useRouter()
   const [poll, setPoll] = useState(initialPoll)
   const [name, setName] = useState('')
@@ -1843,6 +1854,9 @@ export default function PollPage({ poll: initialPoll, error }) {
         }),
       })
       const data = await res.json()
+      if (data.code === 'login_required') {
+        throw new Error('Please sign out and sign in again from the Me tab (one time) to vote in private games.')
+      }
       if (!res.ok) throw new Error(data.error)
       setPoll(data)
       // Persist the voted name for anonymous players so they can find their
@@ -2416,10 +2430,62 @@ export default function PollPage({ poll: initialPoll, error }) {
 }
 
 // Server-side fetch poll data
-export async function getServerSideProps({ params }) {
+// What a visitor sees when a game is private and they're not in its group.
+// An admin (password saved in this browser) can still open it.
+function PrivateGame({ pollId }) {
+  const [adminPoll, setAdminPoll] = useState(null)
+
+  useEffect(() => {
+    let password = null
+    try {
+      const saved = JSON.parse(localStorage.getItem('pitchup_admin') || 'null')
+      if (saved?.password && Date.now() - saved.ts < 12 * 60 * 60 * 1000) password = saved.password
+    } catch {}
+    if (!password) return
+    fetch(`/api/poll/${pollId}`, { headers: { authorization: `Bearer ${password}` } })
+      .then(res => res.ok ? res.json() : null)
+      .then(data => { if (data) setAdminPoll(data) })
+      .catch(() => {})
+  }, [pollId])
+
+  if (adminPoll) return <PollPage poll={adminPoll} />
+
+  const signInAgain = () => {
+    try { localStorage.removeItem('pitchup_player') } catch {}
+    window.location.href = `/profile?next=${encodeURIComponent(`/poll/${pollId}`)}`
+  }
+
+  return (
+    <Layout title="Private game">
+      <Card>
+        <div style={{ textAlign: 'center', padding: 30 }}>
+          <div style={{ fontSize: 40, marginBottom: 12 }}>🔒</div>
+          <div style={{ fontWeight: 800, fontSize: 18, marginBottom: 8 }}>This game is private</div>
+          <p style={{ fontSize: 13, color: colors.muted, lineHeight: 1.5, margin: '0 0 18px' }}>
+            It's only open to members of the group it was set up for. If that's you, sign in with your profile
+            to see it — even if you were signed in before, you'll need to do it once more.
+          </p>
+          <Btn onClick={signInAgain}>Sign in</Btn>
+          <div style={{ marginTop: 12 }}>
+            <Link href="/" style={{ fontSize: 13, color: colors.muted }}>Back to home</Link>
+          </div>
+        </div>
+      </Card>
+    </Layout>
+  )
+}
+
+export default function PollRoute(props) {
+  if (props.privateGame) return <PrivateGame pollId={props.pollId} />
+  return <PollPage {...props} />
+}
+
+export async function getServerSideProps({ params, req }) {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-    const res = await fetch(`${baseUrl}/api/poll/${params.id}`)
+    // Pass the visitor's cookies on so the API can tell whether they're in a private game's group
+    const res = await fetch(`${baseUrl}/api/poll/${params.id}`, { headers: { cookie: req.headers.cookie || '' } })
+    if (res.status === 403) return { props: { poll: null, privateGame: true, pollId: params.id } }
     if (!res.ok) throw new Error('Not found')
     const poll = await res.json()
     return { props: { poll } }

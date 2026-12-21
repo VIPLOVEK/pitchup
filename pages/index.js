@@ -1,3 +1,5 @@
+import { supabaseAdmin, isSupabaseConfigured } from '../lib/supabase'
+import { filterVisiblePolls } from '../lib/pollAccess'
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import Layout from '../components/Layout'
@@ -702,7 +704,7 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
   )
 }
 
-export async function getServerSideProps() {
+export async function getServerSideProps({ req }) {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
     const [pollsRes, groupsRes, announcementRes, wcRes] = await Promise.all([
@@ -712,15 +714,19 @@ export async function getServerSideProps() {
       fetch(`${baseUrl}/api/worldcup/matches?noSync=1`).catch(() => null),
     ])
     if (!pollsRes.ok) return { props: { polls: [], groupPolls: [], groups: [], announcement: null, todayWcMatches: [] } }
-    const allPolls = await pollsRes.json()
+    const everyPoll = await pollsRes.json()
+    // Private (group-only) games are only sent to members of their group —
+    // sending them to everyone and hiding them on screen would leak them.
+    const allPolls = isSupabaseConfigured()
+      ? await filterVisiblePolls(supabaseAdmin(), everyPoll, req)
+      : everyPoll.filter(p => p.visibility !== 'groups')
     const groups = groupsRes.ok ? await groupsRes.json() : []
     const announcement = announcementRes.ok ? await announcementRes.json() : null
     const today = new Date().toISOString().split('T')[0]
     const allWcMatches = wcRes?.ok ? await wcRes.json() : []
     const todayWcMatches = allWcMatches.filter(m => m.match_date && m.match_date.startsWith(today))
 
-    // Group-restricted polls are hidden from SSR — only added back client-side
-    // for players who are approved members, so non-members never see them at all.
+    // allPolls now only holds private games this visitor belongs to
     const polls = allPolls.filter(p => p.visibility !== 'groups')
     const groupPolls = allPolls.filter(p => p.visibility === 'groups')
 

@@ -2,6 +2,7 @@
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 import { hashPin, escapeLike } from '../../../lib/players'
 import { checkPlayerPin } from '../../../lib/pinGuard'
+import { setSessionCookie } from '../../../lib/session'
 
 // Everything about the player except the secrets and the lockout bookkeeping
 function publicProfile(player) {
@@ -40,12 +41,14 @@ export default async function handler(req, res) {
         .select('*')
         .single()
       if (updateError) throw updateError
+      setSessionCookie(res, updated.id)
       return res.status(200).json(publicProfile(updated))
     }
 
     const check = await checkPlayerPin(db, player, pin, { wrongMessage: 'Name or PIN is incorrect' })
     if (!check.ok) return res.status(check.status).json({ error: check.error })
 
+    setSessionCookie(res, player.id)
     return res.status(200).json(publicProfile(player))
   } catch (e) {
     return res.status(500).json({ error: e.message })

@@ -1,3 +1,5 @@
+import { supabaseAdmin, isSupabaseConfigured } from '../lib/supabase'
+import { filterVisiblePolls } from '../lib/pollAccess'
 import Link from 'next/link'
 import Layout from '../components/Layout'
 import { Card, Label, Pill } from '../components/UI'
@@ -73,14 +75,17 @@ export default function GamesPage({ polls }) {
   )
 }
 
-export async function getServerSideProps() {
+export async function getServerSideProps({ req }) {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
     const res = await fetch(`${baseUrl}/api/admin/polls`, {
       headers: { authorization: `Bearer ${process.env.ADMIN_PASSWORD}` },
     })
     if (!res.ok) return { props: { polls: [] } }
-    const all = await res.json()
+    const everyPoll = await res.json()
+    const all = isSupabaseConfigured()
+      ? await filterVisiblePolls(supabaseAdmin(), everyPoll, req)
+      : everyPoll.filter(p => p.visibility !== 'groups')
     const polls = all
       .filter(p => p.status !== 'open')
       .sort((a, b) => new Date(b.game_time || b.created_at) - new Date(a.game_time || a.created_at))

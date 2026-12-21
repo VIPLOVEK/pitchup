@@ -1,6 +1,7 @@
 import { formatSlot, getActivePlayers, expandWithGuests, generateTeams } from '../../../lib/teams'
 import { colors } from '../../../lib/tokens'
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
+import { canViewPoll } from '../../../lib/pollAccess'
 
 function AvatarShare({ name, src }) {
   const initials = (name || '?').trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase()
@@ -124,12 +125,13 @@ export default function SharePage({ poll, error }) {
   )
 }
 
-export async function getServerSideProps({ params }) {
+export async function getServerSideProps({ params, req }) {
   if (!isSupabaseConfigured()) return { props: { error: true } }
   try {
     const db = supabaseAdmin()
     const { data: poll, error } = await db.from('polls').select('*').eq('id', params.id).single()
     if (error || !poll || poll.status !== 'confirmed') return { props: { error: true } }
+    if (!(await canViewPoll(db, poll, req))) return { props: { error: true } }
 
     // Rebuild teams from current active players so the share page always
     // reflects who's actually in the game, not a potentially stale snapshot.

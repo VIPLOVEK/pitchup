@@ -5,6 +5,8 @@ import { getActivePlayers, getWaitlist, removePlayerFromTeams, syncPlayerInTeams
 import { applyPollUpdate } from '../../../lib/applyPollUpdate'
 import { sendPushToAll, sendPushToPlayer } from '../../../lib/push'
 import { checkPlayerPin } from '../../../lib/pinGuard'
+import { requirePollAccess } from '../../../lib/pollAccess'
+import { getSessionPlayerId } from '../../../lib/session'
 
 
 
@@ -21,6 +23,7 @@ export default async function handler(req, res) {
     try {
       const { data, error } = await db.from('polls').select('*').eq('id', id).single()
       if (error || !data) return res.status(404).json({ error: 'Poll not found' })
+      if (!(await requirePollAccess(db, data, req, res))) return
       const poll = await applyPollUpdate(db, data)
       return res.status(200).json(poll)
     } catch (e) {
@@ -29,7 +32,7 @@ export default async function handler(req, res) {
   }
 
   if (req.method === 'POST') {
-    const { name, slots: votedSlots, playerId, positions, guests, note, guestPositions, tentative, yearOfBirth, clubTeam } = req.body
+    let { name, slots: votedSlots, playerId, positions, guests, note, guestPositions, tentative, yearOfBirth, clubTeam } = req.body
     if (!name) return res.status(400).json({ error: 'name is required' })
     const guestCount = Math.min(Math.max(0, parseInt(guests, 10) || 0), 2)
     const safeGuestPositions = Array.isArray(guestPositions) ? guestPositions.slice(0, guestCount) : []
@@ -52,9 +55,13 @@ export default async function handler(req, res) {
         }
 
         if (current.visibility === 'groups') {
-          if (!playerId) {
-            return res.status(403).json({ error: 'This game is restricted to specific groups. Create a profile and request to join one to vote.' })
+          // Who is voting comes from the signed login cookie, never from the
+          // request body — a profile id alone is public and easy to claim.
+          const sessionId = getSessionPlayerId(req)
+          if (!sessionId) {
+            return res.status(401).json({ error: 'Sign in with your profile to vote in this private game.', code: 'login_required' })
           }
+          playerId = sessionId
           const { data: membership, error: memErr } = await db
             .from('group_members')
             .select('group_id')
@@ -155,6 +162,7 @@ export default async function handler(req, res) {
       if (poll.status === 'cancelled') return res.status(400).json({ error: 'This poll has been cancelled' })
 
       const entry = (poll.players || []).find(p => p.name?.toLowerCase() === name.trim().toLowerCase())
+      if (!(await requirePollAccess(db, poll, req, res))) return
       if (!entry) return res.status(404).json({ error: 'You are not in this poll' })
 
       // Prevent self-removal when teams are locked (tentative players can still leave)
@@ -245,6 +253,7 @@ export default async function handler(req, res) {
     try {
       const { data: poll, error: fetchErr } = await db.from('polls').select('*').eq('id', id).single()
       if (fetchErr || !poll) return res.status(404).json({ error: 'Poll not found' })
+      if (!(await requirePollAccess(db, poll, req, res))) return
       if (poll.status !== 'open') return res.status(400).json({ error: 'Poll is no longer open' })
 
       const declines = poll.declines || []
