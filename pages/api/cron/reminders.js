@@ -4,7 +4,7 @@
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 import { shouldSendReminder, shouldSendConfirmedReminder, shouldSendVoteReminder, shouldSendMvpPush, shouldSendMatchdayReminder } from '../../../lib/pollStatus'
 import { sendWhatsAppReminder } from '../../../lib/whatsapp'
-import { sendPushToAll } from '../../../lib/push'
+import { sendPushToPollAudience } from '../../../lib/push'
 import { formatSlot } from '../../../lib/teams'
 import { applyPollUpdate } from '../../../lib/applyPollUpdate'
 
@@ -41,7 +41,7 @@ export default async function handler(req, res) {
       try {
         await sendWhatsAppReminder({ poll })
         try {
-          await sendPushToAll({
+          await sendPushToPollAudience(poll, {
             title: '⏰ Voting closes soon',
             body: `${poll.title} needs more players before voting closes — tap to join!`,
             url: `/poll/${poll.id}`,
@@ -64,7 +64,7 @@ export default async function handler(req, res) {
       if (!shouldSendVoteReminder(poll)) continue
       try {
         const count = poll.players?.length ?? 0
-        await sendPushToAll({
+        await sendPushToPollAudience(poll, {
           title: '📋 Don\'t forget to vote!',
           body: `${poll.title} — ${count} player${count !== 1 ? 's' : ''} signed up so far. Pick your slot!`,
           url: `/poll/${poll.id}`,
@@ -82,7 +82,7 @@ export default async function handler(req, res) {
       for (const poll of confirmedPolls) {
         if (!shouldSendConfirmedReminder(poll)) continue
         try {
-          await sendPushToAll({
+          await sendPushToPollAudience(poll, {
             title: '⚽ Game tomorrow!',
             body: `${poll.title} is confirmed for ${poll.game_time ? formatSlot(poll.game_time) : 'soon'} at ${poll.location}. See you there!`,
             url: `/poll/${poll.id}`,
@@ -102,7 +102,7 @@ export default async function handler(req, res) {
       for (const poll of matchdayPolls) {
         if (!shouldSendMatchdayReminder(poll)) continue
         try {
-          await sendPushToAll({
+          await sendPushToPollAudience(poll, {
             title: '⚽ Game today!',
             body: `${poll.title} kicks off at ${poll.game_time ? formatSlot(poll.game_time) : 'soon'} — check your team colour!`,
             url: `/poll/${poll.id}`,
@@ -120,7 +120,7 @@ export default async function handler(req, res) {
       for (const poll of mvpPolls) {
         if (!shouldSendMvpPush(poll)) continue
         try {
-          await sendPushToAll({
+          await sendPushToPollAudience(poll, {
             title: '⭐ Man of the Match',
             body: `Who stood out in ${poll.title}? Tap to cast your vote!`,
             url: `/poll/${poll.id}`,
@@ -143,7 +143,7 @@ export default async function handler(req, res) {
         if (hoursUntil > 0 && hoursUntil <= poll.auto_lock_hours) {
           try {
             await db.from('polls').update({ teams_locked: true }).eq('id', poll.id)
-            await sendPushToAll({
+            await sendPushToPollAudience(poll, {
               title: '🔐 Teams locked!',
               body: `${poll.title} — teams are set for ${formatSlot(poll.game_time)}. See you there!`,
               url: `/poll/${poll.id}`,

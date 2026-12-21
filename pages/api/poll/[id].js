@@ -3,7 +3,7 @@
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 import { getActivePlayers, getWaitlist, removePlayerFromTeams, syncPlayerInTeams } from '../../../lib/teams'
 import { applyPollUpdate } from '../../../lib/applyPollUpdate'
-import { sendPushToAll, sendPushToPlayer } from '../../../lib/push'
+import { sendPushToPollAudience, sendPushToPlayer } from '../../../lib/push'
 import { checkPlayerPin } from '../../../lib/pinGuard'
 import { requirePollAccess } from '../../../lib/pollAccess'
 import { getSessionPlayerId } from '../../../lib/session'
@@ -208,7 +208,7 @@ export default async function handler(req, res) {
         const hoursUntil = gameTime ? (gameTime - new Date()) / (1000 * 60 * 60) : Infinity
         if (hoursUntil < 2) {
           try {
-            await sendPushToAll({
+            await sendPushToPollAudience(poll, {
               title: '⚠️ Player dropped out',
               body: `${name.trim()} just dropped out of ${poll.title} — less than 2h to kickoff!`,
               url: `/poll/${poll.id}`,

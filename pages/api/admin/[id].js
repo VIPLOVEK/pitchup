@@ -6,7 +6,7 @@ import { buildOppositionRules } from '../../../lib/oppositionRules'
 import { withSkillRatings, buildConfirmedTeams } from '../../../lib/buildTeams'
 import { buildColorBias } from '../../../lib/colorBias'
 import { sendWhatsAppAnnouncement } from '../../../lib/whatsapp'
-import { sendPushToAll, sendPushToPlayer } from '../../../lib/push'
+import { sendPushToPollAudience, sendPushToPlayer } from '../../../lib/push'
 import { pickTeamNames } from '../../../lib/teamNames'
 
 function isAdmin(req) {
@@ -113,7 +113,7 @@ export default async function handler(req, res) {
         } catch (e) { console.error('WhatsApp failed:', e.message) }
 
         try {
-          await sendPushToAll({
+          await sendPushToPollAudience(data, {
             title: '⚽ Game on!',
             body: `${data.title} is confirmed for ${formatSlot(gameTime)} at ${data.location}.`,
             url: `/poll/${data.id}`,
@@ -162,7 +162,7 @@ export default async function handler(req, res) {
           .from('polls').update({ status: 'open', version: poll.version + 1 }).eq('id', id).select().single()
         if (error) throw error
         try {
-          await sendPushToAll({
+          await sendPushToPollAudience(data, {
             title: '⚽ New game poll',
             body: `${data.title} — vote on your preferred time now!`,
             url: `/poll/${data.id}`,
@@ -261,7 +261,7 @@ export default async function handler(req, res) {
             : poll.no_team_split
               ? (scoreA > scoreB ? 'Win!' : 'Loss')
               : (scoreA > scoreB ? '⚪ White wins' : '🎨 Colors wins')
-          await sendPushToAll({
+          await sendPushToPollAudience(data, {
             title: `⚽ Final score: ${scoreA} – ${scoreB}`,
             body: `${data.title}: ${result}. Check it out!`,
             url: `/poll/${data.id}`,
@@ -293,7 +293,7 @@ export default async function handler(req, res) {
           .eq('id', id).select().single()
         if (error) throw error
         try {
-          await sendPushToAll({
+          await sendPushToPollAudience(data, {
             title: '🔐 Teams locked!',
             body: `${data.title} — teams are set, see you at ${data.location}!`,
             url: `/poll/${data.id}`,
@@ -599,7 +599,7 @@ export default async function handler(req, res) {
           const hoursUntil = gameTime ? (gameTime - new Date()) / (1000 * 60 * 60) : Infinity
           if (hoursUntil < 2) {
             try {
-              await sendPushToAll({
+              await sendPushToPollAudience(poll, {
                 title: '⚠️ Player dropped out',
                 body: `${name} just dropped out of ${poll.title} — less than 2h to kickoff!`,
                 url: `/poll/${poll.id}`,
