@@ -3,7 +3,7 @@
 import { clearPinLock } from '../../../../lib/pinGuard'
 import { supabaseAdmin, isSupabaseConfigured } from '../../../../lib/supabase'
 import { POSITIONS, deriveSkillRating } from '../../../../lib/positions'
-import { hashPin } from '../../../../lib/players'
+import { hashPin, generateTempPin } from '../../../../lib/players'
 
 function isAdmin(req) {
   return !!process.env.ADMIN_PASSWORD && req.headers.authorization === `Bearer ${process.env.ADMIN_PASSWORD}`
@@ -21,11 +21,13 @@ export default async function handler(req, res) {
 
     if (action === 'resetPin') {
       try {
-        // Clear the PIN rather than issuing a new one — the admin never learns
-        // the player's PIN. The player picks a new one the next time they log in.
+        // Issue a temporary PIN for the admin to pass on, rather than leaving the
+        // account PIN-less — a PIN-less account let whoever logged in with the
+        // name first choose its PIN. The player changes it from their profile.
+        const tempPin = generateTempPin()
         const { data, error } = await db
           .from('players')
-          .update({ pin_hash: null })
+          .update({ pin_hash: hashPin(tempPin) })
           .eq('id', id)
           .select('id, name')
           .single()
@@ -33,7 +35,7 @@ export default async function handler(req, res) {
         if (!data) return res.status(404).json({ error: 'Player not found' })
         await clearPinLock(db, id)
 
-        return res.status(200).json({ id: data.id, name: data.name })
+        return res.status(200).json({ id: data.id, name: data.name, tempPin })
       } catch (e) {
         return res.status(500).json({ error: e.message })
       }

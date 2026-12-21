@@ -1800,7 +1800,7 @@ function RosterTab({ password, showToast }) {
   }, [password])
 
   const resetPin = async (player) => {
-    if (!window.confirm(`Reset ${player.name}'s PIN? They'll be able to set a new PIN next time they log in with their name.`)) return
+    if (!window.confirm(`Reset ${player.name}'s PIN? You'll get a temporary PIN to give them.`)) return
     try {
       const res = await fetch(`/api/admin/players/${player.id}`, {
         method: 'PATCH',
@@ -1809,7 +1809,9 @@ function RosterTab({ password, showToast }) {
       })
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
-      showToast(`${player.name}'s PIN was reset — tell them to log in with their name and a new PIN.`)
+      // A prompt keeps the PIN on screen (a toast vanishes) and lets it be copied
+      window.prompt(`Temporary PIN for ${player.name} — give it to them, and ask them to change it in their profile:`, data.tempPin)
+      showToast(`${player.name}'s PIN was reset.`)
     } catch (e) {
       showToast(e.message)
     }

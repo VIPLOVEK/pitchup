@@ -3,6 +3,7 @@
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 import { hashPin, escapeLike } from '../../../lib/players'
 import { checkPlayerPin } from '../../../lib/pinGuard'
+import { renamePlayerInPoll } from '../../../lib/teams'
 import { POSITIONS, isValidPositionSkills, deriveSkillRating } from '../../../lib/positions'
 
 export default async function handler(req, res) {
@@ -100,22 +101,25 @@ export default async function handler(req, res) {
         .single()
       if (error) throw error
 
-      // Cascade name change to open/confirmed polls so team displays stay consistent
+      // A rename has to follow the player through every game that mentions them
+      // (teams, goals, MVP votes, no-shows...), finished ones included, or their
+      // history stops matching them.
       if (update.name && update.name !== player.name) {
-        const { data: polls } = await db
-          .from('polls')
-          .select('id, players, version')
-          .in('status', ['open', 'confirmed'])
-        if (polls) {
-          for (const poll of polls) {
-            const entries = poll.players || []
-            if (!entries.some(p => p.playerId === id)) continue
-            const updated = entries.map(p => p.playerId === id ? { ...p, name: update.name } : p)
+        try {
+          const { data: polls } = await db
+            .from('polls')
+            .select('id, version, players, teams, goals, defensive, mvp_votes, comments, no_shows, declines, team_pins')
+          for (const poll of polls || []) {
+            const changes = renamePlayerInPoll(poll, id, player.name, update.name)
+            if (!changes) continue
             await db.from('polls')
-              .update({ players: updated, version: poll.version + 1 })
+              .update({ ...changes, version: poll.version + 1 })
               .eq('id', poll.id)
               .eq('version', poll.version)
           }
+          await db.from('penalties').update({ player_name: update.name }).eq('player_id', id)
+        } catch (e) {
+          console.error('Rename cascade failed (the profile itself was renamed):', e.message)
         }
       }
 

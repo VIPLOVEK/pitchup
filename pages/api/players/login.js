@@ -1,6 +1,6 @@
 // POST /api/players/login — log in to an existing profile with name + PIN
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { hashPin, escapeLike } from '../../../lib/players'
+import { escapeLike } from '../../../lib/players'
 import { checkPlayerPin } from '../../../lib/pinGuard'
 import { setSessionCookie } from '../../../lib/session'
 
@@ -31,18 +31,10 @@ export default async function handler(req, res) {
       return res.status(401).json({ error: 'Name or PIN is incorrect' })
     }
 
-    // An admin-reset profile has no PIN set — the entered PIN becomes the
-    // player's new one.
+    // A profile left without a PIN (an older admin reset) can't be claimed by
+    // whoever types the name first — that would let anyone take it over.
     if (player.pin_hash === null) {
-      const { data: updated, error: updateError } = await db
-        .from('players')
-        .update({ pin_hash: hashPin(pin) })
-        .eq('id', player.id)
-        .select('*')
-        .single()
-      if (updateError) throw updateError
-      setSessionCookie(res, updated.id)
-      return res.status(200).json(publicProfile(updated))
+      return res.status(403).json({ error: 'This profile\'s PIN was reset — ask the admin for a temporary PIN.' })
     }
 
     const check = await checkPlayerPin(db, player, pin, { wrongMessage: 'Name or PIN is incorrect' })
