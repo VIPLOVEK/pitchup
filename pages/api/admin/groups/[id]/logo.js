@@ -3,7 +3,7 @@
 import { supabaseAdmin, isSupabaseConfigured } from '../../../../../lib/supabase'
 
 function isAdmin(req) {
-  return req.headers.authorization === `Bearer ${process.env.ADMIN_PASSWORD}`
+  return !!process.env.ADMIN_PASSWORD && req.headers.authorization === `Bearer ${process.env.ADMIN_PASSWORD}`
 }
 
 const MAX_BYTES = 1.5 * 1024 * 1024 // 1.5MB

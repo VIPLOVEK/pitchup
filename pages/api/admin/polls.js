@@ -4,7 +4,7 @@ import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).end()
 
-  if (req.headers.authorization !== `Bearer ${process.env.ADMIN_PASSWORD}`) {
+  if (!process.env.ADMIN_PASSWORD || req.headers.authorization !== `Bearer ${process.env.ADMIN_PASSWORD}`) {
     return res.status(401).json({ error: 'Unauthorized' })
   }
 

@@ -96,7 +96,7 @@ export default async function handler(req, res) {
   // Force sync (admin only)
   if (req.method === 'POST') {
     const pw = (req.headers.authorization || '').replace('Bearer ', '')
-    if (pw !== process.env.ADMIN_PASSWORD) return res.status(403).json({ error: 'Forbidden' })
+    if (!process.env.ADMIN_PASSWORD || pw !== process.env.ADMIN_PASSWORD) return res.status(403).json({ error: 'Forbidden' })
     lastSync = 0
     await syncFromApi(db)
     const { data } = await db.from('wc_matches').select('*').order('match_date', { ascending: true })

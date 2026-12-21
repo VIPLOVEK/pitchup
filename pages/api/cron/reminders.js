@@ -6,6 +6,7 @@ import { shouldSendReminder, shouldSendConfirmedReminder, shouldSendVoteReminder
 import { sendWhatsAppReminder } from '../../../lib/whatsapp'
 import { sendPushToAll } from '../../../lib/push'
 import { formatSlot } from '../../../lib/teams'
+import { applyPollUpdate } from '../../../lib/applyPollUpdate'
 
 export default async function handler(req, res) {
   if (process.env.CRON_SECRET && req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
@@ -16,8 +17,22 @@ export default async function handler(req, res) {
   const db = supabaseAdmin()
 
   try {
-    const { data: openPolls, error } = await db.from('polls').select('*').eq('status', 'open')
+    const { data: fetchedOpen, error } = await db.from('polls').select('*').eq('status', 'open')
     if (error) throw error
+
+    // Confirm or cancel any poll whose cutoff has passed (or whose roster is
+    // full). Normally that happens the next time someone opens the poll; if
+    // nobody does, it would sit open forever without an announcement.
+    const openPolls = []
+    for (const poll of fetchedOpen) {
+      try {
+        const current = await applyPollUpdate(db, poll)
+        if (current.status === 'open') openPolls.push(current)
+      } catch (e) {
+        console.error(`Auto-update failed for poll ${poll.id}:`, e.message)
+        openPolls.push(poll)
+      }
+    }
 
     let sent = 0
     for (const poll of openPolls) {
@@ -36,9 +51,8 @@ export default async function handler(req, res) {
         }
         await db
           .from('polls')
-          .update({ reminder_sent: true, version: poll.version + 1 })
+          .update({ reminder_sent: true })
           .eq('id', poll.id)
-          .eq('version', poll.version)
         sent++
       } catch (e) {
         console.error(`Reminder failed for poll ${poll.id}:`, e.message)
@@ -55,7 +69,7 @@ export default async function handler(req, res) {
           body: `${poll.title} — ${count} player${count !== 1 ? 's' : ''} signed up so far. Pick your slot!`,
           url: `/poll/${poll.id}`,
         })
-        await db.from('polls').update({ vote_reminder_sent: true, version: poll.version + 1 }).eq('id', poll.id).eq('version', poll.version)
+        await db.from('polls').update({ vote_reminder_sent: true }).eq('id', poll.id)
         sent++
       } catch (e) {
         console.error(`Vote reminder failed for poll ${poll.id}:`, e.message)

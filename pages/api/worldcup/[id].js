@@ -48,7 +48,7 @@ export default async function handler(req, res) {
   if (req.method === 'PATCH') {
     try {
       const pw = (req.headers.authorization || '').replace('Bearer ', '')
-      if (pw !== process.env.ADMIN_PASSWORD) return res.status(403).json({ error: 'Forbidden' })
+      if (!process.env.ADMIN_PASSWORD || pw !== process.env.ADMIN_PASSWORD) return res.status(403).json({ error: 'Forbidden' })
       const { scoreHome, scoreAway, status } = req.body
 
       const update = {}

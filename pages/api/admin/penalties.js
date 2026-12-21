@@ -4,7 +4,7 @@
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 
 function isAdmin(req) {
-  return req.headers.authorization === `Bearer ${process.env.ADMIN_PASSWORD}`
+  return !!process.env.ADMIN_PASSWORD && req.headers.authorization === `Bearer ${process.env.ADMIN_PASSWORD}`
 }
 
 export default async function handler(req, res) {

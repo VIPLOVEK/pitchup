@@ -25,6 +25,8 @@ export default async function handler(req, res) {
     if (allErr) throw allErr
 
     const nameLower = name.trim().toLowerCase()
+    const nowMs = Date.now()
+    const playedConfirmed = (allConfirmed || []).filter(p => !p.game_time || new Date(p.game_time).getTime() <= nowMs)
     let wins = 0, losses = 0, draws = 0, totalGoals = 0
     const games = []
 
@@ -68,20 +70,23 @@ export default async function handler(req, res) {
       })
     }
 
-    // Consecutive attendance streak + total attended count (from all confirmed, including unscored)
-    let streak = 0, gamesAttended = 0
-    for (const poll of (allConfirmed || [])) {
+    // Consecutive attendance streak (counting back from the most recent game
+    // already played — a game still to come isn't a miss) + total attended
+    let streak = 0, gamesAttended = 0, streakBroken = false
+    for (const poll of playedConfirmed) {
       const { teamA = [], teamB = [] } = poll.teams || {}
       const attended = [...teamA, ...teamB].some(p => p.name.toLowerCase() === nameLower)
       if (attended) {
         gamesAttended++
-        if (streak === gamesAttended - 1) streak++ // still consecutive from the top
+        if (!streakBroken) streak++
+      } else {
+        streakBroken = true
       }
     }
 
     const totalAssists = games.reduce((sum, g) => sum + (g.assists || 0), 0)
     const mvpWins = games.filter(g => g.mvp).length
-    const totalConfirmed = (allConfirmed || []).length
+    const totalConfirmed = playedConfirmed.length
 
     // Look up avatar from the players table
     const { data: profile } = await db.from('players').select('avatar_url').ilike('name', name.trim()).maybeSingle()

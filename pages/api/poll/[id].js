@@ -1,80 +1,12 @@
 // GET  /api/poll/[id] — fetch poll state
 // POST /api/poll/[id] — cast a vote
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { formatSlot, getActivePlayers, getWaitlist, removePlayerFromTeams, syncPlayerInTeams, applyGroupOpposition } from '../../../lib/teams'
-import { evaluatePollUpdate } from '../../../lib/pollStatus'
-import { buildOppositionRules } from '../../../lib/oppositionRules'
-import { sendWhatsAppAnnouncement, sendWhatsAppCancellation } from '../../../lib/whatsapp'
+import { getActivePlayers, getWaitlist, removePlayerFromTeams, syncPlayerInTeams } from '../../../lib/teams'
+import { applyPollUpdate } from '../../../lib/applyPollUpdate'
 import { sendPushToAll, sendPushToPlayer } from '../../../lib/push'
 import { verifyPin } from '../../../lib/players'
 
-// Applies any status change (confirm/cancel) triggered by the cutoff or
-// player count, persists it, and fires the matching WhatsApp message.
-// Uses the `version` column for optimistic locking: if another request
-// already wrote the same change first, just return the fresh row.
-async function applyPollUpdate(db, poll) {
-  const update = evaluatePollUpdate(poll)
-  if (!update) return poll
 
-  if (update.status === 'confirmed' && update.teams) {
-    const rules = await buildOppositionRules(db, getActivePlayers(poll))
-    update.teams = applyGroupOpposition(update.teams, rules)
-  }
-
-  const { data: updated, error } = await db
-    .from('polls')
-    .update({ ...update, version: poll.version + 1 })
-    .eq('id', poll.id)
-    .eq('version', poll.version)
-    .select()
-    .maybeSingle()
-  if (error) throw error
-
-  if (!updated) {
-    const { data: fresh, error: fetchErr } = await db.from('polls').select('*').eq('id', poll.id).single()
-    if (fetchErr) throw fetchErr
-    return fresh
-  }
-
-  if (update.status === 'confirmed') {
-    try {
-      await sendWhatsAppAnnouncement({
-        poll: { ...updated, players_count: updated.players.length },
-        teamA: updated.teams.teamA,
-        teamB: updated.teams.teamB,
-        gameTime: formatSlot(updated.game_time),
-      })
-    } catch (e) {
-      console.error('WhatsApp notification failed (non-fatal):', e.message)
-    }
-    try {
-      await sendPushToAll({
-        title: '⚽ Game on!',
-        body: `${updated.title} is confirmed for ${formatSlot(updated.game_time)} at ${updated.location}.`,
-        url: `/poll/${updated.id}`,
-      })
-    } catch (e) {
-      console.error('Push notification failed (non-fatal):', e.message)
-    }
-  } else if (update.status === 'cancelled') {
-    try {
-      await sendWhatsAppCancellation({ poll: updated })
-    } catch (e) {
-      console.error('WhatsApp cancellation failed (non-fatal):', e.message)
-    }
-    try {
-      await sendPushToAll({
-        title: '❌ Game cancelled',
-        body: `${updated.title} at ${updated.location} has been cancelled — not enough players joined.`,
-        url: `/poll/${updated.id}`,
-      })
-    } catch (e) {
-      console.error('Push notification failed (non-fatal):', e.message)
-    }
-  }
-
-  return updated
-}
 
 export default async function handler(req, res) {
   const { id } = req.query
@@ -247,12 +179,12 @@ export default async function handler(req, res) {
         .single()
       if (error) throw error
 
-      // Notify the first player who moved from waitlist to active
+      // Notify everyone who moved from the waitlist to active
       try {
         const nowActive = getActivePlayers(updated)
-        const movedUp = wasWaitlist.find(w => nowActive.some(a => a.name === w.name && a.playerId))
-        if (movedUp?.playerId) {
-          await sendPushToPlayer(db, movedUp.playerId, {
+        const movedUp = wasWaitlist.filter(w => w.playerId && nowActive.some(a => a.name === w.name))
+        for (const w of movedUp) {
+          await sendPushToPlayer(db, w.playerId, {
             title: '⚽ You\'re in!',
             body: `A spot opened up in ${poll.title} — you've moved from the waitlist to active!`,
             url: `/poll/${poll.id}`,
@@ -283,9 +215,9 @@ export default async function handler(req, res) {
           let newTeams = removePlayerFromTeams(poll.teams, name.trim())
           if (!poll.teams_locked) {
             const nowActive = getActivePlayers(updated)
-            const movedUp = wasWaitlist.find(w => nowActive.some(a => a.name === w.name))
-            if (movedUp) {
-              const freshEntry = nowActive.find(a => a.name === movedUp.name)
+            const promoted = wasWaitlist.filter(w => nowActive.some(a => a.name === w.name))
+            for (const w of promoted) {
+              const freshEntry = nowActive.find(a => a.name === w.name)
               if (freshEntry) newTeams = syncPlayerInTeams(newTeams, freshEntry, { squad: !!poll.no_team_split })
             }
           }

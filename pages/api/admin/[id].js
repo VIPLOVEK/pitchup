@@ -3,28 +3,14 @@
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 import { generateTeams, generateTeamsByAffiliation, pickBestSlot, formatSlot, getActivePlayers, expandWithGuests, getWaitlist, getTotalSpots, removePlayerFromTeams, syncPlayerInTeams, applyGroupOpposition, applyTeamPins, swapSides, remapSlotVotes } from '../../../lib/teams'
 import { buildOppositionRules } from '../../../lib/oppositionRules'
+import { withSkillRatings, buildConfirmedTeams } from '../../../lib/buildTeams'
 import { buildColorBias } from '../../../lib/colorBias'
 import { sendWhatsAppAnnouncement } from '../../../lib/whatsapp'
 import { sendPushToAll, sendPushToPlayer } from '../../../lib/push'
 import { pickTeamNames } from '../../../lib/teamNames'
 
 function isAdmin(req) {
-  return req.headers.authorization === `Bearer ${process.env.ADMIN_PASSWORD}`
-}
-
-// Attaches each player's self-reported/admin-set skill_rating (looked up by
-// playerId) so generateTeams can balance teams by skill.
-async function withSkillRatings(db, players) {
-  const ids = players.map(p => p.playerId).filter(Boolean)
-  if (ids.length === 0) return players
-
-  const { data, error } = await db.from('players').select('id, skill_rating, position_skills').in('id', ids)
-  if (error) throw error
-
-  const ratings = Object.fromEntries(data.map(p => [p.id, { skill_rating: p.skill_rating, position_skills: p.position_skills }]))
-  return players.map(p => p.playerId && ratings[p.playerId]
-    ? { ...p, ...ratings[p.playerId] }
-    : p)
+  return !!process.env.ADMIN_PASSWORD && req.headers.authorization === `Bearer ${process.env.ADMIN_PASSWORD}`
 }
 
 export default async function handler(req, res) {
@@ -41,6 +27,7 @@ export default async function handler(req, res) {
       if (!poll) return res.status(404).json({ error: 'Not found' })
 
       if (action === 'close') {
+        if (poll.status !== 'open') return res.status(400).json({ error: 'Only an open poll can be confirmed' })
         const activePlayers = await withSkillRatings(db, getActivePlayers(poll))
         const gameTime = pickBestSlot(activePlayers, poll.slots)
         const gameDate = gameTime ? new Date(gameTime).toISOString().split('T')[0] : null
@@ -76,15 +63,8 @@ export default async function handler(req, res) {
           }
         } catch (e) { console.error('Auto-join failed:', e.message) }
 
-        const refreshedActive = await withSkillRatings(db, getActivePlayers(poll))
-        const expanded = expandWithGuests(refreshedActive)
-        const oppositionRules = await buildOppositionRules(db, refreshedActive)
-        const colorBias = await buildColorBias(db)
-        const teams = poll.no_team_split
-          ? { teamA: expanded, teamB: [] }
-          : poll.split_by_club
-            ? generateTeamsByAffiliation(refreshedActive)
-            : applyTeamPins(applyGroupOpposition(generateTeams(expanded, { colorBias }), oppositionRules), poll.team_pins)
+        const refreshedActive = getActivePlayers(poll)
+        const teams = await buildConfirmedTeams(db, poll, refreshedActive)
         const { data, error } = await db
           .from('polls').update({ status: 'confirmed', teams, game_time: gameTime, version: poll.version + 1 }).eq('id', id).select().single()
         if (error) throw error
@@ -118,6 +98,7 @@ export default async function handler(req, res) {
       }
 
       if (action === 'reopen') {
+        if (poll.status !== 'cancelled') return res.status(400).json({ error: 'Only a cancelled poll can be reopened' })
         // Also switch to "No cutoff — manual close only": a poll usually
         // got cancelled because its cutoff had already passed, and leaving
         // that cutoff in place means the very next page load (anyone's)
@@ -133,7 +114,7 @@ export default async function handler(req, res) {
         if (poll.status !== 'confirmed') return res.status(400).json({ error: 'Poll is not confirmed' })
         const { data, error } = await db
           .from('polls')
-          .update({ status: 'open', teams: null, game_time: null, score_a: null, score_b: null, version: poll.version + 1 })
+          .update({ status: 'open', cutoff_hours: null, teams: null, game_time: null, score_a: null, score_b: null, goals: [], no_shows: [], teams_locked: false, version: poll.version + 1 })
           .eq('id', id).select().single()
         if (error) throw error
         return res.status(200).json(data)
@@ -576,12 +557,12 @@ export default async function handler(req, res) {
           .from('polls').update({ players: updatedPlayers, version: poll.version + 1 }).eq('id', id).select().single()
         if (error) throw error
 
-        // Notify the first player who moved from waitlist to active
+        // Notify everyone who moved from the waitlist to active
         try {
           const nowActive = getActivePlayers(updatedPoll)
-          const movedUp = wasWaitlist.find(w => nowActive.some(a => a.name === w.name && a.playerId))
-          if (movedUp?.playerId) {
-            await sendPushToPlayer(db, movedUp.playerId, {
+          const movedUp = wasWaitlist.filter(w => w.playerId && nowActive.some(a => a.name === w.name))
+          for (const w of movedUp) {
+            await sendPushToPlayer(db, w.playerId, {
               title: '⚽ You\'re in!',
               body: `A spot opened up in ${poll.title} — you've moved from the waitlist to active!`,
               url: `/poll/${poll.id}`,
@@ -611,9 +592,9 @@ export default async function handler(req, res) {
             let newTeams = removePlayerFromTeams(poll.teams, name)
             if (!poll.teams_locked) {
               const nowActive = getActivePlayers(updatedPoll)
-              const movedUp = wasWaitlist.find(w => nowActive.some(a => a.name === w.name))
-              if (movedUp) {
-                const freshEntry = nowActive.find(a => a.name === movedUp.name)
+              const promoted = wasWaitlist.filter(w => nowActive.some(a => a.name === w.name))
+              for (const w of promoted) {
+                const freshEntry = nowActive.find(a => a.name === w.name)
                 if (freshEntry) newTeams = syncPlayerInTeams(newTeams, freshEntry, { squad: !!poll.no_team_split })
               }
             }

@@ -6,7 +6,7 @@ import { sendPushToAll, isPushConfigured } from '../../../lib/push'
 const MAX_FLYER_B64 = 1.5 * 1024 * 1024 // ~1.1 MB file
 
 export default async function handler(req, res) {
-  if (req.headers.authorization !== `Bearer ${process.env.ADMIN_PASSWORD}`) {
+  if (!process.env.ADMIN_PASSWORD || req.headers.authorization !== `Bearer ${process.env.ADMIN_PASSWORD}`) {
     return res.status(401).json({ error: 'Unauthorized' })
   }
   if (!isSupabaseConfigured()) return res.status(503).json({ error: 'Database not configured' })

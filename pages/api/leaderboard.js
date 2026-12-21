@@ -20,7 +20,7 @@ export default async function handler(req, res) {
 
     let scoredQuery = db
       .from('polls')
-      .select('teams, score_a, score_b, goals, game_time')
+      .select('teams, score_a, score_b, goals, defensive, game_time')
       .eq('status', 'confirmed')
       .not('score_a', 'is', null)
       .not('score_b', 'is', null)
@@ -34,8 +34,11 @@ export default async function handler(req, res) {
       .eq('status', 'confirmed')
       .order('game_time', { ascending: false })
     if (sinceDate) allQuery = allQuery.gte('game_time', sinceDate.toISOString())
-    const { data: allConfirmed, error: allErr } = await allQuery
+    const { data: confirmedRows, error: allErr } = await allQuery
     if (allErr) throw allErr
+    // A confirmed game that hasn't kicked off yet shouldn't count as one that was skipped
+    const nowMs = Date.now()
+    const allConfirmed = (confirmedRows || []).filter(p => !p.game_time || new Date(p.game_time).getTime() <= nowMs)
 
     const records = {} // key -> { name, wins, losses, draws }
     const keyFor = (p) => p.playerId ? `id:${p.playerId}` : `name:${p.name.toLowerCase()}`

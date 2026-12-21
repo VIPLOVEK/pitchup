@@ -24,52 +24,57 @@ export default async function handler(req, res) {
 
     let created = 0
     for (const template of templates) {
-      const anchor = nextOccurrence(template)
-      if (!anchor || daysUntil(anchor) > template.lead_days) continue
+      try {
+        const anchor = nextOccurrence(template)
+        if (!anchor || daysUntil(anchor) > template.lead_days) continue
 
-      const slots = buildSlots(template, anchor)
+        const slots = buildSlots(template, anchor)
 
-      const { teamAName, teamBName } = pickTeamNames()
-      const { data: poll, error: insertError } = await db
-        .from('polls')
-        .insert({
-          title: template.title,
-          location: template.location,
-          slots,
-          min_players: template.min_players,
-          max_players: template.max_players,
-          status: 'open',
-          players: [],
-          teams: null,
-          visibility: template.visibility,
-          group_ids: template.group_ids,
-          team_a_name: teamAName,
-          team_b_name: teamBName,
-        })
-        .select()
-        .single()
-      if (insertError) throw insertError
-
-      await db.from('poll_templates').update({ last_created_for: dateToKey(anchor) }).eq('id', template.id)
-
-      if (template.visibility !== 'groups') {
-        try {
-          await sendWhatsAppPollCreated({ poll })
-        } catch (e) {
-          console.error('WhatsApp notification failed (non-fatal):', e.message)
-        }
-        try {
-          await sendPushToAll({
-            title: '⚽ New game poll',
-            body: `${poll.title} — vote on your time now!`,
-            url: `/poll/${poll.id}`,
+        const { teamAName, teamBName } = pickTeamNames()
+        const { data: poll, error: insertError } = await db
+          .from('polls')
+          .insert({
+            title: template.title,
+            location: template.location,
+            slots,
+            min_players: template.min_players,
+            max_players: template.max_players,
+            status: 'open',
+            players: [],
+            teams: null,
+            visibility: template.visibility,
+            group_ids: template.group_ids,
+            team_a_name: teamAName,
+            team_b_name: teamBName,
           })
-        } catch (e) {
-          console.error('Push notification failed (non-fatal):', e.message)
-        }
-      }
+          .select()
+          .single()
+        if (insertError) throw insertError
 
-      created++
+        await db.from('poll_templates').update({ last_created_for: dateToKey(anchor) }).eq('id', template.id)
+
+        if (template.visibility !== 'groups') {
+          try {
+            await sendWhatsAppPollCreated({ poll })
+          } catch (e) {
+            console.error('WhatsApp notification failed (non-fatal):', e.message)
+          }
+          try {
+            await sendPushToAll({
+              title: '⚽ New game poll',
+              body: `${poll.title} — vote on your time now!`,
+              url: `/poll/${poll.id}`,
+            })
+          } catch (e) {
+            console.error('Push notification failed (non-fatal):', e.message)
+          }
+        }
+
+        created++
+      } catch (e) {
+        // One bad template must not stop the rest from being created today
+        console.error(`Recurring poll failed for template ${template.id}:`, e.message)
+      }
     }
 
     return res.status(200).json({ created })
