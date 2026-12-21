@@ -70,6 +70,9 @@ export default async function handler(req, res) {
 
         const players = current.players || []
         const existingIdx = players.findIndex(p => p.name?.toLowerCase() === name.trim().toLowerCase())
+        if (existingIdx !== -1 && players[existingIdx].playerId && players[existingIdx].playerId !== playerId) {
+          return res.status(403).json({ error: 'That name belongs to a player with a profile — log in to change this vote.' })
+        }
 
         // Look up avatar and birth year for players with a profile so they're available in team displays
         let avatarUrl = null

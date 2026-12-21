@@ -1,7 +1,7 @@
 // GET   /api/players/[id] — fetch a profile (used to restore a saved session)
 // PATCH /api/players/[id] — update name/phone/positions (requires current PIN)
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { verifyPin, hashPin } from '../../../lib/players'
+import { verifyPin, hashPin, escapeLike } from '../../../lib/players'
 import { POSITIONS, isValidPositionSkills, deriveSkillRating } from '../../../lib/positions'
 
 export default async function handler(req, res) {
@@ -27,9 +27,11 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     try {
+      // phone is deliberately not returned here: this endpoint needs no PIN, so
+      // it would hand every member's number to anyone who knows (or guesses) an id.
       const { data, error } = await db
         .from('players')
-        .select('id, name, phone, year_of_birth, positions, skill_rating, skill_rating_updated_at, position_skills, avatar_url, auto_join, auto_join_until, blackout_ranges, terms_accepted_at')
+        .select('id, name, year_of_birth, positions, skill_rating, skill_rating_updated_at, position_skills, avatar_url, auto_join, auto_join_until, blackout_ranges, terms_accepted_at')
         .eq('id', id)
         .maybeSingle()
       if (error) throw error
@@ -65,6 +67,11 @@ export default async function handler(req, res) {
       if (fetchErr) throw fetchErr
       if (!player || !verifyPin(pin, player.pin_hash)) {
         return res.status(401).json({ error: 'PIN is incorrect' })
+      }
+
+      if (name !== undefined && name.trim().toLowerCase() !== player.name.toLowerCase()) {
+        const { data: clash } = await db.from('players').select('id').ilike('name', escapeLike(name.trim())).neq('id', id).limit(1)
+        if (clash && clash.length > 0) return res.status(409).json({ error: 'That name is already taken' })
       }
 
       const update = {}

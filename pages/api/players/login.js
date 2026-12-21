@@ -1,6 +1,6 @@
 // POST /api/players/login — log in to an existing profile with name + PIN
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { hashPin, verifyPin } from '../../../lib/players'
+import { hashPin, verifyPin, escapeLike } from '../../../lib/players'
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end()
@@ -15,7 +15,7 @@ export default async function handler(req, res) {
     const { data: player, error } = await db
       .from('players')
       .select('*')
-      .ilike('name', name.trim())
+      .ilike('name', escapeLike(name.trim()))
       .maybeSingle()
     if (error) throw error
 

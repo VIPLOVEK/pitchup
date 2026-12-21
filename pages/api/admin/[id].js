@@ -13,6 +13,42 @@ function isAdmin(req) {
   return !!process.env.ADMIN_PASSWORD && req.headers.authorization === `Bearer ${process.env.ADMIN_PASSWORD}`
 }
 
+// Keeps a game's no-show penalties in step with its no_shows list: a penalty
+// is created for each newly added no-show, and the open one is withdrawn for
+// anyone taken back off the list (a restored player shouldn't keep a penalty
+// for a game they did play). Never throws — penalties are secondary.
+async function syncNoShowPenalties(db, poll, prevNoShows, nextNoShows) {
+  try {
+    const prev = new Set(prevNoShows.map(n => n.toLowerCase()))
+    const next = new Set(nextNoShows.map(n => n.toLowerCase()))
+    const added = nextNoShows.filter(n => !prev.has(n.toLowerCase()))
+    const removed = prevNoShows.filter(n => !next.has(n.toLowerCase()))
+
+    if (added.length > 0) {
+      const { data: existing } = await db.from('penalties').select('player_name').eq('poll_id', poll.id)
+      const alreadyPenalised = new Set((existing || []).map(p => p.player_name.toLowerCase()))
+      const playerMap = Object.fromEntries((poll.players || []).map(p => [p.name.toLowerCase(), p]))
+      const toInsert = added
+        .filter(name => !alreadyPenalised.has(name.toLowerCase()))
+        .map(name => ({
+          player_id: playerMap[name.toLowerCase()]?.playerId || null,
+          player_name: name,
+          reason: 'Goalie first half',
+          poll_id: poll.id,
+          poll_title: poll.title,
+          completed: false,
+        }))
+      if (toInsert.length > 0) await db.from('penalties').insert(toInsert)
+    }
+
+    for (const name of removed) {
+      await db.from('penalties').delete().eq('poll_id', poll.id).eq('player_name', name).eq('completed', false)
+    }
+  } catch (e) {
+    console.error('Penalty sync failed (non-fatal):', e.message)
+  }
+}
+
 export default async function handler(req, res) {
   if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' })
   if (!isSupabaseConfigured()) return res.status(503).json({ error: 'Database not configured yet.' })
@@ -244,32 +280,7 @@ export default async function handler(req, res) {
           .eq('id', id).select().single()
         if (error) throw error
 
-        // Create penalty records for newly-added no-shows (skip if already recorded for this poll)
-        try {
-          const prevNoShows = poll.no_shows || []
-          const newNoShows = (noShows || []).filter(name => !prevNoShows.includes(name))
-          if (newNoShows.length > 0) {
-            const { data: existing } = await db.from('penalties').select('player_name').eq('poll_id', id)
-            const alreadyPenalised = new Set((existing || []).map(p => p.player_name.toLowerCase()))
-            const playerMap = Object.fromEntries((poll.players || []).map(p => [p.name.toLowerCase(), p]))
-            const toInsert = newNoShows
-              .filter(name => !alreadyPenalised.has(name.toLowerCase()))
-              .map(name => {
-                const entry = playerMap[name.toLowerCase()]
-                return {
-                  player_id: entry?.playerId || null,
-                  player_name: name,
-                  reason: 'Goalie first half',
-                  poll_id: id,
-                  poll_title: poll.title,
-                  completed: false,
-                }
-              })
-            if (toInsert.length > 0) await db.from('penalties').insert(toInsert)
-          }
-        } catch (e) {
-          console.error('Penalty creation failed (non-fatal):', e.message)
-        }
+        await syncNoShowPenalties(db, poll, poll.no_shows || [], noShows || [])
 
         return res.status(200).json(data)
       }
@@ -442,11 +453,16 @@ export default async function handler(req, res) {
           // lineup so a manually adjusted team split survives ground-day edits.
           teams = pollData.teams
           noShows.forEach(n => { teams = removePlayerFromTeams(teams, n) })
-          const active = getActivePlayers({ ...pollData, players })
-          confirmTentative.forEach(n => {
-            const p = active.find(a => a.name === n)
-            if (p) teams = syncPlayerInTeams(teams, p, { squad: !!pollData.no_team_split })
-          })
+          // Anyone newly active — a tentative player confirmed, or a waitlisted
+          // player promoted into a freed spot — joins the lineup. A promotion
+          // is skipped when teams are locked, same as the Remove-player action.
+          const wasActive = new Set(getActivePlayers(pollData).map(p => p.name))
+          for (const p of getActivePlayers({ ...pollData, players })) {
+            if (wasActive.has(p.name)) continue
+            if (confirmTentative.includes(p.name) || !pollData.teams_locked) {
+              teams = syncPlayerInTeams(teams, p, { squad: !!pollData.no_team_split })
+            }
+          }
         } else {
           const active = getActivePlayers({ ...pollData, players })
           const groundOppositionRules = await buildOppositionRules(db, active)
@@ -456,10 +472,18 @@ export default async function handler(req, res) {
             : applyTeamPins(applyGroupOpposition(generateTeams(expandWithGuests(active), { colorBias: groundColorBias }), groundOppositionRules), pollData.team_pins)
         }
 
+        // A no-show on game day is recorded (and penalised) like one marked in
+        // the team editor, instead of just vanishing from the roster.
+        const prevNoShows = pollData.no_shows || []
+        const nextNoShows = pollData.status === 'confirmed'
+          ? [...prevNoShows, ...noShows.filter(n => !prevNoShows.includes(n))]
+          : prevNoShows
+
         const { data, error } = await db.from('polls')
-          .update({ players, teams, version: pollData.version + 1 })
+          .update({ players, teams, no_shows: nextNoShows, version: pollData.version + 1 })
           .eq('id', id).select().single()
         if (error) throw error
+        await syncNoShowPenalties(db, pollData, prevNoShows, nextNoShows)
         return res.status(200).json(data)
       }
 

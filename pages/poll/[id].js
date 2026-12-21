@@ -127,6 +127,9 @@ function MvpVoting({ poll }) {
         setMyPick(name)
         setToast(`⭐ Voted for ${name}!`)
         setTimeout(() => setToast(''), 2500)
+      } else {
+        setToast(data.error || 'Could not record your vote')
+        setTimeout(() => setToast(''), 3000)
       }
     } catch {}
   }

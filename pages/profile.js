@@ -525,14 +525,22 @@ export default function ProfilePage() {
   useEffect(() => {
     const saved = localStorage.getItem(STORAGE_KEY)
     if (!saved) { setLoaded(true); return }
-    const { id } = JSON.parse(saved)
-    fetch(`/api/players/${id}`)
-      .then(res => res.ok ? res.json() : Promise.reject())
+    const savedPlayer = JSON.parse(saved)
+    fetch(`/api/players/${savedPlayer.id}`)
+      .then(res => res.ok ? res.json() : Promise.reject(res.status))
       .then(data => {
-        setPlayer(data)
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data))
+        // The server no longer sends the phone number (no PIN is needed to read
+        // this), so keep the one saved on this device from login.
+        const merged = { ...savedPlayer, ...data }
+        setPlayer(merged)
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged))
       })
-      .catch(() => localStorage.removeItem(STORAGE_KEY))
+      .catch(status => {
+        // Only a missing profile means "signed out". A dropped connection
+        // shouldn't silently turn the next vote anonymous.
+        if (status === 404) localStorage.removeItem(STORAGE_KEY)
+        else setPlayer(savedPlayer)
+      })
       .finally(() => setLoaded(true))
   }, [])
 

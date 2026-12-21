@@ -722,19 +722,29 @@ function PollCard({ poll, password, onAction, onDuplicate, appUrl, groups, teamH
     setEditNoShows([...(poll.no_shows || [])])
     setAdjustingTeams(true)
   }
+  const [removedFrom, setRemovedFrom] = useState({}) // name -> { player, team }
   const markNoShow = (player, team) => {
     if (team === 'A') setEditTeamA(p => p.filter(x => x.name !== player.name))
     else setEditTeamB(p => p.filter(x => x.name !== player.name))
     setEditNoShows(p => p.includes(player.name) ? p : [...p, player.name])
+    setRemovedFrom(m => ({ ...m, [player.name]: { player, team } }))
   }
   const removeGuest = (player, team) => {
     if (team === 'A') setEditTeamA(p => p.filter(x => x.name !== player.name))
     else setEditTeamB(p => p.filter(x => x.name !== player.name))
   }
+  // Puts a no-show back on the side they were on. A no-show saved in an
+  // earlier session is no longer in the teams, so fall back to their entry
+  // in the poll, and to Team A only when nothing says otherwise.
   const restorePlayer = (name) => {
     setEditNoShows(p => p.filter(n => n !== name))
-    const orig = [...(poll.teams?.teamA || []), ...(poll.teams?.teamB || [])].find(p => p.name === name)
-    if (orig) setEditTeamA(p => p.some(x => x.name === name) ? p : [...p, orig])
+    const remembered = removedFrom[name]
+    const entry = (poll.players || []).find(p => p.name === name)
+    const player = remembered?.player || entry
+    if (!player) return
+    const team = remembered?.team || 'A'
+    const add = list => list.some(x => x.name === name) ? list : [...list, player]
+    if (team === 'B') setEditTeamB(add); else setEditTeamA(add)
   }
   const movePlayer = (player, fromTeam) => {
     if (fromTeam === 'A') { setEditTeamA(p => p.filter(x => x.name !== player.name)); setEditTeamB(p => [...p, player]) }

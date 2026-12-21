@@ -59,8 +59,8 @@ export default function GroundPage({ poll: initialPoll }) {
   }
 
   const saveTeams = async () => {
-    await doAction({ action: 'setTeams', teamA: editTeamA, teamB: editTeamB, noShows: [] })
-    setEditingTeams(false)
+    const ok = await doAction({ action: 'setTeams', teamA: editTeamA, teamB: editTeamB, noShows: poll.no_shows || [] })
+    if (ok) setEditingTeams(false)
   }
 
   useEffect(() => {
@@ -105,8 +105,10 @@ export default function GroundPage({ poll: initialPoll }) {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error || 'Action failed')
       setPoll(data)
+      return true
     } catch (e) {
       showToast(e.message)
+      return false
     } finally {
       setLoading(false)
     }

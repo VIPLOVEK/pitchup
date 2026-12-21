@@ -1,7 +1,7 @@
 // GET  /api/players — list profiles (id, name, positions) for vote-page autocomplete
 // POST /api/players — create a player profile
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { hashPin } from '../../../lib/players'
+import { hashPin, escapeLike } from '../../../lib/players'
 import { POSITIONS, DEFAULT_SKILL_RATING, isValidPositionSkills, deriveSkillRating } from '../../../lib/positions'
 
 export default async function handler(req, res) {
@@ -42,7 +42,7 @@ export default async function handler(req, res) {
     const { data: existing } = await db
       .from('players')
       .select('id')
-      .ilike('name', name.trim())
+      .ilike('name', escapeLike(name.trim()))
       .maybeSingle()
     if (existing) return res.status(409).json({ error: 'That name is already taken' })
 
