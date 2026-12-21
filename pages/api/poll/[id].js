@@ -4,7 +4,7 @@ import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
 import { getActivePlayers, getWaitlist, removePlayerFromTeams, syncPlayerInTeams } from '../../../lib/teams'
 import { applyPollUpdate } from '../../../lib/applyPollUpdate'
 import { sendPushToAll, sendPushToPlayer } from '../../../lib/push'
-import { verifyPin } from '../../../lib/players'
+import { checkPlayerPin } from '../../../lib/pinGuard'
 
 
 
@@ -164,11 +164,10 @@ export default async function handler(req, res) {
 
       if (entry.playerId) {
         if (!pin) return res.status(400).json({ error: 'PIN is required' })
-        const { data: player, error: playerErr } = await db.from('players').select('pin_hash').eq('id', entry.playerId).maybeSingle()
+        const { data: player, error: playerErr } = await db.from('players').select('*').eq('id', entry.playerId).maybeSingle()
         if (playerErr) throw playerErr
-        if (!player || !verifyPin(pin, player.pin_hash)) {
-          return res.status(401).json({ error: 'PIN is incorrect' })
-        }
+        const pinCheck = await checkPlayerPin(db, player, pin)
+        if (!pinCheck.ok) return res.status(pinCheck.status).json({ error: pinCheck.error })
       }
 
       const wasActive = getActivePlayers(poll)

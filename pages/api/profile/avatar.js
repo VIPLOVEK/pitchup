@@ -1,7 +1,7 @@
 // POST /api/profile/avatar — resize-and-upload a player's profile photo
 // Body: { playerId, pin, imageBase64 } (image pre-resized client-side to ≤256×256 JPEG)
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { verifyPin } from '../../../lib/players'
+import { checkPlayerPin } from '../../../lib/pinGuard'
 
 const MAX_B64_LEN = 200 * 1024 // ~150 KB file
 
@@ -17,7 +17,8 @@ export default async function handler(req, res) {
   try {
     const { data: player, error: fetchErr } = await db.from('players').select('*').eq('id', playerId).maybeSingle()
     if (fetchErr) throw fetchErr
-    if (!player || !verifyPin(pin, player.pin_hash)) return res.status(401).json({ error: 'PIN is incorrect' })
+    const pinCheck = await checkPlayerPin(db, player, pin)
+    if (!pinCheck.ok) return res.status(pinCheck.status).json({ error: pinCheck.error })
 
     const buffer = Buffer.from(imageBase64, 'base64')
     const { error: uploadErr } = await db.storage

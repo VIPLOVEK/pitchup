@@ -1,5 +1,6 @@
 // PATCH  /api/admin/players/[id] — admin actions: resetPin, setSkillRating, setPositionSkill
 // DELETE /api/admin/players/[id] — delete a player profile
+import { clearPinLock } from '../../../../lib/pinGuard'
 import { supabaseAdmin, isSupabaseConfigured } from '../../../../lib/supabase'
 import { POSITIONS, deriveSkillRating } from '../../../../lib/positions'
 import { hashPin } from '../../../../lib/players'
@@ -30,6 +31,7 @@ export default async function handler(req, res) {
           .single()
         if (error) throw error
         if (!data) return res.status(404).json({ error: 'Player not found' })
+        await clearPinLock(db, id)
 
         return res.status(200).json({ id: data.id, name: data.name })
       } catch (e) {
@@ -181,6 +183,7 @@ export default async function handler(req, res) {
           .single()
         if (error) throw error
         if (!data) return res.status(404).json({ error: 'Player not found' })
+        await clearPinLock(db, id)
         return res.status(200).json({ id: data.id, name: data.name })
       } catch (e) {
         return res.status(500).json({ error: e.message })

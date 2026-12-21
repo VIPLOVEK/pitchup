@@ -1,7 +1,8 @@
 // GET   /api/players/[id] — fetch a profile (used to restore a saved session)
 // PATCH /api/players/[id] — update name/phone/positions (requires current PIN)
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { verifyPin, hashPin, escapeLike } from '../../../lib/players'
+import { hashPin, escapeLike } from '../../../lib/players'
+import { checkPlayerPin } from '../../../lib/pinGuard'
 import { POSITIONS, isValidPositionSkills, deriveSkillRating } from '../../../lib/positions'
 
 export default async function handler(req, res) {
@@ -65,9 +66,8 @@ export default async function handler(req, res) {
     try {
       const { data: player, error: fetchErr } = await db.from('players').select('*').eq('id', id).maybeSingle()
       if (fetchErr) throw fetchErr
-      if (!player || !verifyPin(pin, player.pin_hash)) {
-        return res.status(401).json({ error: 'PIN is incorrect' })
-      }
+      const pinCheck = await checkPlayerPin(db, player, pin)
+      if (!pinCheck.ok) return res.status(pinCheck.status).json({ error: pinCheck.error })
 
       if (name !== undefined && name.trim().toLowerCase() !== player.name.toLowerCase()) {
         const { data: clash } = await db.from('players').select('id').ilike('name', escapeLike(name.trim())).neq('id', id).limit(1)

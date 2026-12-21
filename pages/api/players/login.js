@@ -1,6 +1,13 @@
 // POST /api/players/login — log in to an existing profile with name + PIN
 import { supabaseAdmin, isSupabaseConfigured } from '../../../lib/supabase'
-import { hashPin, verifyPin, escapeLike } from '../../../lib/players'
+import { hashPin, escapeLike } from '../../../lib/players'
+import { checkPlayerPin } from '../../../lib/pinGuard'
+
+// Everything about the player except the secrets and the lockout bookkeeping
+function publicProfile(player) {
+  const { pin_hash, pin_failed_attempts, pin_locked_until, ...profile } = player
+  return profile
+}
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).end()
@@ -33,16 +40,13 @@ export default async function handler(req, res) {
         .select('*')
         .single()
       if (updateError) throw updateError
-      const { pin_hash, ...profile } = updated
-      return res.status(200).json(profile)
+      return res.status(200).json(publicProfile(updated))
     }
 
-    if (!verifyPin(pin, player.pin_hash)) {
-      return res.status(401).json({ error: 'Name or PIN is incorrect' })
-    }
+    const check = await checkPlayerPin(db, player, pin, { wrongMessage: 'Name or PIN is incorrect' })
+    if (!check.ok) return res.status(check.status).json({ error: check.error })
 
-    const { pin_hash, ...profile } = player
-    return res.status(200).json(profile)
+    return res.status(200).json(publicProfile(player))
   } catch (e) {
     return res.status(500).json({ error: e.message })
   }
