@@ -203,55 +203,6 @@ function groupAccent(poll, groups) {
   return first ? { borderLeft: `4px solid ${first.color || colors.grassLight}` } : {}
 }
 
-function TodayWCMatches({ matches }) {
-  if (!matches || matches.length === 0) return null
-  return (
-    <div style={{ marginBottom: 16 }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 10 }}>
-        <div style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.1em', textTransform: 'uppercase', color: colors.muted }}>
-          🏆 World Cup Today
-        </div>
-        <Link href="/worldcup" style={{ fontSize: 13, fontWeight: 700, color: colors.accent, textDecoration: 'none' }}>
-          All matches →
-        </Link>
-      </div>
-      <div style={{ display: 'flex', gap: 8, overflowX: 'auto', paddingBottom: 4 }}>
-        {matches.map(m => {
-          const time = new Date(m.match_date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'America/New_York' })
-          const hasScore = m.score_home != null && m.score_away != null
-          return (
-            <Link key={m.id} href={`/worldcup/${m.id}`} style={{ textDecoration: 'none', flexShrink: 0 }}>
-              <div style={{
-                background: 'linear-gradient(145deg, rgba(20,40,72,0.88) 0%, rgba(13,30,53,0.92) 100%)',
-                border: '1px solid rgba(255,255,255,0.07)',
-                borderRadius: 12,
-                padding: '10px 14px',
-                minWidth: 140,
-                textAlign: 'center',
-              }}>
-                <div style={{ fontSize: 11, color: colors.muted, marginBottom: 6 }}>{time}</div>
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
-                  <span style={{ fontSize: 22 }}>{m.flag_home || '🏳️'}</span>
-                  <span style={{ fontSize: 13, fontWeight: 800, color: hasScore ? colors.accent : colors.muted }}>
-                    {hasScore ? `${m.score_home}–${m.score_away}` : 'vs'}
-                  </span>
-                  <span style={{ fontSize: 22 }}>{m.flag_away || '🏳️'}</span>
-                </div>
-                <div style={{ fontSize: 11, color: colors.muted, marginTop: 5, lineHeight: 1.3 }}>
-                  {m.team_home} · {m.team_away}
-                </div>
-                {m.status === 'live' && (
-                  <div style={{ fontSize: 11, color: '#ef4444', fontWeight: 700, marginTop: 4 }}>🔴 Live</div>
-                )}
-              </div>
-            </Link>
-          )
-        })}
-      </div>
-    </div>
-  )
-}
-
 function formatVotingCountdown(cutoff, now) {
   const diffMs = cutoff - now
   if (diffMs <= 0) return null
@@ -341,7 +292,7 @@ function QuickRSVPSheet({ poll, onClose, onDone }) {
   )
 }
 
-export default function Home({ polls, groupPolls = [], groups, announcement, todayWcMatches, sunsetTimes = {} }) {
+export default function Home({ polls, groupPolls = [], groups, announcement, sunsetTimes = {} }) {
   const [showRequest, setShowRequest] = useState(false)
   const [rsvpPoll, setRsvpPoll] = useState(null)
   const [rsvpToast, setRsvpToast] = useState('')
@@ -462,9 +413,6 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
         </div>
       )}
       <AnnouncementBanner announcement={announcement} />
-
-      {/* World Cup today's matches */}
-      <TodayWCMatches matches={todayWcMatches} />
 
       {/* Hero — compact when polls exist, full when empty */}
       {hasPolls ? (
@@ -708,13 +656,12 @@ export default function Home({ polls, groupPolls = [], groups, announcement, tod
 export async function getServerSideProps({ req }) {
   try {
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000'
-    const [pollsRes, groupsRes, announcementRes, wcRes] = await Promise.all([
+    const [pollsRes, groupsRes, announcementRes] = await Promise.all([
       fetch(`${baseUrl}/api/admin/polls`, { headers: { authorization: `Bearer ${process.env.ADMIN_PASSWORD}` } }),
       fetch(`${baseUrl}/api/groups`),
       fetch(`${baseUrl}/api/announcement`),
-      fetch(`${baseUrl}/api/worldcup/matches?noSync=1`).catch(() => null),
     ])
-    if (!pollsRes.ok) return { props: { polls: [], groupPolls: [], groups: [], announcement: null, todayWcMatches: [] } }
+    if (!pollsRes.ok) return { props: { polls: [], groupPolls: [], groups: [], announcement: null } }
     const everyPoll = await pollsRes.json()
     // Private (group-only) games are only sent to members of their group —
     // sending them to everyone and hiding them on screen would leak them.
@@ -724,8 +671,6 @@ export async function getServerSideProps({ req }) {
     const groups = groupsRes.ok ? await groupsRes.json() : []
     const announcement = announcementRes.ok ? await announcementRes.json() : null
     const today = new Date().toISOString().split('T')[0]
-    const allWcMatches = wcRes?.ok ? await wcRes.json() : []
-    const todayWcMatches = allWcMatches.filter(m => m.match_date && m.match_date.startsWith(today))
 
     // allPolls now only holds private games this visitor belongs to
     const polls = allPolls.filter(p => p.visibility !== 'groups')
@@ -757,8 +702,8 @@ export async function getServerSideProps({ req }) {
       } catch {}
     }))
 
-    return { props: { polls, groupPolls, groups, announcement, todayWcMatches, sunsetTimes } }
+    return { props: { polls, groupPolls, groups, announcement, sunsetTimes } }
   } catch {
-    return { props: { polls: [], groupPolls: [], groups: [], announcement: null, todayWcMatches: [], sunsetTimes: {} } }
+    return { props: { polls: [], groupPolls: [], groups: [], announcement: null, sunsetTimes: {} } }
   }
 }
