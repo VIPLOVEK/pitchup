@@ -294,3 +294,11 @@ create table if not exists wc_chat (
   message text not null,
   created_at timestamptz default now()
 );
+
+-- Row-level security: the app reads and writes these only through the server
+-- (service key), so lock the public key out of them entirely.
+alter table wc_matches enable row level security;
+alter table wc_predictions enable row level security;
+alter table wc_chat enable row level security;
+-- penalties is created outside this file; supabase-enable-rls.sql covers it
+-- (and any other table that was left without RLS).
